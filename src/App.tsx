@@ -12,7 +12,7 @@ function App() {
           <div className='half'>
             <img src=''></img>
             <p>A YSWS program where you bring your software projects to life, by lowering the scope a little and doodling!</p>
-            <button className='rsvp' onClick={() => window.open(RSVP_HREF, "_blank")}>RSVP</button>
+            <a className='rsvp' href={RSVP_HREF} target='_blank'>RSVP</a>
           </div>
           <div className='half'>
             <p>Here should lie a bunch of doodles</p>
