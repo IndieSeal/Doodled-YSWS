@@ -37,6 +37,8 @@
 
     align-items: flex-start;
     flex-direction: column;
+
+    gap: 15px;
 }
 
 .rsvp {
@@ -54,6 +56,11 @@
     color: #222;
 
     box-sizing: border-box;
+}
+
+.logo.big{
+    align-self: center;
+    width: 200px;
 }
 
 .no-decoration{
