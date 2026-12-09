@@ -1,11 +1,8 @@
-import { useState } from 'react'
 import './App.css'
 import { RSVP_HREF } from './Header.tsx'
 import logo from './assets/react.svg';
 
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
     <>
       <section className="center">

@@ -1,12 +1,9 @@
-import { useState } from 'react'
 import './App.css'
 import logo from './assets/react.svg';
 
 export const RSVP_HREF = 'https://rsvp.soon.it/doodled-ysws';
 
 function Header() {
-  const [count, setCount] = useState(0);
-
   const aboutHref = '#about';
 
   return (
