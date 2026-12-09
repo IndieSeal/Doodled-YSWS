@@ -1,8 +1,15 @@
 import { useState, useEffect, useRef } from 'react'
 import './App.css'
+import { FloatSlider } from './Components.jsx'
 import vampire from './assets/vampire.svg';
 
 function Animation() {
+  const [directionY, setDirectionY] = useState(0.5)
+  const [bounceHeight, setBounceHeight] = useState(6);
+  const [bounceSpeed, setBounceSpeed] = useState(10);
+  const [tiltAmount, setTiltAmount] = useState(12);
+  const [squashAmount, setSquashAmount] = useState(0.08);
+  
   return (
     <section className="center">
       <section className='half'>
@@ -17,9 +24,54 @@ function Animation() {
           Animation={ BouncyMotion }
           AnimationVars={{
             moving: true,
-            direction: { x: 1, y: 0.5 }
+            directionY: directionY,
+            bounceHeight: bounceHeight,
+            bounceSpeed: bounceSpeed,
+            tiltAmount: tiltAmount,
+            squashAmount: squashAmount,
           }}
-          ExtraContent={ <p>Hii</p> }
+          ExtraContent={
+            <>
+              <FloatSlider
+                name="Direction Y"
+                min={-1}
+                max={1}
+                value={ directionY }
+                onChange={ setDirectionY }
+              />
+              <FloatSlider
+                name="Bounce Height"
+                min={0}
+                max={10}
+                value={ bounceHeight }
+                onChange={ setBounceHeight }
+              />
+              
+              <FloatSlider
+                name="Bounce Speed"
+                min={0}
+                max={30}
+                value={ bounceSpeed }
+                onChange={ setBounceSpeed }
+              />
+              <FloatSlider
+                name="Tilt Amount"
+                min={5}
+                max={90}
+                step={1}
+                value={ tiltAmount }
+                onChange={ setTiltAmount }
+              />
+              <FloatSlider
+                name="Squash Amount"
+                min={0}
+                max={0.75}
+                step={0.01}
+                value={ squashAmount }
+                onChange={ setSquashAmount }
+              />
+            </>
+          }
           spritePath={vampire}
         ></AnimationTechnique>
       </div>
@@ -34,7 +86,7 @@ function AnimationTechnique({ name, text, Animation, AnimationVars, ExtraContent
         <img src={spritePath}/>
       </Animation>
 
-      <div style={{ display: 'flex', flexDirection: 'column' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
         <b>{name}</b>
         <p>{text}</p>
         {ExtraContent}
@@ -45,7 +97,8 @@ function AnimationTechnique({ name, text, Animation, AnimationVars, ExtraContent
 
 // Originally from C# by me :]
 // https://github.com/IndieSeal/JuniperDevJam/blob/main/Assets/Scripts/BouncyMation.cs
-function BouncyMotion({ moving = false, direction = { x: 0, y: 0 }, children}) {
+function BouncyMotion({ moving = false, directionY = 0, bounceHeight = 0,
+    bounceSpeed = 0, tiltAmount = 12, squashAmount = 0, children}) {
   const visualRef = useRef(null);
   const timerRef = useRef(0);
   const frameRef = useRef(null);
@@ -56,11 +109,6 @@ function BouncyMotion({ moving = false, direction = { x: 0, y: 0 }, children}) {
 
     let lastTime = performance.now();
 
-    const bounceHeight = 6;
-    const bounceSpeed = 10;
-    const tiltAmount = 12;
-    const squashAmount = 0.08;
-
     const animate = (time) => {
       const deltaTime = (time - lastTime) / 1000;
       lastTime = time;
@@ -69,7 +117,7 @@ function BouncyMotion({ moving = false, direction = { x: 0, y: 0 }, children}) {
         timerRef.current += deltaTime * bounceSpeed;
 
         const bounce = Math.abs(Math.sin(timerRef.current)) * bounceHeight;
-        const tilt = tiltAmount * direction.y;
+        const tilt = tiltAmount * directionY;
         const squash = Math.sin(timerRef.current) * squashAmount;
 
         const scaleX = 1 + squash;
@@ -89,7 +137,7 @@ function BouncyMotion({ moving = false, direction = { x: 0, y: 0 }, children}) {
     frameRef.current = requestAnimationFrame(animate);
 
     return () => { cancelAnimationFrame(frameRef.current); };
-  }, [moving, direction.x, direction.y]);
+  }, [moving, directionY, bounceHeight, bounceSpeed, tiltAmount, squashAmount]);
 
   return (
     <div className='square'>

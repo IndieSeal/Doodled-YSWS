@@ -1,9 +1,0 @@
-import { useState } from 'react'
-import './App.css'
-
-export function Slider() {
-  return (
-    <>
-    </>
-  );
-}

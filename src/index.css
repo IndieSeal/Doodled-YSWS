@@ -8,7 +8,7 @@
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --mono: ui-monospace, Consolas, monospace
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
@@ -19,39 +19,43 @@
   font-family: "Short Stack", cursive;
   font-weight: 400;
   font-style: normal;
+
+  font-family: "Schoolbell", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1.4rem;
 }
 
 #root{
-    max-width: 100%;
-    box-sizing: border-box;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 body{
-    height: 100vh;
+  position: relative;
+  min-height: 100vh;
+  
+  margin: 0;
 }
 
 body::before{
-    content: "";
-    position: fixed;
-    inset: 0;
+  content: "";
+  position: absolute;
+  inset: 0;
 
-    background-image: url('assets/squigglyBg.jpg');
-    background-repeat: repeat;
-    background-position: center;
-    background-size: 40%;
+  background-image: url('assets/squigglyBg.jpg');
+  background-attachment: scroll;
+    
+  background-repeat: repeat;
+  background-position: top center;
+  background-size: 25%;
 
-    filter: grayscale(100%);
-    opacity: 0.2;
+  filter: grayscale(100%);
+  opacity: 0.2;
 
-    z-index: -1;
+  z-index: -1;
 }
 
 @media (prefers-color-scheme: dark) {
 
-}
-
-.short-stack-regular {
-  font-family: "Short Stack", cursive;
-  font-weight: 400;
-  font-style: normal;
 }
