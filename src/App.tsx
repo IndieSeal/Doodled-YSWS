@@ -8,7 +8,7 @@ function App() {
 
   return (
     <>
-      <section id="center">
+      <section className="center">
         <div className='halfer'>
           <div className='half'>
             <img className='logo big' src={logo}></img>

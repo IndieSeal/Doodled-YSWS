@@ -1,9 +1,40 @@
 @import "tailwindcss";
 
-#center {
+.center {
     display: flex;
 
     flex-direction: column;
+    margin: auto 0;
+}
+
+.square{
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    border: solid black 5px;
+    background-color: gray;
+
+    width: 192px;
+    height: 192px;
+
+    padding: 16px;
+}
+
+.bouncy-visual{    
+    display: inline-block;
+    transform-origin: center bottom;
+
+    width: 128px;
+    height: 128px;
+}
+
+.bouncy-visual img{
+    display: block;
+    object-fit: contain;
 }
 
 .aboutSection{
