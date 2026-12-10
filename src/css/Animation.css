@@ -1,0 +1,42 @@
+.square{
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    border-radius: 25px;
+    background-color: rgba(255, 255, 255, 0.513);
+
+    width: 192px;
+    height: 192px;
+
+    padding: 16px;
+}
+
+.square::after{
+    content: "";
+    position: absolute;
+    inset: 0px;
+    border: solid black 5px;
+    border-radius: 22px;
+    filter: url(#sketchy);
+    pointer-events: none;
+}
+
+.bouncy-visual{    
+    display: inline-block;
+    transform-origin: center bottom;
+
+    width: 128px;
+    height: 128px;
+}
+
+.bouncy-visual img{
+    display: block;
+    object-fit: contain;
+}

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import '../css/App.css'
+import '../css/Animation.css'
 import { FloatSlider } from './Components.jsx'
 
 import vampire from '../assets/vampire.svg';
@@ -17,121 +17,128 @@ function Animation() {
   const [jumpingSpeed, setJumpingSpeed] = useState(5)
   
   return (
-    <section className="center">
-      <section className='half'>
-        <h1>Not sure you want to animate?</h1>
-        <p>How about we try giving motion to your doodles with code?</p>
-      
+    <>
+      <svg width="0" height="0" style={{ position: 'absolute' }}>
+        <filter id="sketchy">
+          <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="4" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" />
+        </filter>
+      </svg>
+
+      <section className="flex flex-col mx-auto mt-8">
+        <section className='flex w-full items-center justify-center flex-col mb-4'>
+          <p className='text-lg font-bold'>Not sure you want to animate?</p>
+          <p className='text-lg'>How about we try giving motion to your doodles with code?</p>
+        </section>
+        <div className='flex flex-col w-[75%] m-auto gap-6'>
+          <AnimationTechnique
+            name="Squash and Stretch"
+            text="Really cool animation technique"
+            Animation={ BouncyMotion }
+            AnimationVars={{
+              directionY: directionY,
+              bounceHeight: bounceHeight,
+              bounceSpeed: bounceSpeed,
+              tiltAmount: tiltAmount,
+              squashAmount: squashAmount,
+            }}
+            ExtraContent={
+              <>
+                <FloatSlider
+                  name="Direction Y"
+                  min={-1}
+                  max={1}
+                  value={ directionY }
+                  onChange={ setDirectionY }
+                />
+                <FloatSlider
+                  name="Bounce Height"
+                  min={0}
+                  max={10}
+                  value={ bounceHeight }
+                  onChange={ setBounceHeight }
+                />
+                
+                <FloatSlider
+                  name="Bounce Speed"
+                  min={0}
+                  max={30}
+                  value={ bounceSpeed }
+                  onChange={ setBounceSpeed }
+                />
+                <FloatSlider
+                  name="Tilt Amount"
+                  min={5}
+                  max={90}
+                  step={1}
+                  value={ tiltAmount }
+                  onChange={ setTiltAmount }
+                />
+                <FloatSlider
+                  name="Squash Amount"
+                  min={0}
+                  max={0.75}
+                  step={0.01}
+                  value={ squashAmount }
+                  onChange={ setSquashAmount }
+                />
+              </>
+            }
+            spritePath={vampire}
+          ></AnimationTechnique>
+          <AnimationTechnique
+            name="Expressive movement"
+            text="Real cool, look, he's so excited!"
+            Animation={ Rotation3D }
+            AnimationVars={{
+              rotationSpeed: rotationSpeed,
+              jumpingHeight: jumpingHeight,
+              jumpingSpeed: jumpingSpeed,
+            }}
+            ExtraContent={
+              <>
+                <FloatSlider
+                  name="Rotation Speed"
+                  min={0}
+                  max={360}
+                  step={1}
+                  value={ rotationSpeed }
+                  onChange={ setRotationSpeed }
+                />
+                <FloatSlider
+                  name="Jumping Height"
+                  min={25}
+                  max={125}
+                  step={1}
+                  value={ jumpingHeight }
+                  onChange={ setJumpingHeight }
+                />
+                <FloatSlider
+                  name="Jumping Speed"
+                  min={1}
+                  max={20}
+                  step={0.1}
+                  value={ jumpingSpeed }
+                  onChange={ setJumpingSpeed }
+                />
+              </>
+            }
+            spritePath={star}
+          ></AnimationTechnique>
+        </div>
       </section>
-      <div>
-        <AnimationTechnique
-          name="Squash and Stretch"
-          text="Really cool animation technique"
-          Animation={ BouncyMotion }
-          AnimationVars={{
-            moving: true,
-            directionY: directionY,
-            bounceHeight: bounceHeight,
-            bounceSpeed: bounceSpeed,
-            tiltAmount: tiltAmount,
-            squashAmount: squashAmount,
-          }}
-          ExtraContent={
-            <>
-              <FloatSlider
-                name="Direction Y"
-                min={-1}
-                max={1}
-                value={ directionY }
-                onChange={ setDirectionY }
-              />
-              <FloatSlider
-                name="Bounce Height"
-                min={0}
-                max={10}
-                value={ bounceHeight }
-                onChange={ setBounceHeight }
-              />
-              
-              <FloatSlider
-                name="Bounce Speed"
-                min={0}
-                max={30}
-                value={ bounceSpeed }
-                onChange={ setBounceSpeed }
-              />
-              <FloatSlider
-                name="Tilt Amount"
-                min={5}
-                max={90}
-                step={1}
-                value={ tiltAmount }
-                onChange={ setTiltAmount }
-              />
-              <FloatSlider
-                name="Squash Amount"
-                min={0}
-                max={0.75}
-                step={0.01}
-                value={ squashAmount }
-                onChange={ setSquashAmount }
-              />
-            </>
-          }
-          spritePath={vampire}
-        ></AnimationTechnique>
-        <AnimationTechnique
-          name="Expressive movement"
-          text="Real cool, look, he's so excited!"
-          Animation={ Rotation3D }
-          AnimationVars={{
-            rotationSpeed: rotationSpeed,
-            jumpingHeight: jumpingHeight,
-            jumpingSpeed: jumpingSpeed,
-          }}
-          ExtraContent={
-            <>
-              <FloatSlider
-                name="Rotation Speed"
-                min={0}
-                max={360}
-                step={1}
-                value={ rotationSpeed }
-                onChange={ setRotationSpeed }
-              />
-              <FloatSlider
-                name="Jumping Height"
-                min={25}
-                max={125}
-                step={1}
-                value={ jumpingHeight }
-                onChange={ setJumpingHeight }
-              />
-              <FloatSlider
-                name="Jumping Speed"
-                min={1}
-                max={20}
-                step={0.1}
-                value={ jumpingSpeed }
-                onChange={ setJumpingSpeed }
-              />
-            </>
-          }
-          spritePath={star}
-        ></AnimationTechnique>
-      </div>
-    </section>
+    </>
   );
 }
 
 function AnimationTechnique({ name, text, Animation, AnimationVars, ExtraContent, spritePath }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'row' }}>
+    <div className='flex flex-row items-center gap-2'>
       <Animation { ...AnimationVars }>
         <img src={spritePath}/>
       </Animation>
 
-      <div style={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
+      <div className='flex flex-col w-full'>
         <b>{name}</b>
         <p>{text}</p>
         {ExtraContent}
@@ -142,8 +149,8 @@ function AnimationTechnique({ name, text, Animation, AnimationVars, ExtraContent
 
 // Originally from C# by me :]
 // https://github.com/IndieSeal/JuniperDevJam/blob/main/Assets/Scripts/BouncyMation.cs
-function BouncyMotion({ moving = false, directionY = 0, bounceHeight = 0,
-    bounceSpeed = 0, tiltAmount = 12, squashAmount = 0, children}) {
+function BouncyMotion({ directionY = 0, bounceHeight = 0, bounceSpeed = 0,
+    tiltAmount = 12, squashAmount = 0, children}) {
   const visualRef = useRef(null);
   const timerRef = useRef(0);
   const frameRef = useRef(null);
@@ -158,23 +165,16 @@ function BouncyMotion({ moving = false, directionY = 0, bounceHeight = 0,
       const deltaTime = (time - lastTime) / 1000;
       lastTime = time;
 
-      if (moving) {
-        timerRef.current += deltaTime * bounceSpeed;
+      timerRef.current += deltaTime * bounceSpeed;
 
-        const bounce = Math.abs(Math.sin(timerRef.current)) * bounceHeight;
-        const tilt = tiltAmount * directionY;
-        const squash = Math.sin(timerRef.current) * squashAmount;
+      const bounce = Math.abs(Math.sin(timerRef.current)) * bounceHeight;
+      const tilt = tiltAmount * directionY;
+      const squash = Math.sin(timerRef.current) * squashAmount;
 
-        const scaleX = 1 + squash;
-        const scaleY = 1 - squash;
+      const scaleX = 1 + squash;
+      const scaleY = 1 - squash;
 
-        visual.style.transform = `translateY(${-bounce}px) rotate(${tilt}deg) scale(${scaleX}, ${scaleY})`;
-      }
-      else
-      {
-        timerRef.current = 0;
-        visual.style.transform = `translateY(0px) rotate(0deg) scale(1, 1)`;
-      }
+      visual.style.transform = `translateY(${-bounce}px) rotate(${tilt}deg) scale(${scaleX}, ${scaleY})`;
 
       frameRef.current = requestAnimationFrame(animate);
     };
@@ -182,7 +182,7 @@ function BouncyMotion({ moving = false, directionY = 0, bounceHeight = 0,
     frameRef.current = requestAnimationFrame(animate);
 
     return () => { cancelAnimationFrame(frameRef.current); };
-  }, [moving, directionY, bounceHeight, bounceSpeed, tiltAmount, squashAmount]);
+  }, [directionY, bounceHeight, bounceSpeed, tiltAmount, squashAmount]);
 
   return (
     <div className='square'>
