@@ -1,5 +1,5 @@
 import '../css/App.css'
-import logo from '../assets/react.svg';
+import {logo} from '../assets/assets';
 
 export const RSVP_HREF = 'https://rsvp.soon.it/doodled-ysws';
 
@@ -8,9 +8,9 @@ function Header() {
 
   return (
     <>
-      <section id="center">
+      <section className='flex flex-col mx-auto mb-12'>
         <header className='aboutSection'>
-          <img src={logo} alt='doodled logo'></img>
+          <img src={logo} className='h-full'></img>
           <p>Made with ❤️ by @indiesealdev</p>
           <div className='join-us'>
             <a className='no-decoration' href={aboutHref}>ABOUT</a>

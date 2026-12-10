@@ -28,6 +28,31 @@
     pointer-events: none;
 }
 
+.sketchy-underline{
+    position: relative;
+    display: inline-block;
+}
+
+.sketchy-underline::after{
+    content: "";
+    position: absolute;
+    left: -24px;
+    right: -24px;
+    bottom: -4px;
+    height: 3px;
+    background: black;
+    border-radius: 2px;
+    filter: url(#sketchy);
+    pointer-events: none;
+
+    animation: boil 2.3s steps(1) infinite;
+}
+
+@keyframes boil{
+    0%   { filter: url(#sketchy); }
+    50%  { filter: url(#sketchy2); }
+}
+
 .bouncy-visual{    
     display: inline-block;
     transform-origin: center bottom;

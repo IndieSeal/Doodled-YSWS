@@ -23,12 +23,16 @@ function Animation() {
           <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="4" result="noise" />
           <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" />
         </filter>
+        <filter id="sketchy2">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" />
+        </filter>
       </svg>
 
       <section className="flex flex-col mx-auto mt-8">
         <section className='flex w-full items-center justify-center flex-col mb-4'>
           <p className='text-lg font-bold'>Not sure you want to animate?</p>
-          <p className='text-lg'>How about we try giving motion to your doodles with code?</p>
+          <p className='text-lg'><span className='sketchy-underline'>Let's try giving motion to our doodles with code!</span></p>
         </section>
         <div className='flex flex-col w-[75%] m-auto gap-6'>
           <AnimationTechnique

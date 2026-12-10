@@ -1,6 +1,6 @@
 import '../css/App.css'
 import { RSVP_HREF } from './Header.tsx'
-import logo from '../assets/react.svg';
+import {logo} from '../assets/assets';
 
 function App() {
   return (
