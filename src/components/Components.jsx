@@ -3,6 +3,8 @@ import '../css/Components.css'
 
 export function FloatSlider({ name, min, max, step = 0.1, value, onChange}) {
   const [currentValue, setCurrentValue] = useState(value)
+  const p = (currentValue - min) / (max - min);
+  const angle = p * 360
 
   function OnSliderChanged(e){
     var val = Number(e.target.value);
@@ -13,9 +15,11 @@ export function FloatSlider({ name, min, max, step = 0.1, value, onChange}) {
   return (
     <div class="audioSetting">
       <div class="sliderHolder">
-        <p class="settingsName">{name}</p>
-        <input class="audioSlider" type="range" min={min} max={max} step={step} value={currentValue} onChange={OnSliderChanged}/>
-        <p class="audioSetting-value">{ currentValue }</p>
+        <p class="w-auto">{name}</p>
+        <div className='wiggly' style={{ '--p': p, '--angle': `${angle}deg` }}>
+          <input class="audioSlider" type="range" min={min} max={max} step={step} value={currentValue} onChange={OnSliderChanged}/>
+        </div>
+        <p class="w-[15%]">{ currentValue }</p>
       </div>
     </div>
   );

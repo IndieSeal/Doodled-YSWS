@@ -6,10 +6,6 @@
     justify-content: flex-start;
 }
 
-.settingsName{
-    width: auto;
-}
-
 .sliderHolder{
     width: 100%;
     display: flex;
@@ -18,10 +14,59 @@
     gap: 16px;
 }
 
-.audioSlider{
-    width: 50%;
+/* Original inspo: https://css-tip.com/wiggly-range-slider/ */
+.wiggly{
+    --t: 22px;
+    --angle: 45deg;
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cpath d='M0 10 Q10 2 20 10 T40 10' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+    position: relative;
+    isolation: isolate;
+    height: 30px;
+    flex: 0 0 50%;
+    min-width: 140px;
 }
 
-.audioSetting-value{
-    width: 15%;
+.wiggly::before,
+.wiggly::after{
+    z-index: 0;
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    height: 20px;
+    background: var(--wave) repeat-x left center / 40px 20px;
+    pointer-events: none;
+}
+.wiggly::before{ width: 100%; opacity: 0.25; }
+.wiggly::after{ width: calc(var(--t) / 2 + (100% - var(--t)) * var(--p)); }
+
+.wiggly input{
+    z-index: 1;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+.wiggly input::-webkit-slider-runnable-track{ background: transparent; height: 30px; }
+.wiggly input::-moz-range-track{ background: transparent; }
+
+.wiggly input::-webkit-slider-thumb{
+    -webkit-appearance: none;
+    width: var(--t);
+    height: var(--t);
+    transform: rotate(var(--angle));
+    margin-top: 4px;
+    border: 4px solid black;
+    background: white;
+    border-radius: 55% 45% 60% 40% / 45% 55% 45% 55%;
+}
+.wiggly input::-moz-range-thumb{
+    width: var(--t); height: var(--t);
+    border: 4px solid black;
+    background: white;
+    border-radius: 55% 45% 60% 40% / 45% 55% 45% 55%;
 }
