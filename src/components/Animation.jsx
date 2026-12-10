@@ -2,6 +2,30 @@ import { useState, useEffect, useRef } from 'react'
 import '../css/Animation.css'
 import { FloatSlider } from './Components.jsx'
 import { vampire, star } from '../assets/assets.js';
+import { Water } from '@paper-design/shaders-react';
+
+export function WaterImage({ url, className }) {
+  return (
+    <div className={className}>
+      <Water
+        image={url}
+        width="100%"
+        height="100%"
+        colorBack="#ffffff00"
+        colorHighlight="#ffffff"
+        speed={0.6}
+        scale={1}
+        size={1}
+        highlights={0}
+        layering={0}
+        waves={0.1}
+        fit="contain"
+        caustic={0}
+        edges={0.8}
+      />
+    </div>
+  );
+}
 
 function Animation() {
   const [directionY, setDirectionY] = useState(0.5)

@@ -1,17 +1,29 @@
+import { useEffect, useState } from 'react'
 import '../css/About.css'
 import '../css/Animation.css'
-import { doodlepack, orph_bake } from '../assets/assets'
+import { doodlepack, orph_bake1, orph_bake2 } from '../assets/assets'
+import { WaterImage } from './Animation'
 
 // I'm unsure on why tab got so HUGE, and I honestly got no idea on how to fix it
 function About() {
+    const [frameI, setFrameI] = useState(1);
+    const delayBetweenDoodles = 1500;
+
+    useEffect(() => {
+        const interval = setInterval(() => setFrameI(i => i + 1), delayBetweenDoodles);
+        return () => clearInterval(interval);
+    }, [])
+
+    const orph_bake = (frameI % 2) == 0 ? orph_bake1 : orph_bake2;
+
     return (
-        <section id='about' className='flex justify-left flex-row w-[65%] mx-auto my-12'>
+        <section id='about' className='flex justify-left flex-row w-[65%] mx-auto mt-12'>
             <div className='flex flex-col w-[28%] mr-24'>
                 <p className='text-xl font-bold'>About</p>
                 <p className='w-full h-20'>Your doodles <b>MUST</b> be an important part of your project.</p>
                 <div className='flex flex-col gap-8'>
-                    <img src={ doodlepack }/>
-                    <img className='scale-[1.8]' src={ orph_bake }/>
+                    <WaterImage url={doodlepack} className='w-full aspect-square'/>
+                    <WaterImage url={orph_bake} className='w-full aspect-square scale-[1.8]'/>
                 </div>
             </div>
             <div className='flex flex-col mt-3 gap-2 w-[60%]'>
