@@ -51,7 +51,7 @@ function Animation() {
         </filter>
       </svg>
 
-      <section className="flex flex-col mx-auto mt-8">
+      <section id='animation' className="flex flex-col mx-auto mt-8">
         <section className='flex w-full items-center justify-center flex-col mb-4'>
           <p className='text-lg font-bold'>Not sure if you want to animate?</p>
           <p className='text-lg'><span className='sketchy-underline'>Let's try giving motion to our doodles with code!</span></p>

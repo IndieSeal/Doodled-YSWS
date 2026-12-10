@@ -23,7 +23,7 @@ function About() {
                 <p className='w-full h-20'>Your doodles <b>MUST</b> be an important part of your project.</p>
                 <div className='flex flex-col gap-8'>
                     <WaterImage url={doodlepack} className='w-full aspect-square'/>
-                    <WaterImage url={orph_bake} className='w-full aspect-square scale-[1.8]'/>
+                    <WaterImage url={orph_bake} className='w-full aspect-square scale-[1.25]'/>
                 </div>
             </div>
             <div className='flex flex-col mt-3 gap-2 w-[60%]'>

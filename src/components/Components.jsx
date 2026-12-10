@@ -24,3 +24,11 @@ export function FloatSlider({ name, min, max, step = 0.1, value, onChange}) {
     </div>
   );
 }
+
+export function Separator({ width = '75%' }){
+  return(
+    <div className='flex w-full justify-center'>
+      <span className='sketchy-underline' style={{ width: width }}></span>
+    </div>
+  );
+}

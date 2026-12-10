@@ -3,7 +3,7 @@
 .half{
     display: flex;
     width: 50%;
-    margin: 0px 100px;
+    margin: 0px 50px;
 
     align-items: flex-start;
     flex-direction: column;
