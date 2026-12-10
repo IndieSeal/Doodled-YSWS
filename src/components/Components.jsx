@@ -15,11 +15,11 @@ export function FloatSlider({ name, min, max, step = 0.1, value, onChange}) {
   return (
     <div class="audioSetting">
       <div class="sliderHolder">
-        <p class="w-auto">{name}</p>
+        <p class="w-auto text-left whitespace-nowrap">{name}</p>
         <div className='wiggly' style={{ '--p': p, '--angle': `${angle}deg` }}>
           <input class="audioSlider" type="range" min={min} max={max} step={step} value={currentValue} onChange={OnSliderChanged}/>
         </div>
-        <p class="w-[15%]">{ currentValue }</p>
+        <p class="w-fit md:w-[15%]">{ currentValue }</p>
       </div>
     </div>
   );

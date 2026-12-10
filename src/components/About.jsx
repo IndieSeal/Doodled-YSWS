@@ -20,14 +20,14 @@ function About() {
         <section id='about' className='flex flex-col md:flex-row gap-8 md:gap-[5vw] w-full md:w-[65%] mx-auto px-6 md:px-0'>
             <div className='flex flex-col md:w-1/3 max-md:items-center'>
                 <p className='font-bold text-2xl md:text-[clamp(1.5rem,2.4vw,3rem)]'>About</p>
-                <p className='mb-6 md:text-[clamp(1rem,1.7vw,2rem)]'>Your doodles <b>MUST</b> be an important part of your project.</p>
+                <p className='mb-6 max-md:text-center md:text-[clamp(1rem,1.7vw,2rem)]'>Your doodles <b>MUST</b> be an important part of your project.</p>
 
                 <div className='grid w-full grid-cols-2 gap-12 md:grid-cols-1 md:grid-rows-2 md:gap-8 md:flex-1 md:[contain:size]'>
                     <WaterImage url={doodlepack} className='w-full aspect-square md:aspect-auto md:h-full scale-[1.2]'/>
                     <WaterImage url={orph_bake} className='w-full aspect-square md:aspect-auto md:h-full scale-[1.2]'/>
                 </div>
             </div>
-            <div className='flex flex-col gap-10 md:w-2/3 md:mt-3 text-base md:text-[clamp(1rem,1.7vw,2rem)]'>
+            <div className='flex flex-col gap-3 md:gap-10 md:w-2/3 md:mt-3 text-base md:text-[clamp(1rem,1.7vw,2rem)]'>
                 <p><b>Doodled</b> is a (draft)YSWS Program where we want you to take the first step, to stop feeling afraid about your art skills.
                 You make games, websites or anything that involves making visuals! Then, make it exist and make sure that those doodles are a core part of your project.
                 </p>
