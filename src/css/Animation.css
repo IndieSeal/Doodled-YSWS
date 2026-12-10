@@ -48,6 +48,11 @@
     animation: boil 2.3s steps(1) infinite;
 }
 
+.sketchy-underline.s::after{
+    left: -4px;
+    right: -4px;
+}
+
 @keyframes boil{
     0%   { filter: url(#sketchy); }
     50%  { filter: url(#sketchy2); }

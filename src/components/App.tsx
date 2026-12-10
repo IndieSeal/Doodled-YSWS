@@ -13,7 +13,7 @@ function App() {
             <a className='rsvp' href={RSVP_HREF} target='_blank'>RSVP</a>
           </div>
           <div className='half'>
-            <p>Here should lie a bunch of doodles</p>
+            <p>Here should lie a bunch of doodles (and it would be really cool with a shader that shows a pencil slowly drawing them)</p>
           </div>
         </div>
       </section>
