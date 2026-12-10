@@ -6,7 +6,7 @@ function App() {
   return (
     <>
       <section className="center">
-        <div className='halfer'>
+        <div className='flex w-full'>
           <div className='half'>
             <img className='logo big' src={logo}></img>
             <p>A YSWS program where you bring your software projects to life, by lowering the scope a little and doodling!</p>

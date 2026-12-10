@@ -1,4 +1,4 @@
-import '../css/App.css'
+import '../css/Header.css'
 import { heart, logo } from '../assets/assets';
 
 export const RSVP_HREF = 'https://rsvp.soon.it/doodled-ysws';
