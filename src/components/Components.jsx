@@ -4,7 +4,7 @@ import '../css/Components.css'
 export function FloatSlider({ name, min, max, step = 0.1, value, onChange}) {
   const [currentValue, setCurrentValue] = useState(value)
   const p = (currentValue - min) / (max - min);
-  const angle = p * 360
+  const angle = p * 360 * 3
 
   function OnSliderChanged(e){
     var val = Number(e.target.value);

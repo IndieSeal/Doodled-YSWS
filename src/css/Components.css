@@ -63,10 +63,14 @@
     border: 4px solid black;
     background: white;
     border-radius: 55% 45% 60% 40% / 45% 55% 45% 55%;
+
+    box-shadow: none;
 }
 .wiggly input::-moz-range-thumb{
     width: var(--t); height: var(--t);
     border: 4px solid black;
     background: white;
     border-radius: 55% 45% 60% 40% / 45% 55% 45% 55%;
+
+    box-shadow: none;
 }

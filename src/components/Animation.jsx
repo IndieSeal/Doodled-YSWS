@@ -1,9 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import '../css/Animation.css'
 import { FloatSlider } from './Components.jsx'
-
-import vampire from '../assets/vampire.svg';
-import star from '../assets/star_trail.png';
+import { vampire, star } from '../assets/assets.js';
 
 function Animation() {
   const [directionY, setDirectionY] = useState(0.5)
@@ -31,7 +29,7 @@ function Animation() {
 
       <section className="flex flex-col mx-auto mt-8">
         <section className='flex w-full items-center justify-center flex-col mb-4'>
-          <p className='text-lg font-bold'>Not sure you want to animate?</p>
+          <p className='text-lg font-bold'>Not sure if you want to animate?</p>
           <p className='text-lg'><span className='sketchy-underline'>Let's try giving motion to our doodles with code!</span></p>
         </section>
         <div className='flex flex-col w-[75%] m-auto gap-6'>
