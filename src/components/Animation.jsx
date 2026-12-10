@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
-import './App.css'
+import '../css/App.css'
 import { FloatSlider } from './Components.jsx'
 
-import vampire from './assets/vampire.svg';
-import star from './assets/star_trail.png';
+import vampire from '../assets/vampire.svg';
+import star from '../assets/star_trail.png';
 
 function Animation() {
   const [directionY, setDirectionY] = useState(0.5)

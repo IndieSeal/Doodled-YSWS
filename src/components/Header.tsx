@@ -1,5 +1,5 @@
-import './App.css'
-import logo from './assets/react.svg';
+import '../css/App.css'
+import logo from '../assets/react.svg';
 
 export const RSVP_HREF = 'https://rsvp.soon.it/doodled-ysws';
 

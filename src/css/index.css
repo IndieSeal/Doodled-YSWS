@@ -43,7 +43,7 @@ body::before{
   position: absolute;
   inset: 0;
 
-  background-image: url('assets/squigglyBg.jpg');
+  background-image: url('../assets/squigglyBg.jpg');
   background-attachment: scroll;
     
   background-repeat: repeat;

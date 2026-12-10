@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import './Components.css'
+import '../css/Components.css'
 
 export function FloatSlider({ name, min, max, step = 0.1, value, onChange}) {
   const [currentValue, setCurrentValue] = useState(value)
