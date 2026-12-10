@@ -17,16 +17,17 @@ function About() {
     const orph_bake = (frameI % 2) == 0 ? orph_bake1 : orph_bake2;
 
     return (
-        <section id='about' className='flex justify-left flex-row w-[65%] mx-auto mt-12'>
-            <div className='flex flex-col w-[28%] mr-24'>
-                <p className='text-xl font-bold'>About</p>
-                <p className='w-full h-20'>Your doodles <b>MUST</b> be an important part of your project.</p>
-                <div className='flex flex-col gap-8'>
-                    <WaterImage url={doodlepack} className='w-full aspect-square'/>
-                    <WaterImage url={orph_bake} className='w-full aspect-square scale-[1.25]'/>
+        <section id='about' className='flex flex-col md:flex-row gap-8 md:gap-[5vw] w-full md:w-[65%] mx-auto px-6 md:px-0'>
+            <div className='flex flex-col md:w-1/3 max-md:items-center'>
+                <p className='font-bold text-2xl md:text-[clamp(1.5rem,2.4vw,3rem)]'>About</p>
+                <p className='mb-6 md:text-[clamp(1rem,1.7vw,2rem)]'>Your doodles <b>MUST</b> be an important part of your project.</p>
+
+                <div className='grid w-full grid-cols-2 gap-12 md:grid-cols-1 md:grid-rows-2 md:gap-8 md:flex-1 md:[contain:size]'>
+                    <WaterImage url={doodlepack} className='w-full aspect-square md:aspect-auto md:h-full scale-[1.2]'/>
+                    <WaterImage url={orph_bake} className='w-full aspect-square md:aspect-auto md:h-full scale-[1.2]'/>
                 </div>
             </div>
-            <div className='flex flex-col mt-3 gap-2 w-[60%]'>
+            <div className='flex flex-col gap-10 md:w-2/3 md:mt-3 text-base md:text-[clamp(1rem,1.7vw,2rem)]'>
                 <p><b>Doodled</b> is a (draft)YSWS Program where we want you to take the first step, to stop feeling afraid about your art skills.
                 You make games, websites or anything that involves making visuals! Then, make it exist and make sure that those doodles are a core part of your project.
                 </p>
