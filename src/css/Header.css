@@ -18,9 +18,3 @@
     align-items: center;
     text-align: center;
 }
-
-.aboutSection p, .join-us a{
-    @media (max-width: 768px) {
-        font-size: medium;
-    }
-}

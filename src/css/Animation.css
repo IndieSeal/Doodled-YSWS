@@ -1,7 +1,4 @@
 .square{
-    position: relative;
-    isolation: isolate;
-
     display: flex;
     justify-content: center;
     align-items: flex-end;
@@ -9,8 +6,7 @@
     box-sizing: border-box;
     overflow: hidden;
 
-    border-radius: 25px;
-    background-color: rgba(255, 255, 255, 0.513);
+    background-color: rgba(255, 255, 255, 0.5);
 
     width: 192px;
     height: 192px;
@@ -18,14 +14,20 @@
     padding: 16px;
 }
 
-.square::after{
+.sketchy-border{
+    position: relative;
+    isolation: isolate;
+}
+
+.sketchy-border::before{
     content: "";
     position: absolute;
-    inset: 0px;
-    border: solid black 5px;
-    border-radius: 22px;
+    inset: var(--sketch-inset, 0px);
+    border: var(--sketch-width, 5px) solid var(--sketch-color, black);
+    border-radius: var(--sketch-radius, 25px);
     filter: url(#sketchy);
     pointer-events: none;
+    z-index: var(--sketch-z, -1);
 }
 
 .sketchy-underline{

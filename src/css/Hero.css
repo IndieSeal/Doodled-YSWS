@@ -9,6 +9,13 @@
     flex-direction: column;
 
     gap: 15px;
+
+    @media (max-width: 768px){
+        width: calc(100% - 24px);
+        margin: auto;
+        align-items: center;
+        text-align: center;
+    }
 }
 
 .rsvp {
@@ -21,7 +28,9 @@
     width: 100px;
     height: 50px;
 
-    border: 1px solid #333;
+    --sketch-width: 4px;
+    --sketch-radius: 13px;
+
     background-color: transparent;
     color: #222;
 

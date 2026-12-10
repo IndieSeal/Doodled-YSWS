@@ -214,7 +214,7 @@ function BouncyMotion({ directionY = 0, bounceHeight = 0, bounceSpeed = 0,
   }, [directionY, bounceHeight, bounceSpeed, tiltAmount, squashAmount]);
 
   return (
-    <div className='square'>
+    <div className='square sketchy-border'>
       <div ref={visualRef} className="bouncy-visual">
         {children}
       </div>
@@ -252,7 +252,7 @@ function Rotation3D({ rotationSpeed = 0, jumpingHeight = 0, jumpingSpeed = 0, ch
   }, [ rotationSpeed, jumpingHeight, jumpingSpeed ]);
 
   return (
-    <div className='square'>
+    <div className='square sketchy-border'>
       <div ref={visualRef} className="bouncy-visual">
         {children}
       </div>
