@@ -12,7 +12,7 @@ function About() {
                 <p className='font-bold text-2xl md:text-[clamp(1.5rem,2.4vw,3rem)]'>About</p>
                 <p className='mb-6 max-md:text-center md:text-[clamp(1rem,1.7vw,2rem)]'>Your doodles <b>MUST</b> be an important part of your project.</p>
 
-                <WaterImage url={doodlepack} className='w-full min-w-[220px] max-w-[340px] aspect-square scale-[1.2]'/>
+                <WaterImage url={doodlepack} className='w-full min-w-[220px] max-w-[340px] aspect-square'/>
             </div>
             <div className='flex flex-col gap-3 md:gap-10 md:w-2/3 md:mt-3 text-base md:text-[clamp(1rem,1.7vw,2rem)]'>
                 <p><b>Doodled</b> is a (draft)YSWS Program where we want you to take the first step, to stop feeling afraid about your art skills.
