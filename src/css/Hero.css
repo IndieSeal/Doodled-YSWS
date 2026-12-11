@@ -42,7 +42,7 @@
 
 .logo.big{
     align-self: center;
-    width: clamp(200px, 30vw, 500px);
+    width: clamp(200px, 30vw, 300px);
 }
 
 .no-decoration{

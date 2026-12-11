@@ -1,4 +1,4 @@
-export { default as logo } from './orpheusStruggle.png';
+export { default as logo } from './orpheusScared.png';
 
 export { default as orph_scared_b } from './orpheusScaredBeta.png';
 export { default as orph_scared } from './orpheusScared.png';
