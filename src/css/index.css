@@ -57,15 +57,20 @@ body::before{
 }
 
 .text-fluid{
-    font-size: 1rem;
+  font-size: 1rem;
 }
 
 .title-fluid{
-    font-size: 1.5rem;
-    font-weight: bold;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.text-xs-fluid{
+  font-size: 0.5rem;
 }
 
 @media (min-width: 768px){
-    .text-fluid{ font-size: clamp(1rem, 1.7vw, 2rem); }
-    .title-fluid{ font-size: clamp(1.5rem, 2.4vw, 3rem); }
+  .text-xs-fluid{ font-size: clamp(0.5rem, 0.9vw, 1rem); }  
+  .text-fluid{ font-size: clamp(1rem, 1.7vw, 2rem); }
+  .title-fluid{ font-size: clamp(1.5rem, 2.4vw, 3rem); }
 }
