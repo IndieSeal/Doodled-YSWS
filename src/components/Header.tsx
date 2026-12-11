@@ -17,7 +17,7 @@ function Header() {
         </a>
         <div className='join-us gap-4 md:gap-8 max-md:hidden'>
           <a className='no-decoration' href={aboutHref}>ABOUT</a>
-          <a className='no-decoration' href={animationHref}>ANIMATION</a>
+          <a className='no-decoration' href={animationHref}>EXTRAS</a>
           <a className='no-decoration' href={faqHref}>FAQ</a>
           {/*<a className='no-decoration' href={RSVP_HREF} target='_blank'>RSVP</a>*/}
         </div>
