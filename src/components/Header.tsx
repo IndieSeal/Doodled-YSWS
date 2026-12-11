@@ -7,6 +7,7 @@ function Header() {
   const heroHref = '#hero';
   const aboutHref = '#about';
   const animationHref = '#animation';
+  const faqHref = '#faq';
 
   return (
     <section className='flex flex-col mx-auto mb-12 text-lg'>
@@ -17,6 +18,7 @@ function Header() {
         <div className='join-us gap-4 md:gap-8 max-md:hidden'>
           <a className='no-decoration' href={aboutHref}>ABOUT</a>
           <a className='no-decoration' href={animationHref}>ANIMATION</a>
+          <a className='no-decoration' href={faqHref}>FAQ</a>
           {/*<a className='no-decoration' href={RSVP_HREF} target='_blank'>RSVP</a>*/}
         </div>
       </header>
