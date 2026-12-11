@@ -18,7 +18,7 @@ function About() {
                 <p><b>Doodled</b> is a (draft)YSWS Program where we want you to take the first step, to stop feeling afraid about your art skills.
                 <br/><br/>You make games, websites or anything that involves making visuals! Then, make it exist and make sure that those doodles are a core part of your project.
                 </p>
-                <div className='flex flex-col w-full items-center'>
+                <div className='flex flex-col w-full'>
                     <p>Take it from idea, and make it into something real!</p>
                     <div className='flex flex-row w-full justify-center items-center gap-4'>
                         <img className='min-w-[112px] max-w-[224px] object-contain' src={orph_scared_b}/>
