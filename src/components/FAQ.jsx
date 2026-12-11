@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import '../css/FAQ.css'
 import '../css/Animation.css'
 
-import { orph_bake1, orph_bake2 } from '../assets/assets'
+import { orph_bake1, orph_bake2, no_ai, allowed_ages } from '../assets/assets'
 import { WaterImage } from './Animation'
 
 function FAQ() {
@@ -24,22 +24,24 @@ function FAQ() {
         { /* Participation */ }
         <details className='sketchy-border' style={{ '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
           <summary>Who can join?</summary>
-          <div className='flex mt-2 pl-6 flex-row'>
+          <div className='flex mt-2 pl-6 flex-col'>
               <p>
                 •  Anyone who is 13-18 years old! Feel free to join and make some dope projects &lt;3
               </p>
+              <WaterImage url={allowed_ages} className='w-full mx-auto min-w-[220px] max-w-[340px] aspect-square scale-[1.1]'/>
           </div>
         </details>
 
         { /* Question about AI */ }
         <details className='sketchy-border' style={{ '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
           <summary>Can I use AI?</summary>
-          <div className='flex mt-2 pl-6 flex-row'>
+          <div className='flex mt-2 pl-6 flex-col'>
               <p>
                   •  Any <span className='sketchy-underline s text-red-500'>AI Art</span> found in your project will make your project be <span className='text-red-500'>rejected</span>.
                   <br/><br/>
-                  •  In the case of code, AI can help you with a MAXIMUM amount of 15%, though we HIGHLY recommend avoiding it, as we're trying to learn new things!
+                  •  In the case of code, AI can help you with debugging, though we HIGHLY recommend avoiding it, as we're trying to learn new things!
               </p>
+              <WaterImage url={no_ai} className='w-full mx-auto min-w-[220px] max-w-[340px] aspect-square scale-[1]'/>
           </div>
         </details>
 

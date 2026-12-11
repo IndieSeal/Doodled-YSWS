@@ -12,4 +12,7 @@ export { default as orph_bake } from './baker.png';
 export { default as orph_bake1 } from './bakerF1.png';
 export { default as orph_bake2 } from './bakerF2.png';
 
+export { default as allowed_ages } from './allowedAges.png';
+export { default as no_ai } from './noAI.png';
+
 export { default as rsvp_mountain } from './rsvpMountain.png';

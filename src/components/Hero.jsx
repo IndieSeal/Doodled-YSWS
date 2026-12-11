@@ -6,7 +6,8 @@ import { logo, orph_scared_b } from '../assets/assets.js';
 function Hero() {
   const [curLogo, setCurLogo] = useState(logo);
   function onClicky(){
-    setCurLogo(curLogo == logo ? orph_scared_b : logo);
+    //maybe later
+    //setCurLogo(curLogo == logo ? orph_scared_b : logo);
   }
 
   return (
