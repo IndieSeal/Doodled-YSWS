@@ -40,17 +40,6 @@ function Animation() {
   
   return (
     <>
-      <svg width="0" height="0" style={{ position: 'absolute' }}>
-        <filter id="sketchy">
-          <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="4" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" />
-        </filter>
-        <filter id="sketchy2">
-          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="7" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" />
-        </filter>
-      </svg>
-
       <section id='animation' className="text-fluid flex flex-col mx-auto mt-8">
         <section className='flex w-full items-center justify-center flex-col mb-4'>
           <p className='title-fluid text-center font-bold'>Not sure if you want to animate?</p>
