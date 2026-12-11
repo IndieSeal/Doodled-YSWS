@@ -43,6 +43,7 @@
 .logo.big{
     align-self: center;
     width: clamp(200px, 30vw, 300px);
+    object-fit: contain;
 }
 
 .no-decoration{
