@@ -4,7 +4,7 @@ import {logo} from '../assets/assets.js';
 
 function Hero() {
   return (
-    <section id='hero' className="flex min-h-screen items-center w-full md:w-[75%] mx-auto mb-12">
+    <section id='hero' className="text-fluid flex min-h-screen items-center w-full md:w-[75%] mx-auto mb-12">
       <div className='flex w-full max-md:flex-col items-center'>
         <div className='half'>
           <img className='logo big' src={logo}></img>

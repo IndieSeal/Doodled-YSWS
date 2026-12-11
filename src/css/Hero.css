@@ -19,17 +19,20 @@
 }
 
 .rsvp {
-    @apply uppercase tracking-widest text-sm font-semibold;
+    @apply uppercase tracking-widest font-semibold;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    width: 100px;
-    height: 50px;
+    font-size: 1em;
 
-    --sketch-width: 4px;
-    --sketch-radius: 13px;
+    width: 7em;
+    height: 3.5em;
+
+    --sketch-width: 0.25em;
+    --sketch-radius: 0.7em;
+    --sketch-inset: 0.45em;
 
     background-color: transparent;
     color: #222;
@@ -39,7 +42,7 @@
 
 .logo.big{
     align-self: center;
-    width: 300px;
+    width: clamp(200px, 30vw, 500px);
 }
 
 .no-decoration{

@@ -17,7 +17,7 @@ function FAQ() {
   const orph_bake = (frameI % 2) == 0 ? orph_bake1 : orph_bake2;
 
   return (
-    <section id='faq' className="flex flex-col w-[90%] md:w-[75%] mx-auto mb-12 gap-4">
+    <section id='faq' className="text-fluid flex flex-col w-[90%] md:w-[75%] mx-auto mb-12 gap-4">
       <h2 className='font-bold'>Frquently Asked Questions</h2>
 
       <div className='flex flex-col gap-5'>

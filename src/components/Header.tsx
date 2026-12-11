@@ -10,7 +10,7 @@ function Header() {
   const faqHref = '#faq';
 
   return (
-    <section className='flex flex-col mx-auto mb-12 text-lg'>
+    <section className='text-fluid flex flex-col mx-auto mb-12 text-lg'>
       <header className='aboutSection'>
         <a href={heroHref} className='h-full'>
           <img src={logo} className='h-full'></img>
