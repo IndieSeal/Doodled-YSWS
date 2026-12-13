@@ -31,6 +31,34 @@
   box-sizing: border-box;
 }
 
+html{
+  cursor: var(--normal-cursor);
+}
+
+button{
+  cursor: var(--point-cursor);
+}
+
+a{
+  cursor: var(--point-cursor);
+}
+
+summary{
+  cursor: var(--point-cursor);
+}
+
+input[type="range"] {
+  cursor: var(--point-cursor);
+}
+
+input[type="checkbox"] {
+  cursor: var(--point-cursor);
+}
+
+area{
+  cursor: var(--point-cursor);
+}
+
 body{
   position: relative;
   min-height: 100vh;
