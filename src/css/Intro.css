@@ -1,0 +1,31 @@
+#intro-element{
+    animation-name: intro;
+    animation-duration: 2s;
+    animation-timing-function: cubic-bezier();
+    animation-play-state: paused;
+}
+
+#intro-element.loaded{
+    animation-play-state: running;
+}
+
+@keyframes intro {
+    0%{
+        transform: scale(100);
+    }
+    10%{
+        transform: scaleX(1) scaleY(1);
+    }
+    75%{
+        transform: scaleX(1.2) scaleY(0.5) translateY(250%);
+    }
+    85%{
+        transform: scalex(0.85) scaleY(1.15) translateY(20%);
+    }
+    93%{
+        transform: scalex(1.7) scaleY(0.15) translateY(0%);
+    }
+    100%{
+        transform: scalex(1) scaleY(1);
+    }
+}
