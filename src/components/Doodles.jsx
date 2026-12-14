@@ -3,7 +3,7 @@ import { useState, useEffect, useId } from 'react';
 import { doodle_over } from '../assets/assets';
 import '../css/Doodled.css';
 
-export function DoodleOver({ onDone, enabled = true, waitForFade = true, hideOnFinish = false, children }) {
+export function DoodleOver({ onDone, enabled = true, waitForFade = true, hideOnFinish = false, scale = 1, children }) {
     const [gifLoaded, setGifLoaded] = useState(false);
     const [finished, setFinished] = useState(false);
     const id = useId().replace(/:/g, '');
@@ -22,7 +22,8 @@ export function DoodleOver({ onDone, enabled = true, waitForFade = true, hideOnF
     return (
         <div className="relative inline-block">
             {enabled && (hideOnFinish == true && finished) == false && (
-                <img key={id} style={{opacity: finished ? 0 : 1, transition: 'opacity 1.5s ease'}} className="absolute inset-0 size-full object-fill pointer-events-none z-10"
+                <img key={id} style={{opacity: finished ? 0 : 1, transform: `scale(${scale})`, transition: 'opacity 1.5s ease'}}
+                    className="absolute inset-0 size-full object-contain pointer-events-none z-10"
                     src={`${doodle_over}?replay=${id}`} onLoad={() => setGifLoaded(true)}
                 />
             )}
@@ -38,12 +39,12 @@ export function DoodleOver({ onDone, enabled = true, waitForFade = true, hideOnF
     );
 }
 
-export function DoodleOverOnView({ onDone, threshold = 0.1, waitForFade = true, children }) {
+export function DoodleOverOnView({ onDone, threshold = 0.1, waitForFade = true, hideOnFinish = false, scale = 1, children }) {
     const { ref, inView } = useInView({ triggerOnce: true, threshold });
 
     return (
         <div ref={ref} className="inline-block">
-            <DoodleOver enabled={inView} onDone={onDone} waitForFade={waitForFade}>
+            <DoodleOver enabled={inView} onDone={onDone} waitForFade={waitForFade} hideOnFinish={hideOnFinish} scale={scale}>
                 {children}
             </DoodleOver>
         </div>
