@@ -4,6 +4,8 @@ import '../css/Animation.css'
 import { RSVP_HREF } from './Header.tsx'
 import { logo, orph_scared_b } from '../assets/assets.js';
 
+const phaseTypes = { waiting: '', pop: 'pop', wait: 'wait', calm: 'calm', done: 'done' };
+
 function Hero() {
   const logoRef = useRef(null);
   const [curLogo, setCurLogo] = useState(logo);
@@ -38,7 +40,7 @@ function Hero() {
     setPhase('pop');
   }
 
-  const logoClass = { waiting: '', pop: 'pop', wait: 'wait', calm: 'calm', done: 'calm' }[phase];
+  const logoClass = phaseTypes[phase];
 
   return (
     <section id='hero' className="title-fluid flex flex-col min-h-screen text-center justify-center items-center w-[90%] md:w-[75%] mx-auto mb-12">
@@ -47,6 +49,10 @@ function Hero() {
       </img>
       <p className='intro-fade'>A YSWS program where you bring your software projects to life, by lowering the scope a little and doodling!</p>
       <a className='intro-fade rsvp sketchy-border' href={RSVP_HREF} target='_blank'>RSVP</a>
+      { /* I want them to pop up from the center of the screen and into the edges, and then make them swing back and forth */}
+      <div className='intro-fade doodles-pop'>
+
+      </div>
     </section>
   );
 }

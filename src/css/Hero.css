@@ -73,7 +73,7 @@
     animation: none;
 }
 
-.intro-logo.calm{
+.intro-logo.calm, .intro-logo.done{
     visibility: visible;
     animation: none;
     transform: none;
@@ -92,7 +92,7 @@ html[data-intro='playing'] .intro-fade{
 @keyframes intro {
     0%   { transform: translate(var(--center-x), var(--center-y)) scale(100); }
     10%  { transform: translate(var(--center-x), var(--center-y)) scale(var(--base-scale)); }
-    75%  { transform: translate(var(--center-x), calc(var(--center-y) + 40vh)) scale(calc(var(--base-scale) * 0.6), calc(var(--base-scale) * 0.5)); }
+    75%  { transform: translate(var(--center-x), calc(var(--center-y) + 30vh)) scale(calc(var(--base-scale) * 0.6), calc(var(--base-scale) * 0.5)); }
     85%  { transform: translate(var(--center-x), var(--center-y)) scale(calc(var(--base-scale) * 0.55), calc(var(--base-scale) * 1)); }
     93%  { transform: translate(var(--center-x), var(--center-y)) scale(calc(var(--base-scale) * 1.7), calc(var(--base-scale) * 0.15)); }
     100% { transform: translate(var(--center-x), var(--center-y)) scale(calc(var(--base-scale) * 1), calc(var(--base-scale) * 1)); }

@@ -3,6 +3,7 @@ import '../css/About.css'
 import '../css/Animation.css'
 import { doodlepack, orph_bake1, orph_bake2, orph_scared_b, orph_scared, dino_nuggie } from '../assets/assets'
 import { WaterImage } from './Animation'
+import { DoodleOver } from './Doodles'
 
 // I'm unsure on why tab got so HUGE, and I honestly got no idea on how to fix it
 function About() {
@@ -13,7 +14,9 @@ function About() {
                     <p className='font-bold text-2xl title-fluid'>About</p>
                     <p className='mb-6 max-md:text-center'>Your doodles <b>MUST</b> be an important part of your project.</p>
 
-                    <WaterImage url={doodlepack} className='w-full min-w-[220px] max-w-[340px] aspect-square'/>
+                    <DoodleOver>
+                        <WaterImage url={doodlepack} className='w-full min-w-[220px] max-w-[340px] aspect-square'/>
+                    </DoodleOver>
                 </div>
                 <div className='flex flex-col gap-3 md:gap-10 md:w-2/3 md:mt-3'>
                     <p><b>Doodled</b> is a (draft)YSWS Program where we want you to take the first step, to stop feeling afraid about your art skills.

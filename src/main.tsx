@@ -25,16 +25,14 @@ createRoot(document.getElementById('root')!).render(
     </svg>
 
     <Hero/>
-    <div className='intro-fade'>
-      <Doodles/>
-      {/*<Header/>*/} 
-      <Separator/>
-      <About/>
-      <Separator/>
-      {/* <Animation/> */}
-      {/* <Separator/> */}
-      <FAQ/>
-      <Footer/>
-    </div>
+    <Doodles/>
+    {/*<Header/>*/} 
+    <Separator/>
+    <About/>
+    <Separator/>
+    {/* <Animation/> */}
+    {/* <Separator/> */}
+    <FAQ/>
+    <Footer/>
   </StrictMode>,
 )
