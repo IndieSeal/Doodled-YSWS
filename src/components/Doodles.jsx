@@ -1,28 +1,51 @@
-import { useState, useEffect } from 'react';
+import { useInView } from 'react-intersection-observer';
+import { useState, useEffect, useId } from 'react';
 import { doodle_over } from '../assets/assets';
 import '../css/Doodled.css';
 
-export function DoodleOver({ onDone, enabled = false, children }) {
+export function DoodleOver({ onDone, enabled = true, waitForFade = true, hideOnFinish = false, children }) {
     const [gifLoaded, setGifLoaded] = useState(false);
     const [finished, setFinished] = useState(false);
+    const id = useId().replace(/:/g, '');
 
     useEffect(() => {
         if (!enabled || !gifLoaded || finished) return;
 
-        const timeout = setTimeout(() => { setFinished(true); onDone?.(); }, 1000);
+        const timeout = setTimeout(() => {
+            setFinished(true);
+            
+            if(!waitForFade) onDone?.();
+        }, 1200);
         return () => clearTimeout(timeout);
     }, [enabled, gifLoaded, finished, onDone]);
 
     return (
         <div className="relative inline-block">
-            {enabled && !finished && (
-                <img className="absolute inset-0 size-full object-fill pointer-events-none z-10"
-                    src={doodle_over} onLoad={() => setGifLoaded(true)}
+            {enabled && (hideOnFinish == true && finished) == false && (
+                <img key={id} style={{opacity: finished ? 0 : 1, transition: 'opacity 1.5s ease'}} className="absolute inset-0 size-full object-fill pointer-events-none z-10"
+                    src={`${doodle_over}?replay=${id}`} onLoad={() => setGifLoaded(true)}
                 />
             )}
-            <div style={{ opacity: finished ? 1 : 0, transition: 'opacity 1.5s ease' }}>
+            <div onTransitionEnd={(e) => {
+                if (e.propertyName !== 'opacity') return;
+                if (waitForFade) onDone?.();
+            }}
+                style={{ opacity: finished ? 1 : 0, transition: 'opacity 1.5s ease' }}
+            >
                 {children}
             </div>
+        </div>
+    );
+}
+
+export function DoodleOverOnView({ onDone, threshold = 0.1, waitForFade = true, children }) {
+    const { ref, inView } = useInView({ triggerOnce: true, threshold });
+
+    return (
+        <div ref={ref} className="inline-block">
+            <DoodleOver enabled={inView} onDone={onDone} waitForFade={waitForFade}>
+                {children}
+            </DoodleOver>
         </div>
     );
 }

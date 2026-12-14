@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client'
 import './css/index.css'
 import './css/cursor.css'
 //import Header from './components/Header'
-import Doodles from './components/Doodles'
 import Hero from './components/Hero'
 import About from './components/About'
 //import Animation from './components/Animation'
@@ -25,7 +24,6 @@ createRoot(document.getElementById('root')!).render(
     </svg>
 
     <Hero/>
-    <Doodles/>
     {/*<Header/>*/} 
     <Separator/>
     <About/>

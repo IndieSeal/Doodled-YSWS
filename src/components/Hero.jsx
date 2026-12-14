@@ -45,10 +45,7 @@ function Hero() {
 
   return (
     <section id='hero' className="title-fluid flex flex-col min-h-screen text-center justify-center items-center w-[90%] md:w-[75%] mx-auto mb-12">
-<div style={{ position: 'fixed', top: 0, left: 0, zIndex: 99999, background: 'white', color: 'black', fontSize: 14, padding: 4 }}>
-  phase: {phase} | logoLoaded: {String(logoLoaded)}
-</div>
-      <DoodleOver enabled={logoLoaded} onDone={startIntro}>
+      <DoodleOver enabled={logoLoaded} onDone={startIntro} waitForFade={false} hideOnFinish={true}>
         <img
           ref={logoRef}
           className={`logo big ${phase == 'done' ? '' : 'invisible'}`}
