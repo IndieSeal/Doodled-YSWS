@@ -51,49 +51,28 @@
     text-decoration: none;
 }
 
-.intro-logo{
-    --base-scale: 1;
-    --center-x: 0px;
-    --center-y: 0px;
-
-    position: relative;
-    z-index: 9999;
-
-    visibility: hidden;
-    transform: translate(var(--center-x), var(--center-y));
+.intro-ghost{
+    --from-x: 0px; --from-y: 0px; --to-x: 0px; --to-y: 0px;
+    position: fixed; left: 50%; top: 50%; z-index: 9999; pointer-events: none;
+    transform: translate(-50%, -50%);
 }
-
-.intro-logo.pop{
-    visibility: visible;
-    animation: intro 2s ease-out forwards;
-}
-
-.intro-logo.wait{
-    visibility: visible;
+.intro-ghost.pop{ animation: intro 2s ease-out forwards; }
+.intro-ghost.wait{ animation: none; }
+.intro-ghost.calm{
+    position: absolute; left: var(--from-x); top: var(--from-y);
     animation: none;
-}
-
-.intro-logo.calm, .intro-logo.done{
-    visibility: visible;
-    animation: none;
-    transform: none;
+    transform: translate(calc(-50% + var(--to-x)), calc(-50% + var(--to-y)));
     transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.intro-fade{
-    transition: opacity 1s ease;
-}
-
-html[data-intro='playing'] .intro-fade{
-    opacity: 0;
-    pointer-events: none;
-}
+.intro-fade{ transition: opacity 1s ease; }
+html[data-intro='playing'] .intro-fade{ opacity: 0; pointer-events: none; }
 
 @keyframes intro {
-    0%   { transform: translate(var(--center-x), var(--center-y)) scale(100); }
-    10%  { transform: translate(var(--center-x), var(--center-y)) scale(var(--base-scale)); }
-    75%  { transform: translate(var(--center-x), calc(var(--center-y) + 30vh)) scale(calc(var(--base-scale) * 0.6), calc(var(--base-scale) * 0.5)); }
-    85%  { transform: translate(var(--center-x), var(--center-y)) scale(calc(var(--base-scale) * 0.55), calc(var(--base-scale) * 1)); }
-    93%  { transform: translate(var(--center-x), var(--center-y)) scale(calc(var(--base-scale) * 1.7), calc(var(--base-scale) * 0.15)); }
-    100% { transform: translate(var(--center-x), var(--center-y)) scale(calc(var(--base-scale) * 1), calc(var(--base-scale) * 1)); }
+    0%   { transform: translate(-50%, -50%) scale(100); }
+    10%  { transform: translate(-50%, -50%) scale(1); }
+    75%  { transform: translate(-50%, calc(-50% + 50vh)) scale(0.6, 0.5); }
+    85%  { transform: translate(-50%, -50%) scale(0.55, 1); }
+    93%  { transform: translate(-50%, -50%) scale(1.7, 0.15); }
+    100% { transform: translate(-50%, -50%) scale(1, 1); }
 }

@@ -1,15 +1,19 @@
-import { useState, useRef, useLayoutEffect } from 'react'
+import { useState, useRef, useCallback, useLayoutEffect } from 'react'
+import { createPortal } from 'react-dom'
 import '../css/Hero.css'
 import '../css/Animation.css'
 import { RSVP_HREF } from './Header.tsx'
-import { logo, orph_scared_b } from '../assets/assets.js';
-
-const phaseTypes = { waiting: '', pop: 'pop', wait: 'wait', calm: 'calm', done: 'done' };
+import { logo } from '../assets/assets.js';
+import { DoodleOver } from './Doodles'
 
 function Hero() {
   const logoRef = useRef(null);
+  const ghostRef = useRef(null);
   const [curLogo, setCurLogo] = useState(logo);
-  const [phase, setPhase] = useState('waiting');
+  const [logoLoaded, setLogoLoaded] = useState(false);
+  const [phase, setPhase] = useState('waiting'); // waiting → pop → wait → calm → done
+
+  const startIntro = useCallback(() => setPhase('pop'), []);
 
   useLayoutEffect(() => {
     const playing = phase != 'done';
@@ -23,36 +27,50 @@ function Hero() {
   }, []);
 
   useLayoutEffect(() => {
-    if(phase == 'wait'){
-      void logoRef.current.offsetWidth;
+    if (phase == 'wait') {
+      const real = logoRef.current.getBoundingClientRect();
+      const ghost = ghostRef.current;
+
+      ghost.style.setProperty('--from-x', `${window.innerWidth / 2 + window.scrollX}px`);
+      ghost.style.setProperty('--from-y', `${window.innerHeight / 2 + window.scrollY}px`);
+      ghost.style.setProperty('--to-x', `${real.left + real.width / 2 - window.innerWidth / 2}px`);
+      ghost.style.setProperty('--to-y', `${real.top + real.height / 2 - window.innerHeight / 2}px`);
+
+      void ghost.offsetWidth;
       setPhase('calm');
     }
   }, [phase]);
 
-  function onLogoLoad(){
-    if(phase != 'waiting') return;
-
-    const element = logoRef.current;
-    const rect = element.getBoundingClientRect();
-
-    element.style.setProperty('--center-x', `${window.innerWidth/2 - (rect.left + rect.width/2)}px`);
-    element.style.setProperty('--center-y', `${window.innerHeight/2 - (rect.top + rect.height/2)}px`);
-    setPhase('pop');
-  }
-
-  const logoClass = phaseTypes[phase];
+  const showGhost = phase == 'pop' || phase == 'wait' || phase == 'calm';
 
   return (
     <section id='hero' className="title-fluid flex flex-col min-h-screen text-center justify-center items-center w-[90%] md:w-[75%] mx-auto mb-12">
-      <img ref={logoRef} className={`intro-logo logo big ${logoClass}`} src={curLogo} onLoad={onLogoLoad}
-        onAnimationEnd={(e) => phase == 'pop' && setPhase('wait')} onTransitionEnd={(e) => e.propertyName == 'transform' && phase == 'calm' && setPhase('done')}>
-      </img>
+<div style={{ position: 'fixed', top: 0, left: 0, zIndex: 99999, background: 'white', color: 'black', fontSize: 14, padding: 4 }}>
+  phase: {phase} | logoLoaded: {String(logoLoaded)}
+</div>
+      <DoodleOver enabled={logoLoaded} onDone={startIntro}>
+        <img
+          ref={logoRef}
+          className={`logo big ${phase == 'done' ? '' : 'invisible'}`}
+          src={curLogo}
+          onLoad={() => setLogoLoaded(true)}
+          onError={() => setPhase('done')}
+        />
+      </DoodleOver>
+
+      {showGhost && createPortal(
+        <img
+          ref={ghostRef}
+          className={`logo big intro-ghost ${phase}`}
+          src={curLogo}
+          onAnimationEnd={() => phase == 'pop' && setPhase('wait')}
+          onTransitionEnd={(e) => e.propertyName == 'transform' && phase == 'calm' && setPhase('done')}
+        />,
+        document.body
+      )}
+
       <p className='intro-fade'>A YSWS program where you bring your software projects to life, by lowering the scope a little and doodling!</p>
       <a className='intro-fade rsvp sketchy-border' href={RSVP_HREF} target='_blank'>RSVP</a>
-      { /* I want them to pop up from the center of the screen and into the edges, and then make them swing back and forth */}
-      <div className='intro-fade doodles-pop'>
-
-      </div>
     </section>
   );
 }

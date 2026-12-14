@@ -1,53 +1,28 @@
-import { useState } from 'react';
-import { useInView } from "react-intersection-observer";
-import { dino_nuggie, doodle_over } from '../assets/assets';
+import { useState, useEffect } from 'react';
+import { doodle_over } from '../assets/assets';
 import '../css/Doodled.css';
 
-/*function Doodle(){
-    return (
-        <img className='doodle [transform:rotateY(180deg)]' src={dino_nuggie}></img>
-    );
-}*/
+export function DoodleOver({ onDone, enabled = false, children }) {
+    const [gifLoaded, setGifLoaded] = useState(false);
+    const [finished, setFinished] = useState(false);
 
-export function DoodleOver({children}){
-    const [opacity, setOpacity] = useState(0);
-    const [inverseOpacity, setInverseOpacity] = useState(1);
-    const [startOpacity, setStartOpacity] = useState(false);
-    
-    const { ref, inView } = useInView({ triggerOnce: false, threshold: 0.1,
-        onChange: (inView, entry) => {
-            if(inView) setTimeout(() => { setStartOpacity(true); setOpacity(1); setInverseOpacity(0); }, 1000);
-        }
-     });
-    
+    useEffect(() => {
+        if (!enabled || !gifLoaded || finished) return;
+
+        const timeout = setTimeout(() => { setFinished(true); onDone?.(); }, 1000);
+        return () => clearTimeout(timeout);
+    }, [enabled, gifLoaded, finished, onDone]);
+
     return (
-        <div ref={ref} className='relative inline-block'>
-            <img className='absolute size-full object-fill pointer-events-none z-10' style={{ opacity: inverseOpacity, transition: 'opacity 1.5s' }} src={doodle_over} />
-            <div style={{ opacity: opacity, transition: 'opacity 1.5s' }}>
+        <div className="relative inline-block">
+            {enabled && !finished && (
+                <img className="absolute inset-0 size-full object-fill pointer-events-none z-10"
+                    src={doodle_over} onLoad={() => setGifLoaded(true)}
+                />
+            )}
+            <div style={{ opacity: finished ? 1 : 0, transition: 'opacity 1.5s ease' }}>
                 {children}
             </div>
         </div>
     );
 }
-
-// I'm unsure on why tab got so HUGE, and I honestly got no idea on how to fix it
-function Doodles() {
-    /*const containerRef = useRef(null);
-    
-    function spawnDoodle(){
-        const container = containerRef.current;
-
-        const maxX = Math.max(0, container.clientWidth - 100);
-        const maxY = Math.max(0, container.clientHeight - 100);
-        const angle = Math.floor(Math.random() * 31) - 15;
-    }*/
-
-    return (
-        <section className='flex flex-col absolute gap-30'>
-            <img className='doodle' src={dino_nuggie}></img>    
-            <img className='doodle' src={dino_nuggie}></img>
-        </section>
-    );
-}
-
-export default Doodles
