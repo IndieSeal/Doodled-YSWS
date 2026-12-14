@@ -2,7 +2,6 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './css/index.css'
 import './css/cursor.css'
-import Intro from './components/Intro'
 //import Header from './components/Header'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -24,19 +23,16 @@ createRoot(document.getElementById('root')!).render(
       </filter>
     </svg>
 
-    <Intro children={
-      <>
-        {/*<Header/>*/} 
-        <Hero/>
-        <Separator/>
-        <About/>
-        <Separator/>
-        {/* <Animation/> */}
-        {/* <Separator/> */}
-        <FAQ/>
-        <Footer/>
-      </>
-    }
-    />
+    <Hero/>
+    <div className='intro-fade'>
+      {/*<Header/>*/} 
+      <Separator/>
+      <About/>
+      <Separator/>
+      {/* <Animation/> */}
+      {/* <Separator/> */}
+      <FAQ/>
+      <Footer/>
+    </div>
   </StrictMode>,
 )

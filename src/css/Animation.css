@@ -79,3 +79,11 @@
     display: block;
     object-fit: contain;
 }
+
+.doodle{
+    transition: 1s ease-in-out;
+}
+
+.doodle:hover{
+    transform: rotate(30deg);
+}

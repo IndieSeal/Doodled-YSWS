@@ -50,3 +50,50 @@
     color: var(--text);
     text-decoration: none;
 }
+
+.intro-logo{
+    --base-scale: 1;
+    --center-x: 0px;
+    --center-y: 0px;
+
+    position: relative;
+    z-index: 9999;
+
+    visibility: hidden;
+    transform: translate(var(--center-x), var(--center-y));
+}
+
+.intro-logo.pop{
+    visibility: visible;
+    animation: intro 2s ease-out forwards;
+}
+
+.intro-logo.wait{
+    visibility: visible;
+    animation: none;
+}
+
+.intro-logo.calm{
+    visibility: visible;
+    animation: none;
+    transform: none;
+    transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.intro-fade{
+    transition: opacity 1s ease;
+}
+
+html[data-intro='playing'] .intro-fade{
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes intro {
+    0%   { transform: translate(var(--center-x), var(--center-y)) scale(100); }
+    10%  { transform: translate(var(--center-x), var(--center-y)) scale(var(--base-scale)); }
+    75%  { transform: translate(var(--center-x), calc(var(--center-y) + 40vh)) scale(calc(var(--base-scale) * 0.6), calc(var(--base-scale) * 0.5)); }
+    85%  { transform: translate(var(--center-x), var(--center-y)) scale(calc(var(--base-scale) * 0.55), calc(var(--base-scale) * 1)); }
+    93%  { transform: translate(var(--center-x), var(--center-y)) scale(calc(var(--base-scale) * 1.7), calc(var(--base-scale) * 0.15)); }
+    100% { transform: translate(var(--center-x), var(--center-y)) scale(calc(var(--base-scale) * 1), calc(var(--base-scale) * 1)); }
+}
