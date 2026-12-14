@@ -16,3 +16,9 @@ export { default as allowed_ages } from './allowedAges.png';
 export { default as no_ai } from './noAI.png';
 
 export { default as rsvp_mountain } from './rsvpMountain.png';
+
+// Doodles to put around the page
+export { default as dino_nuggie } from './doodles/dinonuggie.png';
+export { default as silly_cat } from './doodles/sillycat.png';
+export { default as smol_seal } from './doodles/smolseal.png';
+export { default as snake_revolver } from './doodles/snakerevolver.png';

@@ -3,10 +3,16 @@
     animation-duration: 2s;
     animation-timing-function: cubic-bezier();
     animation-play-state: paused;
+
+    transform: translateY(-20vh);
 }
 
 #intro-element.loaded{
     animation-play-state: running;
+}
+
+#intro-element.introLoaded{
+    
 }
 
 @keyframes intro {
@@ -17,15 +23,15 @@
         transform: scaleX(1) scaleY(1);
     }
     75%{
-        transform: scaleX(1.2) scaleY(0.5) translateY(250%);
+        transform: scaleX(0.6) scaleY(0.5) translateY(60vh);
     }
     85%{
-        transform: scalex(0.85) scaleY(1.15) translateY(20%);
+        transform: scalex(0.55) scaleY(1) translateY(-20vh);
     }
     93%{
-        transform: scalex(1.7) scaleY(0.15) translateY(0%);
+        transform: scalex(1.7) scaleY(0.15) translateY(-20vh);
     }
     100%{
-        transform: scalex(1) scaleY(1);
+        transform: scalex(1) scaleY(1) translateY(-20vh);
     }
 }

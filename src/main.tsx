@@ -24,18 +24,19 @@ createRoot(document.getElementById('root')!).render(
       </filter>
     </svg>
 
-    <Intro/>
-
-    { /* Intro testing
-
-    {/* <Header/> 
-    <Hero/>
-    <Separator/>
-    <About/>
-    <Separator/>
-    {/* <Animation/> /}
-    {/* <Separator/> /}
-    <FAQ/>
-    <Footer/> */}
+    <Intro children={
+      <>
+        {/*<Header/>*/} 
+        <Hero/>
+        <Separator/>
+        <About/>
+        <Separator/>
+        {/* <Animation/> */}
+        {/* <Separator/> */}
+        <FAQ/>
+        <Footer/>
+      </>
+    }
+    />
   </StrictMode>,
 )
