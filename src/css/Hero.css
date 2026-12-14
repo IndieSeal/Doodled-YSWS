@@ -71,7 +71,7 @@ html[data-intro='playing'] .intro-fade{ opacity: 0; pointer-events: none; }
 @keyframes intro {
     0%   { transform: translate(-50%, -50%) scale(100); }
     10%  { transform: translate(-50%, -50%) scale(1); }
-    75%  { transform: translate(-50%, calc(-50% + 50vh)) scale(0.6, 0.5); }
+    75%  { transform: translate(-50%, calc(-50% + 35vh)) scale(0.6, 0.5); }
     85%  { transform: translate(-50%, -50%) scale(0.55, 1); }
     93%  { transform: translate(-50%, -50%) scale(1.7, 0.15); }
     100% { transform: translate(-50%, -50%) scale(1, 1); }
