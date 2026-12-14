@@ -71,19 +71,11 @@
     display: inline-block;
     transform-origin: center bottom;
 
-    width: 128px;
-    height: 128px;
+    width: 92px;
+    height: 92px;
 }
 
 .bouncy-visual img{
     display: block;
     object-fit: contain;
-}
-
-.doodle{
-    transition: 1s ease-in-out;
-}
-
-.doodle:hover{
-    transform: rotate(30deg);
 }

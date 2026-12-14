@@ -8,7 +8,6 @@ import { WaterImage } from './Animation'
 function About() {
     return (
         <section id='about' className='w-full'>
-            <img className='absolute opacity-15 -z-10 w-64 h-64 object-contain doodle' src={dino_nuggie}></img>
             <div className='text-fluid flex flex-col md:flex-row gap-8 md:gap-[5vw] w-full md:w-[65%] mx-auto px-6 md:px-0'>
                 <div className='flex flex-col md:w-1/3 max-md:items-center'>
                     <p className='font-bold text-2xl title-fluid'>About</p>
