@@ -37,8 +37,8 @@ function Hero() {
   }
 
   return (
-    <section id="hero" data-phase={phase} className="flex flex-col min-h-screen" onAnimationEnd={advance('wave', 'logo')}>
-      <span className="hero-color flex w-full h-[80svh]">
+    <section id="hero" data-phase={phase} className="flex flex-col" onAnimationEnd={advance('wave', 'logo')}>
+      <span className="hero-color flex w-full pt-6">
         <div className="title-fluid flex flex-col text-center justify-center items-center w-[90%] md:w-[75%] mx-auto">
           <div className='relative mb-4'>
             <img ref={logoRef} className="logo big" src={logo} onAnimationEnd={advance('logo', 'done')}/>
@@ -48,7 +48,7 @@ function Hero() {
         </div>
       </span>
 
-      <div className="flex w-full h-[284px] overflow-hidden">
+      <div className="flex w-full h-[5em] md:h-[12.75em] overflow-hidden">
         {/*<img className="size-full object-fill scale-[1.01]" src={ink_waves} />*/}
         <div className="ink-drip" style={{'--ink-path': `url(${ink_waves})`}}/>
       </div>

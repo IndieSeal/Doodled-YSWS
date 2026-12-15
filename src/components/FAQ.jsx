@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import '../css/FAQ.css'
 import '../css/Animation.css'
-
+import { DoodleOverOnView } from './Doodles'
 import { orph_bake1, orph_bake2, no_ai, allowed_ages } from '../assets/assets'
 import { WaterImage } from './Animation'
 
@@ -37,7 +37,9 @@ function FAQ() {
           <div className='flex mt-2 pl-6 flex-col'>
               <p>•  Anyone who is 13-18 years old! From any part of the whole round globe :D!</p>
               <p>•  Feel free to join and make some dope projects &lt;3</p>
-              <WaterImage url={allowed_ages} className='w-full mx-auto min-w-[220px] max-w-[340px] aspect-square scale-[1.1]'/>
+              <DoodleOverOnView>
+                <WaterImage url={allowed_ages} className='w-full mx-auto min-w-[220px] max-w-[340px] aspect-square -translate-x-3 -translate-y-3 md:scale-[1.3]'/>
+              </DoodleOverOnView>
           </div>
         </details>
 
@@ -63,7 +65,9 @@ function FAQ() {
           <summary>Does my art have to look like a doodle?</summary>
           <div className='flex mt-2 pl-6 flex-col'>
             <p>•  Nope! We aren’t enforcing a particular art style. Feel free to make hand-drawn or digital drawings, pixel art, vector art, etc. Make art that feels yours!</p>
-            <WaterImage url={orph_bake} className='w-full mx-auto min-w-[220px] max-w-[340px] aspect-square scale-[1.2]'/>
+            <DoodleOverOnView>
+              <WaterImage url={orph_bake} className='w-full mx-auto min-w-[220px] max-w-[340px] aspect-square -translate-x-3 md:scale-[1.5]'/>
+            </DoodleOverOnView>
           </div>
         </details>
 

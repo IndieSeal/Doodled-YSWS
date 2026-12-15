@@ -25,8 +25,8 @@
 
     background-image: var(--ink-path);
     background-repeat: repeat-x;
-    background-size: 1600px 284px;
-    background-position: center;
+    background-size: auto 100%;
+    background-position: center top;
 }
 
 .logo.big {

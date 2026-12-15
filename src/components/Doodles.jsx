@@ -21,7 +21,7 @@ export function DoodleOver({ onDone, enabled = true, waitForFade = true, hideOnF
     }, [enabled, gifLoaded, finished, onDone]);
 
     return (
-        <div className="relative inline-block">
+        <div className="relative block w-fit mx-auto">
             {enabled && (hideOnFinish == true && finished) == false && (
                 <img key={id} style={{opacity: finished ? 0 : 1, transform: `scale(${scale}) rotate(${randomRotation}deg)`, transition: 'opacity 1.5s ease'}}
                     className="[image-rendering:pixelated] absolute inset-0 size-full object-contain pointer-events-none z-10"
@@ -44,7 +44,7 @@ export function DoodleOverOnView({ onDone, threshold = 0, waitForFade = true, hi
     const { ref, inView } = useInView({ triggerOnce: true, threshold });
 
     return (
-        <div ref={ref} className="inline-block">
+        <div ref={ref} className="block w-full">
             <DoodleOver enabled={inView} onDone={onDone} waitForFade={waitForFade} hideOnFinish={hideOnFinish} scale={scale}>
                 {children}
             </DoodleOver>

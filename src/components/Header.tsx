@@ -1,7 +1,7 @@
 import '../css/Header.css'
 import { logo } from '../assets/assets';
 
-export const RSVP_HREF = 'https://rsvp.soon.it/doodled-ysws';
+export const RSVP_HREF = 'https://hackclub.rsvp/doodled-ysws';
 
 function Header() {
   const heroHref = '#hero';
