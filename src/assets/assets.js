@@ -1,4 +1,4 @@
-export { default as logo } from './orpheusScared.png';
+export { default as logo } from './doodled_white.png';
 
 export { default as orph_scared_b } from './orpheusScaredBeta.png';
 export { default as orph_scared } from './orpheusScared.png';
@@ -18,6 +18,7 @@ export { default as no_ai } from './noAI.png';
 export { default as rsvp_mountain } from './rsvpMountain.png';
 
 export { default as doodle_over } from './IMG_29412.gif';
+export { default as ink_waves } from './wave-divider-animated.svg';
 
 // Doodles to put around the page
 export { default as dino_nuggie } from './doodles/dinonuggie.png';

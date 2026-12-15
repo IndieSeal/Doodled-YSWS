@@ -5,6 +5,8 @@ import './css/cursor.css'
 //import Header from './components/Header'
 import Hero from './components/Hero'
 import About from './components/About'
+import Make from './components/Make'
+import Reason from './components/Reason'
 //import Animation from './components/Animation'
 import FAQ from './components/FAQ'
 import Footer from './components/Footer'
@@ -25,8 +27,11 @@ createRoot(document.getElementById('root')!).render(
 
     <Hero/>
     {/*<Header/>*/} 
-    <Separator/>
     <About/>
+    <Separator/>
+    <Make/>
+    <Separator/>
+    <Reason/>
     <Separator/>
     {/* <Animation/> */}
     {/* <Separator/> */}

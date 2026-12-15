@@ -24,7 +24,7 @@ export function DoodleOver({ onDone, enabled = true, waitForFade = true, hideOnF
         <div className="relative inline-block">
             {enabled && (hideOnFinish == true && finished) == false && (
                 <img key={id} style={{opacity: finished ? 0 : 1, transform: `scale(${scale}) rotate(${randomRotation}deg)`, transition: 'opacity 1.5s ease'}}
-                    className="absolute inset-0 size-full object-contain pointer-events-none z-10"
+                    className="[image-rendering:pixelated] absolute inset-0 size-full object-contain pointer-events-none z-10"
                     src={`${doodle_over}?replay=${id}`} onLoad={() => setGifLoaded(true)}
                 />
             )}

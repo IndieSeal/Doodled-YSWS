@@ -33,8 +33,6 @@
 
 html{
   cursor: var(--normal-cursor);
-
-  overflow-x: hidden;
 }
 
 button{
