@@ -19,6 +19,16 @@
     background-color: #161a2e;
 }
 
+.ink-drip{
+    width: 100%;
+    height: 100%;
+
+    background-image: var(--ink-path);
+    background-repeat: repeat-x;
+    background-size: 1600px 284px;
+    background-position: center;
+}
+
 .logo.big {
     position: relative;
     z-index: 2;

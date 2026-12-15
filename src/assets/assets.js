@@ -18,7 +18,7 @@ export { default as no_ai } from './noAI.png';
 export { default as rsvp_mountain } from './rsvpMountain.png';
 
 export { default as doodle_over } from './IMG_29412.gif';
-export { default as ink_waves } from './wave-divider-animated.svg';
+export { default as ink_waves } from './ink/InkDroplets.svg';
 
 // Doodles to put around the page
 export { default as dino_nuggie } from './doodles/dinonuggie.png';
