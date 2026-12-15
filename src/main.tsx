@@ -2,6 +2,8 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './css/index.css'
 import './css/cursor.css'
+
+import Loader from './components/Loader'
 //import Header from './components/Header'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -24,7 +26,7 @@ createRoot(document.getElementById('root')!).render(
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" />
       </filter>
     </svg>
-
+ 
     <Hero/>
     {/*<Header/>*/} 
     <About/>

@@ -3,9 +3,67 @@
 #hero{
     color: white;
 }
+#hero[data-phase='loading'] {
+    visibility: hidden;
+}
+#hero[data-phase='wave'] {
+    animation: move-ink 2s ease-in-out;
+}
 
-.hero-color{
+@keyframes move-ink {
+    from { transform: translateY(-110vh); }
+    to   { transform: translateY(0); }
+}
+
+.hero-color {
     background-color: #161a2e;
+}
+
+.logo.big {
+    position: relative;
+    z-index: 2;
+    align-self: center;
+    width: clamp(600px, 60vw, 1000px);
+    object-fit: contain;
+}
+
+#hero[data-phase='wave'] .logo.big,
+#hero[data-phase='waiting'] .logo.big {
+    opacity: 0;
+}
+
+#hero[data-phase='logo'] .logo.big {
+    animation: logo-land 0.4s ease-in;
+}
+
+@keyframes logo-land {
+    from { opacity: 0; transform: scale(50); }
+    60% { opacity: 1; }
+    80% { opacity: 1; transform: scale(5); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.hero-item {
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+
+    --i: 0;
+}
+
+#hero[data-phase='done'] .hero-item {
+    opacity: 1;
+    animation: from-behind 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 0.05s);
+}
+
+@keyframes from-behind {
+    from { opacity: 0; transform: translateY(calc(var(--behind, 8rem) * -1)) scale(0.9); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #hero, #hero * { animation: none !important; }
 }
 
 .rsvp {
@@ -29,12 +87,6 @@
     color: white;
 
     box-sizing: border-box;
-}
-
-.logo.big{
-    align-self: center;
-    width: clamp(400px, 50vw, 800px);
-    object-fit: contain;
 }
 
 .no-decoration{

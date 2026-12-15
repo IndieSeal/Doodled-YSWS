@@ -1,4 +1,4 @@
-export { default as logo } from './doodled_white.png';
+export { default as logo } from './doodled_white-cropped.png';
 
 export { default as orph_scared_b } from './orpheusScaredBeta.png';
 export { default as orph_scared } from './orpheusScared.png';
