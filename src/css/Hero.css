@@ -103,3 +103,90 @@
     color: var(--text);
     text-decoration: none;
 }
+
+/* ---------- doodles around the logo ---------- */
+
+/* [data-burst] items stay invisible until useBurst measures + releases them.
+   1) burst-out: center -> real spot (transform)   2) doodle-float: idle drift
+   (translate + rotate, so the two never fight over the same property) */
+[data-burst] { visibility: hidden; }
+[data-burst].burst-go {
+    visibility: visible;
+    animation:
+        burst-out 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.15) calc(var(--bi, 0) * 0.08s) both,
+        doodle-float calc(5s + var(--bi, 0) * 0.6s) ease-in-out calc(0.7s + var(--bi, 0) * 0.08s) infinite both;
+}
+@keyframes burst-out {
+    from { transform: translate(var(--bx, 0), var(--by, 0)) scale(0) rotate(-180deg); }
+    to   { transform: none; }
+}
+/* small wander (~6px) + a few degrees of tilt around the doodle's own --tilt */
+@keyframes doodle-float {
+    0%, 100% { translate: 0 0;      rotate: var(--tilt, 0deg); }
+    25%      { translate: 5px -4px; rotate: calc(var(--tilt, 0deg) + 4deg); }
+    50%      { translate: 1px -7px; rotate: calc(var(--tilt, 0deg) - 1deg); }
+    75%      { translate: -5px -2px; rotate: calc(var(--tilt, 0deg) - 4deg); }
+}
+
+/* mobile: column = [top row] [logo] [bottom row]; md+: row = [left] [logo] [right] */
+.logo-stage {
+    padding-block: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+}
+.doodle-group {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    gap: 0.5rem;
+}
+.hero-doodle {
+    width: clamp(64px, 24vw, 110px);
+    aspect-ratio: 1;
+    object-fit: contain;
+    rotate: var(--tilt, 0deg);
+    user-select: none;
+    pointer-events: none;
+}
+
+.hero-doodle.pixel{
+    image-rendering: pixelated;
+}
+
+@media (min-width: 768px) {
+    .logo-stage {
+        --lw: clamp(360px, 50vw, 860px);      /* logo width  */
+        --lh: calc(var(--lw) * 0.47);         /* logo height (png is ~0.47 as tall as wide) */
+        --s:  clamp(72px, 7.2vw, 112px);      /* doodle size */
+        flex-direction: row;
+        gap: 1rem;
+        padding-block: 0;
+    }
+    .logo-stage .logo.big { width: var(--lw); }
+    .doodle-group {
+        flex-direction: column;
+        width: auto;
+        flex: 0 0 auto;
+        /* column is ~40px taller than the logo, so the hero doesn't grow */
+        gap: clamp(0.5rem, calc((var(--lh) + 40px - 3 * var(--s)) / 2), 3rem);
+    }
+    .hero-doodle { width: var(--s); }
+
+    /* middle doodle of each side pokes outward */
+    .doodle-group > :nth-child(2) { position: relative; }
+    .logo-stage > :first-child > :nth-child(2) { left: calc(var(--s) * -0.5); }
+    .logo-stage > :last-child  > :nth-child(2) { left: calc(var(--s) *  0.5); }
+}
+
+/* bigger screens: a bit more logo + doodle size (text stays ~where it was) */
+@media (min-width: 1024px) {
+    .logo-stage {
+        --lw: clamp(500px, 54vw, 860px);
+        --s:  clamp(80px, 12vw, 280px);
+    }
+}
