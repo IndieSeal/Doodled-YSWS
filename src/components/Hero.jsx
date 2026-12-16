@@ -61,9 +61,9 @@ function Hero() {
 
   return (
     <section id="hero" data-phase={phase} className="flex flex-col" onAnimationEnd={advance('wave', 'logo')}>
-      <span className="hero-color flex w-full pt-6">
+      <span className="hero-color flex w-full md:pt-6">
         <div className="title-fluid flex flex-col text-center justify-center items-center w-[90%] md:w-[75%] mx-auto">
-          <div ref={stageRef} className="logo-stage mb-4">
+          <div ref={stageRef} className="logo-stage">
             <DoodleGroup items={HERO_DOODLES.slice(0, half)} />
             <div className='relative'><img ref={logoRef} className="logo big" src={logo} onAnimationEnd={advance('logo', 'done')}/></div>
             <DoodleGroup items={HERO_DOODLES.slice(half)} />
