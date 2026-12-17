@@ -113,7 +113,7 @@
 [data-burst].burst-go {
     visibility: visible;
     animation:
-        burst-out 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.15) calc(var(--bi, 0) * 0.08s) both,
+        burst-out 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.15) calc(var(--bi, 0) * 0.01s) both,
         doodle-float calc(5s + var(--bi, 0) * 0.6s) ease-in-out calc(0.7s + var(--bi, 0) * 0.08s) infinite both;
 }
 @keyframes burst-out {

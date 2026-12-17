@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react'
 import '../css/Reason.css'
 import '../css/Animation.css'
-import { doodlepack, orph_bake1, orph_bake2, orph_scared_b, orph_scared, dino_nuggie } from '../assets/assets'
+import { doodlepack, orph_bake1, orph_bake2, orph_scared_b, orph_scared, dino_nuggie, ink_splat } from '../assets/assets'
 import { WaterImage } from './Animation'
 import { DoodleOverOnView } from './Doodles'
+import { DoodleLayer } from './Components'
 
 // I'm unsure on why tab got so HUGE, and I honestly got no idea on how to fix it
 function Reason() {
     return (
-        <section id='reason' className='w-full'>
+        <section id='reason' className='relative isolate w-full'>
+            <DoodleLayer items={[
+                { src: dino_nuggie, top: '5%', left: '3%' }
+            ]}/>
             <div className='text-fluid flex flex-col md:flex-row gap-8 md:gap-[5vw] w-full md:w-[65%] mx-auto px-6 md:px-0'>
                 <div className='flex flex-col gap-3 md:gap-10 md:w-2/3 md:mt-3'>
                     <p className='font-bold text-2xl title-fluid'>What's the point?</p>

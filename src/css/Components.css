@@ -74,3 +74,21 @@
 
     box-shadow: none;
 }
+
+.doodle{
+    position: absolute;
+    width: 12em;
+    height: 12em;
+
+    opacity: 0.15;
+    z-index: -10;
+    object-fit: contain;
+    pointer-events: none;
+
+    image-rendering: pixelated;
+
+    @media (max-width: 768px) {
+        width: 6em;
+        height: 6em;
+    }
+}

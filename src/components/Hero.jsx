@@ -5,10 +5,6 @@ import { RSVP_HREF } from './Header.jsx'
 import { logo, ink_waves, dino_nuggie, silly_cat, smol_seal, snake_revolver, heart, star } from '../assets/assets.js'
 import { useBurst } from '../hooks/useBurst.js'
 
-// Have the middle on the left side doodle be more left than the others, and the left side middle one on the right, be more to the left.
-// Have them move in a small radius, preferably with some tilt.
-// DOn't make them take more vertical space,I liked the vritcl spaciing i already had, I just. want the text tonot be pushed down further, so you can always barely see the ink below, at least onn desktop.
-
 // phases: 'loading' → 'wave' → 'logo' → 'done'
 const HERO_DOODLES = [
   { src: dino_nuggie, tilt: -8, pixel: true },

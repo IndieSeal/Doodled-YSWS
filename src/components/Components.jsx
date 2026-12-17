@@ -32,3 +32,11 @@ export function Separator({ width = '75%' }){
     </div>
   );
 }
+
+export function DoodleLayer({ items }) {
+  return items.map((d, i) => (
+    <img key={i} className={`doodle ${d.hideOnMobile ? 'max-md:hidden' : ''}`} src={d.src}
+      style={{ top: d.top, bottom: d.bottom, left: d.left, right: d.right, rotate: `${d.rot ?? 0}deg` }}
+    />
+  ))
+}

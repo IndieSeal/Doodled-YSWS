@@ -20,6 +20,8 @@ export { default as rsvp_mountain } from './rsvpMountain.png';
 export { default as doodle_over } from './IMG_29412.gif';
 export { default as ink_waves } from './ink/InkDroplets.svg';
 
+export { default as ink_splat } from './ink/IMG_2976.png';
+
 // Doodles to put around the page
 export { default as dino_nuggie } from './doodles/dinonuggie.png';
 export { default as silly_cat } from './doodles/sillycat.png';
