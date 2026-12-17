@@ -17,8 +17,7 @@ function Footer() {
       </div>
       <div className='flex flex-row w-full h-24 p-4 justify-evenly items-center pb-4 gap-8'>
         <div className='flex flex-col'>
-          <p>Hii, I don't have info for this footer as of now so...</p>
-          <p>This will later be an ACTUAL working footer later (OR A FOOT? oh no)</p>
+          <p>Make something awesome!</p>
           <span className='md:hidden'><WithLove/></span>
         </div>
         <span className='max-md:hidden'><WithLove/></span>

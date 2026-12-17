@@ -19,6 +19,10 @@
     isolation: isolate;
 }
 
+.sketchy-border.padded{
+    padding: 16px;
+}
+
 .sketchy-border::before{
     content: "";
     position: absolute;

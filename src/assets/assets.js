@@ -27,3 +27,8 @@ export { default as dino_nuggie } from './doodles/dinonuggie.png';
 export { default as silly_cat } from './doodles/sillycat.png';
 export { default as smol_seal } from './doodles/smolseal.png';
 export { default as snake_revolver } from './doodles/snakerevolver.png';
+
+// Drawn by a friend
+export { default as duck } from './doodles/duck.png';
+export { default as axolotl } from './doodles/axolotl.png';
+export { default as vampire_f } from './doodles/vampire.png';
