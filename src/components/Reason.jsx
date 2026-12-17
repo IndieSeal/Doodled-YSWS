@@ -16,14 +16,14 @@ function Reason() {
                 { src: vampire_f, top: '55%', left: '3%' },
                 { src: axolotl, top: '85%', left: '80%' }
             ]}/>
-            <div className='text-fluid flex flex-col items-center gap-8 md:gap-[5vw] w-full md:w-[65%] mx-auto px-6 md:px-0'>
-                <p className='font-bold text-2xl title-fluid'>What's the point?</p>
-                <div className='flex flex-col items-center gap-3 md:gap-10 md:mt-3'>
+            <div className='text-fluid flex flex-col items-center gap-2 md:gap-4 w-full md:w-[65%] mx-auto px-6 md:px-0'>
+                <p className='title-xl-fluid'>What's the point?</p>
+                <div className='flex flex-col items-center gap-3 md:gap-10'>
                     <p className='text-center'>We’ve all had ideas that we’ve wanted to bring to life, but sometimes we stop ourselves before even starting.<br/>
                         Maybe you think your drawing skills aren’t good enough. Maybe your idea seems too big, too expensive or too difficult to make.
                     </p>
     
-                    <h1 className='title-fluid font-bold'><span className='sketchy-underline'>We want to break those barriers.</span></h1>
+                    <h1 className='title-fluid'><span className='sketchy-underline'>We want to break those barriers.</span></h1>
     
                     <div className='wrapper md:mt-3'>
                         <p className='sketchy-border padded item'>Doodled is a YSWS program that encourages you to explore your creativity by making art and putting it into software. Make a game, a visual novel, a website or whatever you’ve been wanting to create.</p>
