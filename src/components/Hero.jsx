@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import '../css/Hero.css'
 import '../css/Animation.css'
 import { RSVP_HREF } from './Header.jsx'
-import { logo, ink_waves, dino_nuggie, silly_cat, smol_seal, snake_revolver, heart, star } from '../assets/assets.js'
+import { logo, ink_waves, dino_nuggie, silly_cat, smol_seal, snake_revolver, cursor, cursor_star, heart, star } from '../assets/assets.js'
 import { useBurst } from '../hooks/useBurst.js'
 
 // phases: 'loading' → 'wave' → 'logo' → 'done'
@@ -11,8 +11,8 @@ const HERO_DOODLES = [
   { src: silly_cat, tilt: 6, pixel: true },
   { src: smol_seal, tilt: -4, pixel: true },
   { src: snake_revolver, tilt: 7, pixel: true },
-  { src: heart, tilt: -6 },
-  { src: star, tilt: 5 },
+  { src: cursor, tilt: -6 },
+  { src: cursor_star, tilt: 5 },
 ]
 const half = Math.ceil(HERO_DOODLES.length / 2)
 const DoodleGroup = ({ items }) => (

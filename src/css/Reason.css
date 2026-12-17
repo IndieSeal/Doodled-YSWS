@@ -6,6 +6,13 @@
   gap: var(--gap);
   margin: 0 auto;
   padding-bottom: calc(var(--item-height) / 2 + var(--gap) / 2);
+
+  @media (max-width: 768px) {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 8px;
+    --gap: 30px;
+  }
 }
 
 .item {
@@ -14,4 +21,7 @@
 
 .item:nth-child(even of .item) {
   transform: translateY(calc(50% + var(--gap) / 2));
+  @media (max-width: 768px) {
+    transform: translateY(0px);
+  }
 }

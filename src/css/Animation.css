@@ -32,6 +32,7 @@
     filter: url(#sketchy);
     pointer-events: none;
     z-index: var(--sketch-z, -1);
+    background-color: var(--sketch-bg, rgba(255, 255, 255, 0));
 }
 
 .sketchy-underline{
@@ -82,4 +83,17 @@
 .bouncy-visual img{
     display: block;
     object-fit: contain;
+}
+
+.anim-hover{
+    transition: transform 0.7s ease-in-out;
+    transform: rotate(0deg);
+}
+
+.anim-hover:hover{
+    transform: rotate(3deg);
+}
+
+.anim-hover.x:hover{
+    transform: rotate(3deg);
 }

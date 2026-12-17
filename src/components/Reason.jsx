@@ -11,9 +11,9 @@ function Reason() {
     return (
         <section id='reason' className='relative isolate w-full'>
             <DoodleLayer items={[
-                { src: dino_nuggie, top: '5%', left: '3%' },
+                { src: dino_nuggie, top: '5%', left: '2%' },
                 { src: duck, top: '25%', left: '80%' },
-                { src: vampire_f, top: '55%', left: '3%' },
+                { src: vampire_f, top: '60%', left: '0%' },
                 { src: axolotl, top: '85%', left: '80%' }
             ]}/>
             <div className='text-fluid flex flex-col items-center gap-2 md:gap-4 w-full md:w-[65%] mx-auto px-6 md:px-0'>
@@ -23,12 +23,12 @@ function Reason() {
                         Maybe you think your drawing skills aren’t good enough. Maybe your idea seems too big, too expensive or too difficult to make.
                     </p>
     
-                    <h1 className='title-fluid'><span className='sketchy-underline'>We want to break those barriers.</span></h1>
+                    <h1 className='broken-font title-fluid font-normal rotate-[-1deg] max-md:my-4'><span className='sketchy-underline'>We want to break those barriers.</span></h1>
     
                     <div className='wrapper md:mt-3'>
-                        <p className='sketchy-border padded item'>Doodled is a YSWS program that encourages you to explore your creativity by making art and putting it into software. Make a game, a visual novel, a website or whatever you’ve been wanting to create.</p>
-                        <p className='sketchy-border padded item'>And don’t worry about what your art is supposed to look like. It doesn’t need to follow a particular style, be perfectly polished, or even look like what you’d call a doodle. Experiment and make something you’re comfortable with.</p>
-                        <p className='sketchy-border padded item'>You don’t need to be an artist to start creating. And who knows? You might end up liking the result more than you thought.</p>
+                        <p className='sketchy-border padded item anim-hover text-center text-white' style={{ '--sketch-bg': '#e3765d' }}>Doodled is a YSWS program that encourages you to explore your creativity by making art and putting it into software. Make a game, a visual novel, a website or whatever you’ve been wanting to create.</p>
+                        <p className='sketchy-border padded item anim-hover x text-center' style={{ '--sketch-bg': '#a8db91' }}>And don’t worry about what your art is supposed to look like. It doesn’t need to follow a particular style, be perfectly polished, or even look like what you’d call a doodle. Experiment and make something you’re comfortable with.</p>
+                        <p className='sketchy-border padded item anim-hover text-center text-white' style={{ '--sketch-bg': '#777ce0' }}>You don’t need to be an artist to start creating. And who knows? You might end up liking the result more than you thought.</p>
                     </div>
                 </div>
             </div>
