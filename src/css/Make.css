@@ -1,0 +1,26 @@
+.padded{
+    padding: 32px;
+}
+
+.box{
+    background-color: white;
+
+    max-width: 512px;
+    min-height: 192px;
+}
+
+.number{
+    background-color: red;
+    border-radius: 16px;
+    text-align: center;
+
+    height: 100%;
+    aspect-ratio: 1/1;
+}
+
+.title{
+    height: 48px;
+    align-items: center;
+
+    gap: 16px;
+}
