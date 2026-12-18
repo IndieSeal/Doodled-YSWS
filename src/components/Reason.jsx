@@ -27,8 +27,8 @@ function Reason() {
     
                     <div className='wrapper md:mt-3'>
                         <p className='sketchy-border padded item anim-hover text-center text-white' style={{ '--sketch-bg': '#e3765d' }}>Doodled is a YSWS program that encourages you to explore your creativity by making art and putting it into software. Make a game, a visual novel, a website or whatever you’ve been wanting to create.</p>
-                        <p className='sketchy-border padded item anim-hover spinX text-center' style={{ '--sketch-bg': '#a8db91' }}>And don’t worry about what your art is supposed to look like. It doesn’t need to follow a particular style, be perfectly polished, or even look like what you’d call a doodle. Experiment and make something you’re comfortable with.</p>
-                        <p className='sketchy-border padded item anim-hover text-center text-white' style={{ '--sketch-bg': '#777ce0', '--degree': '-1.5deg' }}>You don’t need to be an artist to start creating. And who knows? You might end up liking the result more than you thought.</p>
+                        <p className='sketchy-border padded item anim-hover text-center' style={{ '--sketch-bg': '#a8db91', '--degree': '-1.5deg' }}>And don’t worry about what your art is supposed to look like. It doesn’t need to follow a particular style, be perfectly polished, or even look like what you’d call a doodle. Experiment and make something you’re comfortable with.</p>
+                        <p className='sketchy-border padded item anim-hover text-center text-white' style={{ '--sketch-bg': '#777ce0' }}>You don’t need to be an artist to start creating. And who knows? You might end up liking the result more than you thought.</p>
                     </div>
                 </div>
             </div>

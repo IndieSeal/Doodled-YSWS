@@ -91,12 +91,3 @@
     display: block;
     object-fit: contain;
 }
-
-.anim-hover{
-    transition: transform 0.7s ease-in-out;
-    transform: rotate(0deg) scale(1);
-}
-
-.anim-hover:hover{
-    transform: var(--degree, 1.5deg) scale(1.4);
-}

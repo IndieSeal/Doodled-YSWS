@@ -59,7 +59,7 @@ function FAQ() {
           </details>
 
           { /* Experience */ }
-          <details className='sketchy-border' style={{ '--sketch-bg': 'var(--art)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+          <details className='sketchy-border mt-4' style={{ '--sketch-bg': 'var(--art)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
             <summary>Do I need to know how to draw?</summary>
             <div className='flex mt-2 pl-6 flex-col'>
               <Bullet><p>Nope! Doodled is about experimenting and creating your own style. You don’t need prior experience.</p></Bullet>
@@ -88,7 +88,7 @@ function FAQ() {
           </details>
 
           { /* Project Types */ }
-          <details className='sketchy-border' style={{ '--sketch-bg': 'var(--project)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+          <details className='sketchy-border mt-4' style={{ '--sketch-bg': 'var(--project)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
             <summary>What kinds of projects can I submit?</summary>
             <div className='flex mt-2 pl-6 flex-col'>
               <Bullet><p>Any software project where your artwork is meaningfully integrated.</p></Bullet>
@@ -126,7 +126,7 @@ function FAQ() {
           </details>
 
           { /* More */ }
-          <details className='sketchy-border' style={{ '--sketch-bg': 'var(--extra)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+          <details className='sketchy-border mt-4' style={{ '--sketch-bg': 'var(--extra)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
             <summary>I have more questions!</summary>
             <div className='flex mt-2 pl-6 flex-col'>
               <Bullet><p>Feel free to shoot us a message in Hack Club’s slack, in the <a>#doodled-help</a> channel.</p></Bullet>

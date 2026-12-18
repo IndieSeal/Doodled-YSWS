@@ -25,3 +25,14 @@
     transform: translateY(0px);
   }
 }
+
+.anim-hover{
+  transition: rotate 0.7s ease-in-out, scale 0.7s ease-in-out;
+}
+
+@media (hover: hover) {
+  .anim-hover:hover{
+    rotate: var(--degree, 1.5deg);
+    scale: 1.4;
+  }
+}
