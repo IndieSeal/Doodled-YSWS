@@ -9,7 +9,7 @@ import { DoodleLayer } from './Components'
 // I'm unsure on why tab got so HUGE, and I honestly got no idea on how to fix it
 function Reason() {
     return (
-        <section id='reason' className='relative isolate w-full'>
+        <section id='reason' className='overflow-x-clip relative isolate w-full'>
             <DoodleLayer items={[
                 { src: dino_nuggie, top: '5%', left: '2%' },
                 { src: duck, top: '25%', left: '80%' },

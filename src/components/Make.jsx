@@ -3,7 +3,7 @@ import '../css/Animation.css'
 // I'm unsure on why tab got so HUGE, and I honestly got no idea on how to fix it
 function Make() {
     return (
-        <section id='make' className='w-full'>
+        <section id='make' className='overflow-x-clip relative isolate w-full'>
             <div className='text-fluid flex flex-col md:flex-row gap-8 md:gap-[5vw] w-full md:w-[65%] mx-auto px-6 md:px-0'>
                 <div className='flex flex-col gap-3 md:gap-10 md:w-2/3 md:mt-3'>
                     <p className='title-xl-fluid'>Make it happen!</p>
