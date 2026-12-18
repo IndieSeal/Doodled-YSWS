@@ -3,3 +3,11 @@
     height: 16px;
     image-rendering: pixelated;
 }
+
+.question{
+    transition: 0.15s ease;
+}
+
+.question:not([open]):hover {
+  transform: translateX(32px);
+}
