@@ -12,6 +12,8 @@ import Reason from './components/Reason'
 //import Animation from './components/Animation'
 import FAQ from './components/FAQ'
 import Footer from './components/Footer'
+//Will be inteegrated later
+//import SkyParticles from './components/SkyParticles'
 import { Separator } from './components/Components'
 
 createRoot(document.getElementById('root')!).render(
@@ -27,6 +29,7 @@ createRoot(document.getElementById('root')!).render(
       </filter>
     </svg>
  
+    
     <Hero/>
     {/*<Header/>*/} 
     <About/>

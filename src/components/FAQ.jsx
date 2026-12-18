@@ -22,7 +22,7 @@ function FAQ() {
 
       <div className='flex flex-col gap-5'>
         { /* Legit? */ }
-        <details className='sketchy-border' style={{ '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+        <details className='sketchy-border' style={{ '--sketch-bg': 'var(--hack)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
           <summary>Is this legit?</summary>
           <div className='flex mt-2 pl-6 flex-col'>
               <p>
@@ -32,7 +32,7 @@ function FAQ() {
         </details>
 
         { /* Participation */ }
-        <details className='sketchy-border' style={{ '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+        <details className='sketchy-border' style={{ '--sketch-bg': 'var(--hack)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
           <summary>Who can join?</summary>
           <div className='flex mt-2 pl-6 flex-col'>
               <p>•  Anyone who is 13-18 years old! From any part of the whole round globe :D!</p>
@@ -44,7 +44,7 @@ function FAQ() {
         </details>
 
         { /* Time spent */ }
-        <details className='sketchy-border' style={{ '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+        <details className='sketchy-border' style={{ '--sketch-bg': 'var(--hack)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
           <summary>What time counts?</summary>
           <div className='flex mt-2 pl-6 flex-col'>
             <p>•  In this event we are tracking time spent coding tracked using Hackatime.</p>
@@ -53,7 +53,7 @@ function FAQ() {
         </details>
 
         { /* Experience */ }
-        <details className='sketchy-border' style={{ '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+        <details className='sketchy-border' style={{ '--sketch-bg': 'var(--art)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
           <summary>Do I need to know how to draw?</summary>
           <div className='flex mt-2 pl-6 flex-col'>
             <p>•  Nope! Doodled is about experimenting and creating your own style. You don’t need prior experience.</p>
@@ -61,7 +61,7 @@ function FAQ() {
         </details>
 
         { /* Clear doodle up */ }
-        <details className='sketchy-border' style={{ '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+        <details className='sketchy-border' style={{ '--sketch-bg': 'var(--art)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
           <summary>Does my art have to look like a doodle?</summary>
           <div className='flex mt-2 pl-6 flex-col'>
             <p>•  Nope! We aren’t enforcing a particular art style. Feel free to make hand-drawn or digital drawings, pixel art, vector art, etc. Make art that feels yours!</p>
@@ -72,7 +72,7 @@ function FAQ() {
         </details>
 
         { /* Art Types */ }
-        <details className='sketchy-border' style={{ '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+        <details className='sketchy-border' style={{ '--sketch-bg': 'var(--art)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
           <summary>What kind of art can I make?</summary>
           <div className='flex mt-2 pl-6 flex-col'>
             <p>•  Any original hand-drawn or digital drawings, pixel art or vector art.</p>
@@ -82,7 +82,7 @@ function FAQ() {
         </details>
 
         { /* Project Types */ }
-        <details className='sketchy-border' style={{ '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+        <details className='sketchy-border' style={{ '--sketch-bg': 'var(--project)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
           <summary>What kinds of projects can I submit?</summary>
           <div className='flex mt-2 pl-6 flex-col'>
             <p>•  Any software project where your artwork is meaningfully integrated.</p>
@@ -92,7 +92,7 @@ function FAQ() {
         </details>
 
         { /* AI Usage */ }
-        <details className='sketchy-border' style={{ '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+        <details className='sketchy-border' style={{ '--sketch-bg': 'var(--project)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
           <summary>Can I use AI?</summary>
           <div className='flex mt-2 pl-6 flex-col'>
             <p>•  AI-generated “art” is not allowed and will result in rejection.</p>
@@ -102,7 +102,7 @@ function FAQ() {
         </details>
 
         { /* Valid ship */ }
-        <details className='sketchy-border' style={{ '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+        <details className='sketchy-border' style={{ '--sketch-bg': 'var(--project)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
           <summary>What counts as a valid ship?</summary>
           <div className='flex mt-2 pl-6 flex-col'>
             <p>•  Artwork in your project must be original and created by you. Third-party artwork shouldn’t be used.</p>
@@ -112,7 +112,7 @@ function FAQ() {
         </details>
 
         { /* Double dipping */ }
-        <details className='sketchy-border' style={{ '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+        <details className='sketchy-border' style={{ '--sketch-bg': 'var(--project)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
           <summary>Can I submit projects from other Hack Club programs?</summary>
           <div className='flex mt-2 pl-6 flex-col'>
             <p>•  Nope, sorry! Double dipping isn’t allowed.</p>
@@ -120,7 +120,7 @@ function FAQ() {
         </details>
 
         { /* More */ }
-        <details className='sketchy-border' style={{ '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+        <details className='sketchy-border' style={{ '--sketch-bg': 'var(--extra)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
           <summary>I have more questions!</summary>
           <div className='flex mt-2 pl-6 flex-col'>
             <p>•  Feel free to shoot us a message in Hack Club’s slack, in the <a>#doodled-help</a> channel.</p>
