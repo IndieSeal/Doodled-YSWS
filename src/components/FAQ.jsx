@@ -18,13 +18,13 @@ function FAQ() {
   const orph_bake = (frameI % 2) == 0 ? orph_bake1 : orph_bake2;
 
   return (
-    <section id='faq' className='overflow-x-clip relative isolate w-full'>
+    <section id='faq' className='overflow-x-clip relative isolate w-full pb-12'>
 
       <DoodleLayer items={[
           { src: vampire, top: '50%', left: '-3%', rot: 10 }
       ]}/>
 
-      <section className="relative isolate text-fluid flex flex-col w-[90%] md:w-[75%] mx-auto mb-12 gap-4">
+      <section className="relative isolate text-fluid flex flex-col w-[90%] md:w-[75%] mx-auto gap-4">
         <h2 className='title-xl-fluid flex flex-row items-end gap-2'>Frequently Asked Questions<p className='text-xs-fluid'> (probably)</p></h2>
 
         <div className='flex flex-col gap-5 overflow-visible'>

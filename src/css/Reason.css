@@ -1,29 +1,41 @@
 /* ty, super useful! https://css-tricks.com/zigzag-css-grid-layouts/ */
 .wrapper {
   --gap: 60px;
+  --off: calc(var(--gap) * 1.5);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--gap);
+  align-items: start;
   margin: 0 auto;
-  padding-bottom: calc(var(--item-height) / 2 + var(--gap) / 2);
 
   @media (max-width: 768px) {
     display: flex;
     flex-direction: column;
-    padding-bottom: 8px;
     --gap: 30px;
   }
 }
 
-.item {
-  height: var(--item-height);
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.col-offset { margin-top: var(--off); }
+
+@media (max-width: 768px) {
+  .col { display: contents; }
+  .col-offset { margin-top: 0; }
 }
 
 .item:nth-child(even of .item) {
-  transform: translateY(calc(50% + var(--gap) / 2));
-  @media (max-width: 768px) {
-    transform: translateY(0px);
-  }
+  margin-top: var(--off);
+}
+
+.item:nth-child(odd of .item):nth-child(n+3 of .item) {
+  margin-top: calc(var(--off) * -1);
+}
+.item {
+  height: var(--item-height);
 }
 
 .anim-hover{
