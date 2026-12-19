@@ -3,14 +3,14 @@
 }
 
 .box{
-    background-color: white;
+    background-color: var(--white);
 
     max-width: 512px;
     min-height: 192px;
 }
 
 .number{
-    background-color: red;
+    background-color: var(--yellow);
     border-radius: 16px;
     text-align: center;
 

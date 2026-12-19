@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import '../css/FAQ.css'
 import '../css/Animation.css'
 import { DoodleOverOnView } from './Doodles'
-import { vampire, bullet_star, orph_bake1, orph_bake2, no_ai, allowed_ages } from '../assets/assets'
+import { vampire, bullet_star, bullet_star_b, orph_bake1, orph_bake2, no_ai, allowed_ages } from '../assets/assets'
 import { WaterImage } from './Animation'
 import { DoodleLayer } from './Components'
 
@@ -62,7 +62,7 @@ function FAQ() {
           <details className='question sketchy-border mt-4' style={{ '--sketch-bg': 'var(--art)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
             <summary>Do I need to know how to draw?</summary>
             <div className='flex mt-2 pl-6 flex-col'>
-              <Bullet><p>Nope! Doodled is about experimenting and creating your own style. You don’t need prior experience.</p></Bullet>
+              <Bullet alt={false}><p>Nope! Doodled is about experimenting and creating your own style. You don’t need prior experience.</p></Bullet>
             </div>
           </details>
 
@@ -70,7 +70,7 @@ function FAQ() {
           <details className='question sketchy-border' style={{ '--sketch-bg': 'var(--art)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
             <summary>Does my art have to look like a doodle?</summary>
             <div className='flex mt-2 pl-6 flex-col'>
-              <Bullet><p>Nope! We aren’t enforcing a particular art style. Feel free to make hand-drawn or digital drawings, pixel art, vector art, etc. Make art that feels yours!</p></Bullet>
+              <Bullet alt={false}><p>Nope! We aren’t enforcing a particular art style. Feel free to make hand-drawn or digital drawings, pixel art, vector art, etc. Make art that feels yours!</p></Bullet>
               <DoodleOverOnView>
                 <WaterImage url={orph_bake} className='w-full mx-auto min-w-[220px] max-w-[340px] aspect-square -translate-x-3 md:scale-[1.5]'/>
               </DoodleOverOnView>
@@ -81,9 +81,9 @@ function FAQ() {
           <details className='question sketchy-border' style={{ '--sketch-bg': 'var(--art)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
             <summary>What kind of art can I make?</summary>
             <div className='flex mt-2 pl-6 flex-col'>
-              <Bullet><p>Any original hand-drawn or digital drawings, pixel art or vector art.</p></Bullet>
-              <Bullet><p>We won’t accept ASCII art or AI-generated images.</p></Bullet>
-              <Bullet><p>It would be awesome if you can make small animations, but it isn’t required.</p></Bullet>
+              <Bullet alt={false}><p>Any original hand-drawn or digital drawings, pixel art or vector art.</p></Bullet>
+              <Bullet alt={false}><p>We won’t accept ASCII art or AI-generated images.</p></Bullet>
+              <Bullet alt={false}><p>It would be awesome if you can make small animations, but it isn’t required.</p></Bullet>
             </div>
           </details>
 
@@ -129,7 +129,7 @@ function FAQ() {
           <details className='question sketchy-border mt-4' style={{ '--sketch-bg': 'var(--extra)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
             <summary>I have more questions!</summary>
             <div className='flex mt-2 pl-6 flex-col'>
-              <Bullet><p>Feel free to shoot us a message in Hack Club’s slack, in the <a>#doodled-help</a> channel.</p></Bullet>
+              <Bullet alt={false}><p>Feel free to shoot us a message in Hack Club’s slack, in the <a>#doodled-help</a> channel.</p></Bullet>
             </div>
           </details>
         </div>
@@ -138,10 +138,10 @@ function FAQ() {
   );
 }
 
-function Bullet({children}){
+function Bullet({alt = true, children}){
   return (
     <div className='flex flex-row items-center gap-2'>
-      <img className='bullet-star' src={bullet_star}/>
+      <img className='bullet-star' src={alt ? bullet_star : bullet_star_b}/>
       {children}
     </div>
   )

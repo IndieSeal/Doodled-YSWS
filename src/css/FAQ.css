@@ -1,3 +1,10 @@
+:root{
+    --hack: var(--yellow);
+    --art: var(--white);
+    --project: var(--yellow);
+    --extra: var(--white);
+}
+
 .bullet-star{
     width: 16px;
     height: 16px;

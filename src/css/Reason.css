@@ -1,6 +1,6 @@
 /* ty, super useful! https://css-tricks.com/zigzag-css-grid-layouts/ */
 .wrapper {
-  --gap: 120px;
+  --gap: 60px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--gap);

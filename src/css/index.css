@@ -2,9 +2,11 @@
 
 :root {
   --bg: white;
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-    --text: black;
+  --red: #db3a34;
+  --white: #f1f2eb;
+  --dark-blue: #161a2e;
+  --turqoise: #177e89;
+  --yellow: #ffc857;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;

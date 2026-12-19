@@ -16,7 +16,7 @@
 }
 
 .hero-color {
-    background-color: #161a2e;
+    background-color: var(--dark-blue);
 }
 
 .ink-drip{
