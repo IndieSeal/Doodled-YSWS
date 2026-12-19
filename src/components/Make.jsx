@@ -1,10 +1,16 @@
 import '../css/Animation.css'
 import '../css/Make.css'
+import { astronaut_gravity, enjoying_gravity } from '../assets/assets'
+import { DoodleLayer } from './Components'
 
 // I'm unsure on why tab got so HUGE, and I honestly got no idea on how to fix it
 function Make() {
     return (
         <section id='make' className='overflow-x-clip relative isolate w-full'>
+            <DoodleLayer items={[
+                { src: astronaut_gravity, top: '5%', left: '2%' },
+                { src: enjoying_gravity, top: '65%', left: '80%' }
+            ]}/>
             <div className='text-fluid flex flex-col items-center gap-4 md:gap-[16] w-full md:w-[65%] mx-auto px-6 md:px-0'>
                 <p className='title-xl-fluid'>Make it happen!</p>
                 <div className='flex flex-col md:flex-row gap-4'>

@@ -11,10 +11,10 @@ function Reason() {
     return (
         <section id='reason' className='overflow-x-clip relative isolate w-full'>
             <DoodleLayer items={[
-                { src: dino_nuggie, top: '5%', left: '2%' },
-                { src: duck, top: '25%', left: '80%' },
+                { src: duck, top: '5%', left: '2%' },
+                { src: dino_nuggie, top: '25%', left: '80%' },
                 { src: vampire_f, top: '60%', left: '0%' },
-                { src: axolotl, top: '85%', left: '80%' }
+                { src: axolotl, top: '85%', left: '84%' }
             ]}/>
             <div className='text-fluid flex flex-col items-center gap-2 md:gap-4 w-full md:w-[65%] mx-auto px-6 md:px-0'>
                 <p className='title-xl-fluid'>What's the point?</p>

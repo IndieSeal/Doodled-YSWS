@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import '../css/FAQ.css'
 import '../css/Animation.css'
 import { DoodleOverOnView } from './Doodles'
-import { vampire, bullet_star, bullet_star_b, orph_bake1, orph_bake2, no_ai, allowed_ages } from '../assets/assets'
+import { vampire, bullet_star, bullet_star_b, orph_bake1, orph_bake2, no_ai, allowed_ages, smol_seal } from '../assets/assets'
 import { WaterImage } from './Animation'
 import { DoodleLayer } from './Components'
 
@@ -21,7 +21,8 @@ function FAQ() {
     <section id='faq' className='overflow-x-clip relative isolate w-full pb-12'>
 
       <DoodleLayer items={[
-          { src: vampire, top: '50%', left: '-3%', rot: 10 }
+          { src: vampire, top: '50%', left: '-3%', rot: 10 },
+          { src: smol_seal, top: '0%', left: '87%', rot: -10 }
       ]}/>
 
       <section className="relative isolate text-fluid flex flex-col w-[90%] md:w-[75%] mx-auto gap-4">
