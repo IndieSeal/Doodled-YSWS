@@ -61,10 +61,12 @@ function Hero() {
         <div className="title-fluid flex flex-col text-center justify-center items-center w-[90%] md:w-[75%] mx-auto">
           <div ref={stageRef} className="logo-stage">
             <DoodleGroup items={HERO_DOODLES.slice(0, half)} />
-            <div className='relative'><img ref={logoRef} className="logo big" src={logo} onAnimationEnd={advance('logo', 'done')}/></div>
+            <div className='relative'><img ref={logoRef} className="logo big" src={logo} onAnimationEnd={advance('logo', 'done')}/></div>  
             <DoodleGroup items={HERO_DOODLES.slice(half)} />
           </div>
           <p className="hero-item" style={{ '--i': 0 }}> Make original artwork, add it to your project and win prizes!</p>
+          {/* maybe: <abbr title='check out Cupid! its really cool :D'></abbr> */}
+          <p className='hero-item text-fluid'>Sponsored by <span className='sponsored'>@MostLime</span></p>
           <a className="rsvp sketchy-border hero-item" style={{ '--i': 1 }} href={RSVP_HREF} target="_blank">RSVP</a>
         </div>
       </span>

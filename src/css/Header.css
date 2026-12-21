@@ -35,4 +35,8 @@
     
     width: 256px;
     height: auto;
+
+    /*background-color: transparent;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);*/
 }
