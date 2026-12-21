@@ -18,3 +18,21 @@
     align-items: center;
     text-align: center;
 }
+
+.hc-overlay{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    z-index: 99999;
+}
+
+.top_flag{
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    
+    width: 256px;
+    height: auto;
+}

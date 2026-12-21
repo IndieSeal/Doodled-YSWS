@@ -40,3 +40,9 @@ export { default as astronaut_gravity } from './doodles/astronautGrav.png';
 export { default as duck } from './doodles/duck.png';
 export { default as axolotl } from './doodles/axolotl.png';
 export { default as vampire_f } from './doodles/vampire.png';
+
+// Hack Club
+export { default as hc_top_bw } from './hackclub/flag-orpheus-top-bw.png';
+export { default as hc_top_red } from './hackclub/flag-orpheus-top.svg';
+export { default as hc_left_bw } from './hackclub/flag-orpheus-left-bw.png';
+export { default as hc_left_red } from './hackclub/flag-orpheus-left.png';

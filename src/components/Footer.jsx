@@ -1,5 +1,5 @@
 import '../css/Hero.css'
-import { RSVP_HREF } from './Header.tsx'
+import { RSVP_HREF } from './Header.jsx'
 import { heart, rsvp_mountain } from '../assets/assets';
 import { DoodleOverOnView } from './Doodles'
 
