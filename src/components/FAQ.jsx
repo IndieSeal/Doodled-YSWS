@@ -102,7 +102,7 @@ function FAQ() {
           <details className='question sketchy-border' style={{ '--sketch-bg': 'var(--project)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
             <summary>Can I use AI?</summary>
             <div className='flex mt-2 pl-6 flex-col'>
-              <Bullet><p>AI-generated “art” is not allowed and will result in rejection.</p></Bullet>
+              <Bullet><p>AI-generated “art” is <span className='sketchy-underline s text-red-500'>strictly forbidden</span> and will result in rejection.</p></Bullet>
               <Bullet><p>For programming, AI may be used to assist you in code debugging, but we’re trying to learn new things, so we don’t encourage it.</p></Bullet>
               <DoodleOverOnView className='w-full min-w-[220px] max-w-[340px]'>
                 <WaterImage url={no_ai} className='w-full aspect-square -translate-x-3'/>

@@ -58,6 +58,8 @@
 .sketchy-underline.s::after{
     left: -4px;
     right: -4px;
+
+    bottom: 0px;
 }
 
 .sketchy-underline.mdxs::after{

@@ -1,4 +1,4 @@
-export { default as logo } from './doodled_white-cropped.png';
+export { default as logo } from './doodled_white_hc.png';
 export { default as cursor } from './cursor.png';
 export { default as cursor_star } from './cursorSelect.png';
 

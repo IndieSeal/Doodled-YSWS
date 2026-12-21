@@ -8,8 +8,8 @@ import { useBurst } from '../hooks/useBurst.js'
 // phases: 'loading' → 'wave' → 'logo' → 'done'
 const HERO_DOODLES = [
   { src: dino_nuggie, tilt: -8, pixel: true },
-  { src: silly_cat, tilt: 6, pixel: true },
-  { src: astronaut_gravity, tilt: -4, pixel: true },
+  { src: astronaut_gravity, tilt: 6, pixel: true },
+  { src: silly_cat, tilt: -4, pixel: true },
   { src: snake_revolver, tilt: 7, pixel: true },
   { src: enjoying_gravity, tilt: -6, pixel: true },
   { src: smol_seal, tilt: 5, pixel: true },
@@ -61,10 +61,10 @@ function Hero() {
         <div className="title-fluid flex flex-col text-center justify-center items-center w-[90%] md:w-[75%] mx-auto">
           <div ref={stageRef} className="logo-stage">
             <DoodleGroup items={HERO_DOODLES.slice(0, half)} />
-            <div className='relative'><img ref={logoRef} className="logo big" src={logo} onAnimationEnd={advance('logo', 'done')}/></div>  
+            <div className='relative'><img ref={logoRef} className="logo big md:scale-[1.15]" src={logo} onAnimationEnd={advance('logo', 'done')}/></div>  
             <DoodleGroup items={HERO_DOODLES.slice(half)} />
           </div>
-          <p className="hero-item" style={{ '--i': 0 }}> Make original artwork, add it to your project and win prizes!</p>
+          <p className="hero-item text-l-fluid" style={{ '--i': 0 }}> Make original artwork, add it to your project and win prizes!</p>
           {/* maybe: <abbr title='check out Cupid! its really cool :D'></abbr> */}
           <p className='hero-item text-fluid'>Sponsored by <span className='sponsored'>@MostLime</span></p>
           <a className="rsvp sketchy-border hero-item" style={{ '--i': 1 }} href={RSVP_HREF} target="_blank">RSVP</a>

@@ -6,9 +6,11 @@ export const RSVP_HREF = 'https://hackclub.rsvp/doodled-ysws';
 
 function Header() {
   return (
-    <section className='hc-overlay'>
-      <img src={hc_left_red} className='top_flag'/>
-    </section>
+    <>
+      {/*<section className='hc-overlay'>
+        <img src={hc_left_red} className='top_flag'/>
+      </section>*/}
+    </>
   );
 }
 
