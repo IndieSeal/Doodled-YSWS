@@ -47,7 +47,7 @@
     right: -24px;
     bottom: -4px;
     height: 3px;
-    background: black;
+    background: var(--sketch-color, black);
     border-radius: 2px;
     filter: url(#sketchy);
     pointer-events: none;
@@ -60,6 +60,10 @@
     right: -4px;
 
     bottom: 0px;
+}
+
+a.sketchy-underline::after{
+    --sketch-color: var(--yellow);
 }
 
 .sketchy-underline.mdxs::after{

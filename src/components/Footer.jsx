@@ -1,12 +1,17 @@
 import '../css/Hero.css'
+import '../css/Animation.css'
 import { RSVP_HREF } from './Header.jsx'
-import { heart, rsvp_mountain } from '../assets/assets';
+import { fat_seal, dead_fish, heart, ink_waves, logo, logo_black, rsvp_mountain } from '../assets/assets';
 import { DoodleOverOnView } from './Doodles'
+import { DoodleLayer } from './Components'
 
 function Footer() {
   return (
-    <section className="text-fluid flex flex-col items-center size-full mt-12 md:mt-4 max-md:mb-12">
-      <div className='flex flex-col items-center w-[90%] md:w-[75%] mx-auto'>
+    <footer className='overflow-x-clip relative isolate mt-16 md:mt-8 text-white'>
+      <DoodleLayer items={[
+        { src: fat_seal, top: '50%', left: '80%' }
+      ]}/>
+      <div className='flex flex-col items-center w-[90%] md:w-[75%] mx-auto text-black'>
         <p className='md:absolute self-start md:m-[1.2em]'>psst.. you should totally rsvp</p>
         
         <DoodleOverOnView scale={0.8}>
@@ -15,20 +20,42 @@ function Footer() {
           </a>
         </DoodleOverOnView>
       </div>
-      <div className='flex flex-row w-full h-24 p-4 justify-evenly items-center pb-4 gap-8'>
-        <div className='flex flex-col'>
-          <p>Make something awesome!</p>
-          <span className='md:hidden'><WithLove/></span>
-        </div>
-        <span className='max-md:hidden'><WithLove/></span>
+      <div className="flex w-full h-[5em] md:h-[12.75em] overflow-hidden">
+        <div className="ink-drip rev" style={{'--ink-path': `url(${ink_waves})`}}/>
       </div>
-    </section>
+      <section className="hero-color text-fluid flex flex-col items-center w-full pb-12">
+        <div className='flex flex-row w-full justify-evenly items-center my-8 gap-4 -mt-[1.25em] md:-mt-[3.75em]'>
+          <div className='flex flex-col w-[90%] mx-auto'>
+            <img src={logo} className='w-32 mb-2'/>
+            <b>Make something awesome!</b>
+            <div className='flex flex-col md:flex-row gap-[5%] md:items-center'>
+              <p className='text-fluid w-full md:w-[40%]'>
+                Hack Club is a 501(c)(3) nonprofit. We believe you learn best by building, so we’re creating community and providing grants so you can make awesome projects.
+                <br/>Read about Hack Club in The Wall Street Journal, CBS News, and NASA.gov, or watch us on stage with AMD CEO Lisa Su at CES.
+              </p>
+              <div className='flex flex-col gap-4 max-md:mt-6'>
+                <div className='flex flex-col gap-2 w-fit'>
+                  <a href='https://hackclub.com/' target='_blank' className='sketchy-underline s'>Hack Club</a>
+                  <a href='https://forms.hackclub.com/bounty' target='_blank' className='sketchy-underline s'>Fulfillment Bounty</a>
+                  <a href='https://hackclub.com/privacy-and-terms' target='_blank' className='sketchy-underline s'>Terms & Privacy</a>
+                  <a href='https://security.hackclub.com/' target='_blank' className='sketchy-underline s'>Security</a>
+                  <div className='mt-4'>
+                    <span><WithLove/></span>
+                    <p>Sponsored by <span className='sponsored'>@MostLime</span> (ty &lt;3)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </footer>
   );
 }
 
 function WithLove(){
   return (
-    <p className='flex flex-row gap-1'>Made with <img src={heart} className='inline-icon h-2 md:h-4 w-2 md:w-4 translate-y-1.5'/> by @indiesealdev</p>
+    <p className='flex flex-row gap-1'>Made with <img src={heart} className='inline-icon h-2 md:h-4 w-2 md:w-4 translate-y-1.5'/> by <span className='sponsored'>@indiesealdev</span></p>
   );
 }
 

@@ -29,6 +29,12 @@
     background-position: center top;
 }
 
+.ink-drip.rev{
+    transform: scaleY(-1);
+
+    z-index: -11;
+}
+
 .logo.big {
     position: relative;
     z-index: 2;

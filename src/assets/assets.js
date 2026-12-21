@@ -1,4 +1,5 @@
 export { default as logo } from './doodled_white_hc.png';
+export { default as logo_black } from './doodled_black.png';
 export { default as cursor } from './cursor.png';
 export { default as cursor_star } from './cursorSelect.png';
 
@@ -29,6 +30,9 @@ export { default as dino_nuggie } from './doodles/dinonuggie.png';
 export { default as silly_cat } from './doodles/sillycat.png';
 export { default as smol_seal } from './doodles/smolseal.png';
 export { default as snake_revolver } from './doodles/snakerevolver.png';
+
+export { default as fat_seal } from './doodles/fatseal.png';
+export { default as dead_fish } from './doodles/deadfish.png';
 
 export { default as bullet_star } from './doodles/bulletStar.png';
 export { default as bullet_star_b } from './doodles/bulletStarB.png';
