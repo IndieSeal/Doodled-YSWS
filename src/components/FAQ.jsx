@@ -44,8 +44,8 @@ function FAQ() {
             <div className='flex mt-2 pl-6 flex-col'>
                 <Bullet><p>Anyone who is 13-18 years old! From any part of the whole round globe :D!</p></Bullet>
                 <Bullet><p>Feel free to join and make some dope projects &lt;3</p></Bullet>
-                <DoodleOverOnView>
-                  <WaterImage url={allowed_ages} className='w-full mx-auto min-w-[220px] max-w-[340px] aspect-square -translate-x-3 -translate-y-3 md:scale-[1.3]'/>
+                <DoodleOverOnView className='w-full min-w-[220px] max-w-[340px]'>
+                  <WaterImage url={allowed_ages} className='w-full aspect-square -translate-x-3 md:scale-[1.2]'/>
                 </DoodleOverOnView>
             </div>
           </details>
@@ -72,8 +72,8 @@ function FAQ() {
             <summary>Does my art have to look like a doodle?</summary>
             <div className='flex mt-2 pl-6 flex-col'>
               <Bullet alt={false}><p>Nope! We aren’t enforcing a particular art style. Feel free to make hand-drawn or digital drawings, pixel art, vector art, etc. Make art that feels yours!</p></Bullet>
-              <DoodleOverOnView>
-                <WaterImage url={orph_bake} className='w-full mx-auto min-w-[220px] max-w-[340px] aspect-square -translate-x-3 md:scale-[1.5]'/>
+              <DoodleOverOnView className='w-full min-w-[220px] max-w-[340px]'>
+                <WaterImage url={orph_bake} className='w-full aspect-square -translate-x-3 md:scale-[1.3]'/>
               </DoodleOverOnView>
             </div>
           </details>
@@ -104,7 +104,9 @@ function FAQ() {
             <div className='flex mt-2 pl-6 flex-col'>
               <Bullet><p>AI-generated “art” is not allowed and will result in rejection.</p></Bullet>
               <Bullet><p>For programming, AI may be used to assist you in code debugging, but we’re trying to learn new things, so we don’t encourage it.</p></Bullet>
-              <WaterImage url={no_ai} className='w-full mx-auto min-w-[220px] max-w-[340px] aspect-square scale-[1]'/>
+              <DoodleOverOnView className='w-full min-w-[220px] max-w-[340px]'>
+                <WaterImage url={no_ai} className='w-full aspect-square -translate-x-3'/>
+              </DoodleOverOnView>
             </div>
           </details>
 

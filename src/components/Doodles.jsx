@@ -3,7 +3,7 @@ import { useState, useEffect, useId } from 'react';
 import { doodle_over } from '../assets/assets';
 import '../css/Doodled.css';
 
-export function DoodleOver({ onDone, enabled = true, waitForFade = true, hideOnFinish = false, scale = 1, children }) {
+export function DoodleOver({ onDone, enabled = true, waitForFade = true, hideOnFinish = false, scale = 1, className = 'w-fit', children }) {
     const [gifLoaded, setGifLoaded] = useState(false);
     const [finished, setFinished] = useState(false);
     const [randomRotation, setRandomRotation] = useState(Math.random() * 20 * (Math.random() > 0.5 ? 1 : -1));
@@ -21,7 +21,7 @@ export function DoodleOver({ onDone, enabled = true, waitForFade = true, hideOnF
     }, [enabled, gifLoaded, finished, onDone]);
 
     return (
-        <div className="relative block w-fit mx-auto">
+        <div className={`relative block w-fit mx-auto ${className}`}>
             {enabled && (hideOnFinish == true && finished) == false && (
                 <img key={id} style={{opacity: finished ? 0 : 1, transform: `scale(${scale}) rotate(${randomRotation}deg)`, transition: 'opacity 1.5s ease'}}
                     className="[image-rendering:pixelated] absolute inset-0 size-full object-contain pointer-events-none z-10"
@@ -40,12 +40,12 @@ export function DoodleOver({ onDone, enabled = true, waitForFade = true, hideOnF
     );
 }
 
-export function DoodleOverOnView({ onDone, threshold = 0, waitForFade = true, hideOnFinish = false, scale = 1, children }) {
+export function DoodleOverOnView({ onDone, threshold = 0, waitForFade = true, hideOnFinish = false, scale = 1, className, children }) {
     const { ref, inView } = useInView({ triggerOnce: true, threshold });
 
     return (
         <div ref={ref} className="block w-full">
-            <DoodleOver enabled={inView} onDone={onDone} waitForFade={waitForFade} hideOnFinish={hideOnFinish} scale={scale}>
+            <DoodleOver enabled={inView} onDone={onDone} waitForFade={waitForFade} hideOnFinish={hideOnFinish} scale={scale} className={className}>
                 {children}
             </DoodleOver>
         </div>

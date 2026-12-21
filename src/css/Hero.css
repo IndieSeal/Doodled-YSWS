@@ -95,6 +95,11 @@
     box-sizing: border-box;
 }
 
+@media (any-hover: hover) {
+    .rsvp:hover::before { animation: boil 0.8s steps(1) infinite; }
+}
+.rsvp:focus-visible::before { animation: boil 0.8s steps(1) infinite; }
+
 .no-decoration{
     color: var(--text);
     text-decoration: none;

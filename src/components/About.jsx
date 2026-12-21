@@ -14,11 +14,15 @@ function About() {
                 { src: snake_revolver, top: '60%', left: '87%' }
             ]}/>
             <div className='text-fluid flex flex-col md:flex-row gap-8 md:gap-[5vw] w-full md:w-[65%] mx-auto px-6 md:px-0'>
-                <div className='flex flex-col gap-3 md:w-2/3 md:mt-3'>
+                <div className='flex flex-col gap-3 md:flex-1 md:min-w-0 md:mt-3'>
                     <p className='title-xl-fluid'>What is this?</p>
                     <p className='mb-6'>Doodled is a YSWS program that encourages you to explore your creativity by making your own art and putting it into your own software. Make a game, a visual novel, a website or whatever you’ve been wanting to create.</p>
                 </div>
-                    <img className='w-full mx-auto min-w-[220px] max-w-[340px] aspect-square md:scale-[1]' src={doodlepack}/>
+                <div className='md:w-[clamp(220px,30vw,340px)] md:shrink-0'>
+                    <DoodleOverOnView className='w-full min-w-[220px] max-w-[340px]'>
+                        <img className='w-full aspect-square' src={doodlepack}/>
+                    </DoodleOverOnView>
+                </div>
             </div>
         </section>
     );
