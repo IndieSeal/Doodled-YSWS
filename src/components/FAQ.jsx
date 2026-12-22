@@ -54,7 +54,7 @@ function FAQ() {
             <summary>What time counts?</summary>
             <div className='flex mt-2 pl-6 flex-col'>
               <Bullet><p>In this event we are tracking time spent coding tracked using Hackatime.</p></Bullet>
-              <Bullet><p>When doing artwork, you can track your time spent drawing with Lapse, up to 40% of your project’s time.</p></Bullet>
+              <Bullet><p>When doing artwork, you can track your time spent drawing with Lapse, up to 30% of your project’s time.</p></Bullet>
             </div>
           </details>
 
