@@ -1,13 +1,16 @@
 import '../css/Hero.css'
 import '../css/Animation.css'
 import { RSVP_HREF } from './Header.jsx'
-import { fat_seal, dead_fish, heart, ink_waves, logo, logo_black, rsvp_mountain } from '../assets/assets';
+import { fat_seal, dead_fish, orph_scared, heart, ink_waves, logo, logo_black, rsvp_mountain, orph_scared_b } from '../assets/assets';
 import { DoodleOverOnView } from './Doodles'
 import { DoodleLayer } from './Components'
 
 function Footer() {
   return (
     <footer className='overflow-clip relative isolate mt-16 md:mt-8 text-white'>
+      <DoodleLayer items={[
+          { src: orph_scared, top: '6%', left: '0%' }
+        ]}/>
       <div className='flex flex-col items-center w-[90%] md:w-[75%] mx-auto text-black'>
         <p className='md:absolute self-start md:m-[1.2em]'>psst.. you should totally rsvp</p>
         
