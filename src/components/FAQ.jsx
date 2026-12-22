@@ -131,7 +131,7 @@ function FAQ() {
           <details className='question sketchy-border mt-4' style={{ '--sketch-bg': 'var(--extra)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
             <summary>I have more questions!</summary>
             <div className='flex mt-2 pl-6 flex-col'>
-              <Bullet alt={false}><p>Feel free to shoot us a message in Hack Club’s slack, in the <a>#doodled-help</a> channel.</p></Bullet>
+              <Bullet alt={false}><p>Feel free to shoot us a message in Hack Club’s slack, in the <a className='sketchy-underline s' href='https://hackclub.enterprise.slack.com/archives/C0CUH63MZ3M' target='_blank'>#doodled-help</a> channel.</p></Bullet>
             </div>
           </details>
         </div>
