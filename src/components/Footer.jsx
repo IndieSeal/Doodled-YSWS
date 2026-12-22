@@ -25,7 +25,7 @@ function Footer() {
           { src: fat_seal, top: '20%', left: '75%' },
           { src: dead_fish, top: '-40%', left: '70%' }
         ]}/>
-        <div className='flex flex-row w-full justify-evenly items-center my-8 gap-4 -mt-[1.25em] md:-mt-[3.75em]'>
+        <div className='flex flex-row w-full justify-evenly items-center my-8 gap-4 -mt-[1.25em] md:-mt-[2.5em]'>
           <div className='flex flex-col w-[90%] mx-auto'>
             <img src={logo} className='w-32 mb-2'/>
             <b>Make something awesome!</b>
