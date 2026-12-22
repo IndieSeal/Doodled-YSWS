@@ -17,13 +17,13 @@ function Reason() {
                 { src: axolotl, top: '85%', left: '84%' }
             ]}/>
             <div className='text-fluid flex flex-col items-center gap-2 md:gap-4 w-full md:w-[65%] mx-auto px-6 md:px-0'>
-                <p className='title-xl-fluid'>What's the point?</p>
+                <p className='title-xl-fluid text-center'>What's the point?</p>
                 <div className='flex flex-col items-center gap-3 md:gap-10'>
                     <p className='text-center'>We’ve all had ideas that we’ve wanted to bring to life, but sometimes we stop ourselves before even starting.<br/>
                         Maybe you think your drawing skills aren’t good enough. Maybe your idea seems too big, too expensive or too difficult to make.
                     </p>
     
-                    <h1 className='broken-font title-fluid font-normal rotate-[-1deg] max-md:my-4'><span className='sketchy-underline'>We want to break those barriers.</span></h1>
+                    <h1 className='text-center broken-font title-fluid font-normal rotate-[-1deg] max-md:my-4'><span className='sketchy-underline'>We want to break those barriers.</span></h1>
     
                     <div className='wrapper md:mt-3'>
                         <div className='col'>
