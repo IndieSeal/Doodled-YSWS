@@ -7,23 +7,24 @@ import { DoodleLayer } from './Components'
 
 function Footer() {
   return (
-    <footer className='overflow-x-clip relative isolate mt-16 md:mt-8 text-white'>
-      <DoodleLayer items={[
-        { src: fat_seal, top: '50%', left: '80%' }
-      ]}/>
+    <footer className='overflow-clip relative isolate mt-16 md:mt-8 text-white'>
       <div className='flex flex-col items-center w-[90%] md:w-[75%] mx-auto text-black'>
         <p className='md:absolute self-start md:m-[1.2em]'>psst.. you should totally rsvp</p>
         
-        <DoodleOverOnView scale={0.8}>
+        <DoodleOverOnView scale={1}>
           <a href={RSVP_HREF} target='_blank'>
-            <img className='w-[30em] object-contain md:-mb-[1em]' src={rsvp_mountain}/>  
+            <img className='w-[30em] scale-[1.2] object-contain md:-mb-[1em]' src={rsvp_mountain}/>  
           </a>
         </DoodleOverOnView>
       </div>
       <div className="flex w-full h-[5em] md:h-[12.75em] overflow-hidden">
         <div className="ink-drip rev" style={{'--ink-path': `url(${ink_waves})`}}/>
       </div>
-      <section className="hero-color text-fluid flex flex-col items-center w-full pb-12">
+      <section className="-mt-px relative isolate hero-color text-fluid flex flex-col items-center w-full pb-12">
+        <DoodleLayer items={[
+          { src: fat_seal, top: '20%', left: '75%' },
+          { src: dead_fish, top: '-40%', left: '70%' }
+        ]}/>
         <div className='flex flex-row w-full justify-evenly items-center my-8 gap-4 -mt-[1.25em] md:-mt-[3.75em]'>
           <div className='flex flex-col w-[90%] mx-auto'>
             <img src={logo} className='w-32 mb-2'/>
