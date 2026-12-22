@@ -143,7 +143,7 @@ function FAQ() {
 function Bullet({alt = true, children}){
   return (
     <div className='flex flex-row items-center gap-2'>
-      <img className='bullet-star' src={alt ? bullet_star : bullet_star_b}/>
+      <img className='bullet-star' src={alt ? bullet_star_b : bullet_star_b}/>
       {children}
     </div>
   )
