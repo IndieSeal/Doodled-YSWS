@@ -1,7 +1,7 @@
-export { default as logo } from './doodled_white_hc.png';
-export { default as logo_black } from './doodled_black.png';
-export { default as cursor } from './cursor.png';
-export { default as cursor_star } from './cursorSelect.png';
+export { default as logo } from './logos/doodled_white_hc.png';
+export { default as logo_black } from './logos/doodled_black.png';
+export { default as cursor } from './cursors/normal.png';
+export { default as cursor_star } from './cursors/select.png';
 
 export { default as orph_scared_b } from './orpheusScaredBeta.png';
 export { default as orph_scared } from './orpheusScared.png';
@@ -11,7 +11,6 @@ export { default as star } from './star_trail.png';
 export { default as heart } from './heart.png';
 export { default as doodlepack } from './doodlepack.png';
 
-export { default as orph_bake } from './baker.png';
 export { default as orph_bake1 } from './bakerF1.png';
 export { default as orph_bake2 } from './bakerF2.png';
 

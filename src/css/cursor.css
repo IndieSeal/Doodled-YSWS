@@ -1,4 +1,4 @@
 :root{
-    --normal-cursor: url('../assets/cursor.png') 8 8, auto;
-    --point-cursor: url('../assets/cursorSelect.png') 8 8, auto;
+    --normal-cursor: url('../assets/cursors/normal.png') 8 8, auto;
+    --point-cursor: url('../assets/cursors/select.png') 8 8, auto;
 }
