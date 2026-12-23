@@ -7,4 +7,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: { allowedHosts: true },
   base: "/",
+  build: {
+    rolldownOptions: { input: ['index.html', 'dashboard.html'] },
+  },
 })
