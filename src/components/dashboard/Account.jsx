@@ -13,6 +13,10 @@ export default function Account() {
   }, [])
 
   if (!user) return <a href={`${API}/auth/login`}>Sign in with Hack Club</a>
-
-  return <p>Hi, {user.name}! Slack ID: {user.slack_id}</p>
+  return (
+    <p>
+      {user.avatar && <img src={user.avatar} alt="" width="48" height="48" />}
+      Hi, {user.name}!
+    </p>
+  );
 }

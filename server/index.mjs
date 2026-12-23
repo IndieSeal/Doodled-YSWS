@@ -14,6 +14,19 @@ const HC = 'https://auth.hackclub.com'
 const REDIRECT = process.env.REDIRECT_URI
 const { CLIENT_ID, CLIENT_SECRET } = process.env
 
+async function getAvatar(slackId) {
+  if (!slackId) return null
+  try {
+    const res = await fetch(`https://cachet.dunkirk.sh/users/${slackId}`,
+      { signal: AbortSignal.timeout(5000) })
+    if (res.status !== 200) return null
+    const data = await res.json()
+    return data.imageUrl ?? null
+  } catch {
+    return null
+  }
+}
+
 // 1. Send the user to Hack Club
 app.get('/auth/login', (req, res) => {
   const state = crypto.randomUUID()
@@ -96,6 +109,8 @@ app.get('/auth/me', async (req, res) => {
     JOIN users ON users.id = sessions.user_id
     WHERE token_hash = ${hash(token)} AND expires_at > now()
   `
-  res.json({ user: user ?? null })
+  if (!user) return res.json({ user: null })
+  const avatar = await getAvatar(user.slack_id)
+  res.json({ user: { ...user, avatar } })
 })
 app.listen(3000, () => console.log('http://localhost:3000/auth/login'))
