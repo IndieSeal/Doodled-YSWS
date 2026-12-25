@@ -4,6 +4,7 @@ import '../css/Animation.css'
 import { RSVP_HREF } from './Header.jsx'
 import { logo, ink_waves, astronaut_gravity, enjoying_gravity, dino_nuggie, silly_cat, smol_seal, snake_revolver, cursor, cursor_star, heart, star } from '../assets/assets.js'
 import { useBurst } from '../hooks/useBurst.js'
+import { GetUser, LOGIN_HREF } from './dashboard/Account';
 
 // phases: 'loading' → 'wave' → 'logo' → 'done'
 const HERO_DOODLES = [
@@ -34,6 +35,8 @@ function Hero() {
   const logoRef = useRef(null);
   const stageRef = useRef(null);
   useBurst(stageRef, logoRef, phase === 'done');
+
+  const [user, setUser] = GetUser();
 
   useEffect(() => {
     let cancelled = false;
@@ -67,7 +70,11 @@ function Hero() {
           <p className="hero-item text-l-fluid" style={{ '--i': 0 }}> Make original artwork, add it to your project and win prizes!</p>
           {/* maybe: <abbr title='check out Cupid! its really cool :D'></abbr> */}
           <p className='hero-item text-fluid'>Sponsored by <span className='sponsored'>@MostLime</span></p>
-          <a className="rsvp sketchy-border hero-item" style={{ '--i': 1 }} href={RSVP_HREF} target="_blank">RSVP</a>
+          <div className='flex flex-row'>
+            {/* <a className="rsvp sketchy-border hero-item" style={{ '--i': 1 }} href={RSVP_HREF} target="_blank">RSVP</a> */}
+            { !user && (<a className="rsvp sketchy-border hero-item" style={{ '--i': 1 }} href={LOGIN_HREF}>Log In</a>)}
+            { user && (<a className="rsvp sketchy-border hero-item" style={{ '--i': 1 }} href='dashboard.html'>Dashboard</a>)}
+          </div>
         </div>
       </span>
 
