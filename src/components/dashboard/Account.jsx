@@ -12,11 +12,19 @@ export default function Account() {
       .catch(console.error)
   }, [])
 
+  async function logout() {
+    const res = await fetch(`${API}/auth/logout`, { method: 'POST' })
+    if (res.ok) setUser(null)
+  }
+
   if (!user) return <a href={`${API}/auth/login`}>Sign in with Hack Club</a>
   return (
-    <p>
-      {user.avatar && <img src={user.avatar} alt="" width="48" height="48" />}
-      Hi, {user.name}!
-    </p>
+    <div>
+      <p>
+        {user.avatar && <img src={user.avatar} alt="" width="48" height="48" />}
+        Hi, {user.name}!
+      </p>
+      <button onClick={logout}>Log out</button>
+    </div>
   );
 }

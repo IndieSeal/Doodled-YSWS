@@ -113,4 +113,14 @@ app.get('/auth/me', async (req, res) => {
   const avatar = await getAvatar(user.slack_id)
   res.json({ user: { ...user, avatar } })
 })
+
+app.post('/auth/logout', async (req, res) => {
+  const token = req.cookies.session
+  if (token) {
+    await sql`DELETE FROM sessions WHERE token_hash = ${hash(token)}`
+  }
+  res.clearCookie('session')
+  res.json({ ok: true })
+})
+
 app.listen(3000, () => console.log('http://localhost:3000/auth/login'))
