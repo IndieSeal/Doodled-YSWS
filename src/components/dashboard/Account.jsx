@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Bar from './Bar'
 
 export const API = import.meta.env.VITE_API_URL;
 export const LOGIN_HREF = `${API}/auth/login`;
@@ -31,12 +32,15 @@ export default function Account() {
   if (!user) return null;
 
   return (
-    <div>
-      <p>
-        {user.avatar && <img src={user.avatar} width="64" height="64" />}
-        Hi, {user.name}!
-      </p>
-      <button onClick={logout}>Log out</button>
-    </div>
+    <>
+      <Bar/>
+      <div>
+        <p>
+          {user.avatar && <img src={user.avatar} width="64" height="64" />}
+          Hi, {user.name}!
+        </p>
+        <button onClick={logout}>Log out</button>
+      </div>
+    </>
   );
 }

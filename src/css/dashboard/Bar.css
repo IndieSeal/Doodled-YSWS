@@ -1,0 +1,47 @@
+.sidebar{
+    display: flex;
+    flex-direction: column;
+
+    width: 15%;
+    height: 100dvh;
+
+    padding: 32px;
+    gap: 16px;
+
+    @media (max-width: 768px) {
+        min-width: 100vw;
+        height: 128px;
+
+        flex-direction: row;
+    }
+
+    background-color: black;
+}
+
+.sidebar nav{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 32px;
+
+    background-color: white;
+    border-radius: 16px;
+    padding: 32px;
+}
+
+.sidebar nav a{
+    width: 100%;
+    aspect-ratio: 1/1;
+
+    text-align: center;
+
+    background-color: black;
+    color: white;
+    border-radius: 8px;
+}
+
+.profile{
+    border-radius: 32px;
+    aspect-ratio: 1/1;
+}
