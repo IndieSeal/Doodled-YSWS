@@ -7,7 +7,7 @@ function Bar() {
   
   return (
     <div className='sidebar'>
-      <img src={logo}/>
+      <a href={import.meta.env.BASE_URL}><img src={logo}/></a>
       <nav>
         <a>Home</a>
         <a>My projects</a>
