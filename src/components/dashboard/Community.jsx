@@ -1,14 +1,20 @@
-import { GetUser } from './Account';
+import { useEffect, useState } from 'react';
+import { API } from './Account';
+import { ProjectCard } from './Projects';
 
-function Community() {
-    const [user, setUser] = GetUser();
+export default function Community() {
+  const [projects, setProjects] = useState([]);
 
-    if (!user) return null;
-    return (
-        <h1>
-            Here the community's projects will be shown :D
-        </h1>
+  useEffect(() => {
+    fetch(`${API}/api/community`)
+      .then((res) => res.ok ? res.json() : [])
+      .then(setProjects);
+  }, []);
+
+  return (
+    <div className='flex flex-wrap gap-4'>
+      {projects.map((p) => <ProjectCard key={p.id} project={p} />)}
+      {projects.length === 0 && <p>No projects shared yet.</p>}
+    </div>
   );
 }
-
-export default Community

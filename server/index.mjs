@@ -9,6 +9,7 @@ const hash = (t) => crypto.createHash('sha256').update(t).digest('hex')
 
 const app = express()
 app.use(cookieParser())
+app.use(express.json())
 
 const HC = 'https://auth.hackclub.com'
 const REDIRECT = process.env.REDIRECT_URI
@@ -121,6 +122,71 @@ app.post('/auth/logout', async (req, res) => {
   }
   res.clearCookie('session')
   res.json({ ok: true })
+})
+
+async function sessionUser(req) {
+  const token = req.cookies.session
+  if (!token) return null
+  const [user] = await sql`
+    SELECT users.id, users.hc_id FROM sessions
+    JOIN users ON users.id = sessions.user_id
+    WHERE token_hash = ${hash(token)} AND expires_at > now()`
+  return user ?? null
+}
+
+async function canSubmit(hcId) {
+  const res = await fetch(`${HC}/api/external/check?${new URLSearchParams({ idv_id: hcId })}`)
+  if (!res.ok) return false
+  const { result } = await res.json()
+  return ['verified_eligible', 'pending'].includes(result)
+}
+
+const isLink = (s) => typeof s === 'string' && /^https?:\/\//.test(s)
+
+app.use('/api', async (req, res, next) => {
+  req.user = await sessionUser(req)
+  if (!req.user) return res.status(401).json({ error: 'Please sign in' })
+  next()
+})
+
+app.get('/api/projects', async (req, res) => {
+  res.json(await sql`SELECT * FROM projects
+    WHERE user_id = ${req.user.id} ORDER BY created_at DESC`)
+})
+
+app.post('/api/projects', async (req, res) => {
+  const { title, description, demo_url, code_url, image_url, shared } = req.body ?? {}
+  if (!title?.trim() || !description?.trim() || !isLink(demo_url) ||
+      !isLink(code_url) || (image_url && !isLink(image_url))) {
+    return res.status(400).json({ error: 'Check your fields' })
+  }
+
+  if (!await canSubmit(req.user.hc_id)) {
+    return res.status(403).json({ error: 'Not eligible to submit' })
+  }
+  const [project] = await sql`
+    INSERT INTO projects (user_id, title, description, demo_url, code_url, image_url, shared)
+    VALUES (${req.user.id}, ${title}, ${description}, ${demo_url}, ${code_url},
+            ${image_url || null}, ${shared === true})
+    RETURNING *`
+  res.status(201).json(project)
+})
+
+app.patch('/api/projects/:id', async (req, res) => {
+  const [project] = await sql`
+    UPDATE projects SET shared = ${req.body?.shared === true}
+    WHERE id = ${Number(req.params.id)} AND user_id = ${req.user.id}
+    RETURNING *`
+  if (!project) return res.status(404).json({ error: 'Not found' })
+  res.json(project)
+})
+
+app.get('/api/community', async (req, res) => {
+  res.json(await sql`
+    SELECT projects.id, title, description, demo_url, code_url, image_url,
+           split_part(users.name, ' ', 1) AS author
+    FROM projects JOIN users ON users.id = projects.user_id
+    WHERE shared ORDER BY projects.created_at DESC`)
 })
 
 app.listen(3000, () => console.log('http://localhost:3000/auth/login'))
