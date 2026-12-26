@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import Bar from './Bar'
 import Home from './Home'
+import Projects from './Projects'
+import Community from './Community'
+import Prizes from './Prizes'
 
 export const API = import.meta.env.VITE_API_URL;
 export const LOGIN_HREF = `${API}/auth/login`;
@@ -45,11 +48,10 @@ export default function Account() {
     <div className="dashboard">
       <Bar user={user} />
       <main className="content">
-        {page === '#home' && <Home/>}
-        {page === '#projects' && <h1>My projects</h1>}
-        {page === '#community' && <h1>Community</h1>}
-        {page === '#prizes' && <h1>Prizes</h1>}
-        {page === '#account' && <button onClick={logout}>Log out</button>}
+        { page === '#home' && <Home/> }
+        { page === '#projects' && <Projects></Projects> }
+        { page === '#community' && <Community></Community> }
+        { page === '#prizes' && <Prizes></Prizes> }
       </main>
     </div>
   );

@@ -8,6 +8,8 @@
     padding: 24px;
 
     padding-left: 64px;
+
+    overflow-y: auto;
 }
 
 .sidebar {
