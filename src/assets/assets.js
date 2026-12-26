@@ -21,6 +21,7 @@ export { default as rsvp_mountain } from './rsvpMountain.png';
 
 export { default as doodle_over } from './IMG_29412.gif';
 export { default as ink_waves } from './ink/InkDroplets.svg';
+export { default as ink_waves_vert } from './ink/InkDropletsVert.svg';
 
 export { default as ink_splat } from './ink/IMG_2976.png';
 

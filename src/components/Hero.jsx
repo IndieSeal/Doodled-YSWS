@@ -79,7 +79,6 @@ function Hero() {
       </span>
 
       <div className="-mt-px flex w-full h-[5em] md:h-[12.75em] overflow-hidden">
-        {/*<img className="size-full object-fill scale-[1.01]" src={ink_waves} />*/}
         <div className="ink-drip" style={{'--ink-path': `url(${ink_waves})`}}/>
       </div>
     </section>

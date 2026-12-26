@@ -29,6 +29,12 @@
     background-position: center top;
 }
 
+.ink-drip.vert{
+    background-repeat: repeat-y;
+    background-size: 100% auto;
+    background-position: center center;
+}
+
 .ink-drip.rev{
     transform: scaleY(-1);
 

@@ -29,18 +29,27 @@ export default function Account() {
   useEffect(() => {
     if (user === null) window.location.replace(import.meta.env.BASE_URL);
   }, [user]);
+
+  const [page, setPage] = useState(window.location.hash || '#home');
+
+  useEffect(() => {
+    const update = () => setPage(window.location.hash || '#home');
+    window.addEventListener('hashchange', update);
+    return () => window.removeEventListener('hashchange', update);
+  }, []);
+
   if (!user) return null;
 
   return (
-    <>
-      <Bar/>
-      <div>
-        <p>
-          {user.avatar && <img src={user.avatar} width="64" height="64" />}
-          Hi, {user.name}!
-        </p>
-        <button onClick={logout}>Log out</button>
-      </div>
-    </>
+    <div className="dashboard">
+      <Bar user={user} />
+      <main className="content">
+        {page === '#home' && <h1>Hi, {user.name}!</h1>}
+        {page === '#projects' && <h1>My projects</h1>}
+        {page === '#community' && <h1>Community</h1>}
+        {page === '#prizes' && <h1>Prizes</h1>}
+        {page === '#account' && <button onClick={logout}>Log out</button>}
+      </main>
+    </div>
   );
 }

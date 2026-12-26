@@ -1,48 +1,54 @@
-.sidebar{
+.dashboard {
     display: flex;
-    justify-content: center;
-    flex-direction: column;
-
-    width: 15%;
-    height: 100dvh;
-
-    padding: 2.5%;
-    gap: 5%;
-
-    @media (max-width: 768px) {
-        min-width: 100vw;
-        height: 128px;
-
-        flex-direction: row;
-    }
-
-    background-color: black;
+    min-height: 100dvh;
+}
+.content{
+    flex: 1;
+    min-width: 0;
+    padding: 24px;
 }
 
-.sidebar nav{
+.sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    
+    flex-shrink: 0;
+    
+    width: clamp(110px, 15vw, 220px);
+    height: 100dvh;
+    
     display: flex;
     flex-direction: column;
     align-items: center;
-
-    gap: 2vh;
-
-    background-color: white;
-    border-radius: 16px;
-    padding: 10%;
+    justify-content: center;
+    
+    gap: 24px;
+    padding: 16px;
+    background: var(--dark-blue);
 }
 
-.sidebar nav a{
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    
+    width: 80%;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    padding: 12px 6px;
+    text-align: center;
+    
+    color: white;
+    
+    border-radius: 8px;
+
     width: 100%;
     aspect-ratio: 1/1;
-
-    text-align: center;
-
-    background-color: black;
-    color: white;
-    border-radius: 8px;
 }
 
-.profile{
-    border-radius: 32px;
-    aspect-ratio: 1/1;
+.profile {
+    width: 64px;
+    border-radius: 20%;
 }
