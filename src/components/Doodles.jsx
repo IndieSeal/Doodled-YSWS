@@ -1,7 +1,6 @@
 import { useInView } from 'react-intersection-observer';
 import { useState, useEffect, useId } from 'react';
 import { doodle_over } from '../assets/assets';
-import '../css/Doodled.css';
 
 export function DoodleOver({ onDone, enabled = true, waitForFade = true, hideOnFinish = false, scale = 1, className = 'w-fit', children }) {
     const [gifLoaded, setGifLoaded] = useState(false);

@@ -1,6 +1,5 @@
 import '../css/Hero.css'
 import '../css/Animation.css'
-import { RSVP_HREF } from './Header.jsx'
 import { fat_seal, dead_fish, orph_scared, heart, ink_waves, logo, logo_black, rsvp_mountain, orph_scared_b } from '../assets/assets';
 import { DoodleOverOnView } from './Doodles'
 import { DoodleLayer } from './Components'
@@ -15,7 +14,7 @@ function Footer() {
         <p className='md:absolute self-start md:m-[1.2em]'>psst.. you should totally rsvp</p>
         
         <DoodleOverOnView scale={1}>
-          <a href={RSVP_HREF} target='_blank'>
+          <a target='_blank'>
             <img className='w-[30em] scale-[1.2] object-contain md:-mb-[1em]' src={rsvp_mountain}/>  
           </a>
         </DoodleOverOnView>

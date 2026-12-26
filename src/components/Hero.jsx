@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import '../css/Hero.css'
 import '../css/Animation.css'
-import { RSVP_HREF } from './Header.jsx'
 import { logo, ink_waves, astronaut_gravity, enjoying_gravity, dino_nuggie, silly_cat, smol_seal, snake_revolver, cursor, cursor_star, heart, star } from '../assets/assets.js'
 import { useBurst } from '../hooks/useBurst.js'
 import { GetUser, LOGIN_HREF } from './dashboard/Account';
@@ -71,7 +70,6 @@ function Hero() {
           {/* maybe: <abbr title='check out Cupid! its really cool :D'></abbr> */}
           <p className='hero-item text-fluid'>Sponsored by <span className='sponsored'>@MostLime</span></p>
           <div className='flex flex-row'>
-            {/* <a className="rsvp sketchy-border hero-item" style={{ '--i': 1 }} href={RSVP_HREF} target="_blank">RSVP</a> */}
             { !user && (<a className="rsvp sketchy-border hero-item" style={{ '--i': 1 }} href={LOGIN_HREF}>Log In</a>)}
             { user && (<a className="rsvp sketchy-border hero-item" style={{ '--i': 1 }} href='dashboard.html'>Dashboard</a>)}
           </div>
