@@ -33,6 +33,7 @@
     background-repeat: repeat-y;
     background-size: 100% auto;
     background-position: center center;
+    z-index: -999;
 }
 
 .ink-drip.rev{

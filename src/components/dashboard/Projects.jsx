@@ -3,21 +3,19 @@ import { API } from './Account';
 import '../../css/dashboard/Projects.css';
 import { logo_black } from '../../assets/assets';
 
-const field = 'border rounded p-2 bg-white text-black';
+const field = 'rounded p-2 text-black w-full';
 
 export function ProjectCard({ project, children }) {
   return (
-    <div className='project sketchy-border'>
-      <img src={project.image_url || logo_black} alt="" />
-      <div className='p-3'>
+    <a className='project sketchy-border' style={{ '--sketch-z': 5 }} href={project.demo_url}>
+      <img src={project.image_url || logo_black} />
+      <div className='p-3 bg-white'>
         <b>{project.title}</b>
         {project.author && <p>by {project.author}</p>}
         <p className='line-clamp-4'>{project.description}</p>
-        <a href={project.demo_url} target="_blank" rel="noreferrer" className='block'>Try demo</a>
-        <a href={project.code_url} target="_blank" rel="noreferrer">View code</a>
         {children}
       </div>
-    </div>
+    </a>
   );
 }
 
@@ -61,10 +59,18 @@ export default function Projects() {
   return (
     <>
       <form onSubmit={submit} className='flex flex-col gap-2 max-w-md mb-6'>
-        <input name="title" placeholder="Title" required className={field} />
-        <textarea name="description" placeholder="Description" required className={field} />
-        <input name="demo_url" type="url" placeholder="Demo link" required className={field} />
-        <input name="code_url" type="url" placeholder="GitHub link" required className={field} />
+        <div className='sketchy-border bg-white'>
+            <input name="title" placeholder="Title" required className={field}/>
+        </div>
+        <div className='sketchy-border bg-white'>
+            <textarea name="description" placeholder="Description" required className={field} />
+        </div>
+        <div className='sketchy-border bg-white'>
+            <input name="demo_url" type="url" placeholder="Demo link" required className={field} />
+        </div>
+        <div className='sketchy-border bg-white'>
+            <input name="code_url" type="url" placeholder="GitHub link" required className={field} />
+        </div>
         <input name="image_url" type="url" placeholder="Image link (optional)" className={field} />
         <label><input name="shared" type="checkbox" /> Show in Community</label>
         <button className={field}>Submit</button>
