@@ -174,22 +174,40 @@ app.get('/api/projects', async (req, res) => {
     WHERE user_id = ${req.user.id} ORDER BY created_at DESC`)
 })
 
-app.post('/api/projects', async (req, res) => {
-  const { title, description, demo_url, code_url, image_url, shared } = req.body ?? {}
+function readProject(body = {}) {
+  const { title, description, demo_url, code_url, image_url, shared, hackatime_projects } = body
   if (!title?.trim() || !description?.trim() || !isLink(demo_url) ||
-      !isLink(code_url) || (image_url && !isLink(image_url))) {
-    return res.status(400).json({ error: 'Check your fields' })
-  }
+      !isLink(code_url) || (image_url && !isLink(image_url))) return null
+  const names = Array.isArray(hackatime_projects)
+    ? hackatime_projects.filter((n) => typeof n === 'string') : []
+  return { title, description, demo_url, code_url,
+    image_url: image_url || null, shared: shared === true, names }
+}
 
-  if (!await canSubmit(req.user.hc_id)) {
-    return res.status(403).json({ error: 'Not eligible to submit' })
-  }
+app.post('/api/projects', async (req, res) => {
+  const p = readProject(req.body)
+  if (!p) return res.status(400).json({ error: 'Check your fields' })
+  if (!await canSubmit(req.user.hc_id)) return res.status(403).json({ error: 'Not eligible' })
   const [project] = await sql`
-    INSERT INTO projects (user_id, title, description, demo_url, code_url, image_url, shared)
-    VALUES (${req.user.id}, ${title}, ${description}, ${demo_url}, ${code_url},
-            ${image_url || null}, ${shared === true})
+    INSERT INTO projects (user_id, title, description, demo_url, code_url, image_url, shared, hackatime_projects)
+    VALUES (${req.user.id}, ${p.title}, ${p.description}, ${p.demo_url}, ${p.code_url},
+            ${p.image_url}, ${p.shared}, ${p.names})
     RETURNING *`
   res.status(201).json(project)
+})
+
+app.put('/api/projects/:id', async (req, res) => {
+  const p = readProject(req.body)
+  if (!p) return res.status(400).json({ error: 'Check your fields' })
+  if (!await canSubmit(req.user.hc_id)) return res.status(403).json({ error: 'Not eligible' })
+  const [project] = await sql`
+    UPDATE projects SET title = ${p.title}, description = ${p.description},
+      demo_url = ${p.demo_url}, code_url = ${p.code_url}, image_url = ${p.image_url},
+      shared = ${p.shared}, hackatime_projects = ${p.names}
+    WHERE id = ${Number(req.params.id)} AND user_id = ${req.user.id}
+    RETURNING *`
+  if (!project) return res.status(404).json({ error: 'Not found' })
+  res.json(project)
 })
 
 app.patch('/api/projects/:id', async (req, res) => {
@@ -207,6 +225,52 @@ app.get('/api/community', async (req, res) => {
            split_part(users.name, ' ', 1) AS author
     FROM projects JOIN users ON users.id = projects.user_id
     WHERE shared ORDER BY projects.created_at DESC`)
+})
+
+const HT = 'https://hackatime.hackclub.com'
+
+app.get('/auth/hackatime/login', async (req, res) => {
+  if (!await sessionUser(req)) return res.status(401).send('Sign in first')
+  const state = crypto.randomUUID()
+  res.cookie('ht_state', state, { httpOnly: true, secure: true, sameSite: 'lax' })
+  res.redirect(`${HT}/oauth/authorize?${new URLSearchParams({
+    client_id: process.env.HACKATIME_CLIENT_ID,
+    redirect_uri: process.env.HACKATIME_REDIRECT_URI,
+    response_type: 'code', scope: 'profile read', state,
+  })}`)
+})
+
+app.get('/auth/hackatime/callback', async (req, res) => {
+  const user = await sessionUser(req)
+  const { code, state } = req.query
+  if (!user || !code || !state || state !== req.cookies.ht_state) {
+    return res.status(400).send('Could not connect, try again')
+  }
+  res.clearCookie('ht_state')
+  const r = await fetch(`${HT}/oauth/token`, {
+    method: 'POST',
+    body: new URLSearchParams({
+      client_id: process.env.HACKATIME_CLIENT_ID,
+      client_secret: process.env.HACKATIME_SECRET,
+      redirect_uri: process.env.HACKATIME_REDIRECT_URI,
+      code, grant_type: 'authorization_code',
+    }),
+  })
+  if (!r.ok) return res.status(502).send('Hackatime token failed')
+  const { access_token } = await r.json()
+  await sql`UPDATE users SET hackatime_token = ${access_token} WHERE id = ${user.id}`
+  res.redirect(`${process.env.FRONTEND_URL}#projects`)
+})
+
+app.get('/api/hackatime', async (req, res) => {
+  const [row] = await sql`SELECT hackatime_token FROM users WHERE id = ${req.user.id}`
+  if (!row.hackatime_token) return res.json({ connected: false, projects: [] })
+  const r = await fetch(`${HT}/api/v1/authenticated/projects`, {
+    headers: { Authorization: `Bearer ${row.hackatime_token}` },
+  })
+  if (!r.ok) return res.json({ connected: false, projects: [] })
+  const { projects } = await r.json()
+  res.json({ connected: true, projects })
 })
 
 app.listen(3000, () => console.log('http://localhost:3000/auth/login'))
