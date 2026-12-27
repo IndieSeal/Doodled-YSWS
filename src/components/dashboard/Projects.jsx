@@ -142,18 +142,23 @@ export default function Projects() {
           </div>
           <label><input name="shared" type="checkbox" defaultChecked={editing?.shared} /> Show in Community</label>
           {hackatime.connected ? (
-            <details className='relative question sketchy-border' style={{ '--sketch-bg': 'var(--hack)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
-              <summary>Hackatime Projects</summary>
-              <fieldset className='max-h-40 pl-6 overflow-y-auto'>
-                {hackatime.projects.map((h) => (
+            <div className='relative open:z-10'>
+              <div className='invisible'>Hackatime Projects</div>
+
+              <details className='question sketchy-border absolute! inset-x-0 top-0 open:z-10'
+                style={{ '--sketch-bg': 'white', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+                <summary>Hackatime Projects</summary>
+                <fieldset className='pl-6'>
+                  {hackatime.projects.map((h) => (
                   <label key={h.name} className='block'>
                     <input type="checkbox" name="hackatime" value={h.name}
                       defaultChecked={editing?.hackatime_projects?.includes(h.name)} />{' '}
                     {h.name} ({(h.total_seconds / 3600).toFixed(1)}h)
                   </label>
                 ))}
-              </fieldset>
-            </details>
+                </fieldset>
+              </details>
+            </div>
           ) : <a href={`${API}/auth/hackatime/login`}>Connect Hackatime</a>}
           
           {editing && <button type="button" onClick={() => edit(null)} className={`sketchy-border ${field}`}>Cancel editing</button>}
