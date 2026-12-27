@@ -1,4 +1,5 @@
-import { GetUser } from './Account';
+import { useEffect } from 'react'
+import { GetUser, LOGOUT_HREF } from './Account';
 
 function Home() {
     const [user, setUser] = GetUser();
@@ -7,6 +8,10 @@ function Home() {
         const res = await fetch(LOGOUT_HREF, { method: 'POST' })
         if (res.ok) setUser(null)
     }
+
+    useEffect(() => {
+        if (user === null) window.location.replace(import.meta.env.BASE_URL);
+      }, [user]);
 
     if (!user) return null;
     return (
