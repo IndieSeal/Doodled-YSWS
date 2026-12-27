@@ -12,9 +12,18 @@ export default function Community() {
   }, []);
 
   return (
-    <div className='flex flex-wrap gap-4'>
-      {projects.map((p) => <ProjectCard key={p.id} project={p} />)}
-      {projects.length === 0 && <p>No projects shared yet.</p>}
-    </div>
+    <>
+      <div className='flex flex-wrap gap-4'>
+        {projects.map((p) => <ProjectCard key={p.id} project={p} />)}
+      </div>
+
+      {projects.length === 0 && (
+        <div className='star-background title-fluid flex flex-col w-full h-full items-center justify-center'>
+          <h1>No projects shared yet.</h1>
+          <p>how about you submit one? :D</p>
+          <p className='text-fluid'>it will show up here, hehe</p>
+        </div>
+      )}
+    </>
   );
 }
