@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { API } from './Account';
 import { ImageDrop } from '../Components'
 import '../../css/dashboard/Projects.css';
@@ -24,11 +24,19 @@ export function ProjectCard({ project, children, onClick, tracked }) {
           {tracked && <b className='text-gray-500'>{tracked}h</b>}
         </div>
         
-        {project.author && <p>by {project.author}</p>}
-        <p className='line-clamp-4'>{project.description}</p>
+        {project.author && <p className='text-xs-fluid'>by {project.author}</p>}
+        <p className='line-clamp-5'>{project.description}</p>
         {children}
       </div>
     </Tag>
+  );
+}
+
+function EmptyProjectCard({onClick}) {
+  return (
+    <div onClick={onClick} className='project flex sketchy-border justify-center items-center' style={{ '--sketch-z': 5 }}>
+      <h1 className='title-fluid'>Create new</h1>
+    </div>
   );
 }
 
@@ -46,6 +54,8 @@ export default function Projects() {
   }, []);
 
   function edit(project) {
+    openForm();
+
     setEditing(project);
     setImage(project?.image_url || '');
     setError('');
@@ -95,6 +105,14 @@ export default function Projects() {
     if (updated) setProjects((list) => list.map((p) => p.id === id ? updated : p));
   }
 
+  const projectForm = useRef(null);
+  function openForm(){
+    projectForm.current.style.display = '';
+  }
+  function closeForm(){
+    projectForm.current.style.display = 'none';
+  }
+
   // Maybe show how the card would look once its published?
   /*function getFormInformation(){
     e.preventDefault();
@@ -105,47 +123,53 @@ export default function Projects() {
 
   return (
     <>
-      <form key={editing?.id ?? 'new'} onSubmit={submit} className='flex flex-col gap-2 max-w-md mb-6'>
-        <div className='sketchy-border bg-white'>
-            <input name="title" defaultValue={editing?.title} placeholder="Title" required className={field}/>
+      <form ref={projectForm} key={editing?.id ?? 'new'} onSubmit={submit} className='new-project' style={{display: 'none'}}>
+        <div className='new-project sketchy-border flex flex-col gap-2 w-100 mb-6' style={{ '--sketch-radius': '64px'}}>
+          <ImageDrop value={image} onChange={setImage} />
+          <div className='sketchy-border bg-white'>
+              <input name="title" defaultValue={editing?.title} placeholder="Title" required className={field}/>
+          </div>
+          <div className='sketchy-border bg-white'>
+              <textarea name="description" defaultValue={editing?.description} placeholder="Description" required className={field} />
+          </div>
+          <div className='sketchy-border bg-white'>
+              <input name="demo_url" defaultValue={editing?.demo_url} type="url" placeholder="Demo link" required className={field} />
+          </div>
+          <div className='sketchy-border bg-white'>
+              <input name="code_url" defaultValue={editing?.code_url} type="url" placeholder="Repository link" required className={field} />
+          </div>
+          <label><input name="shared" type="checkbox" defaultChecked={editing?.shared} /> Show in Community</label>
+          {hackatime.connected ? (
+            <details className='question sketchy-border' style={{ '--sketch-bg': 'var(--hack)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+              <summary>Hackatime Projects</summary>
+              <fieldset className='max-h-40 pl-6 overflow-y-auto'>
+                {hackatime.projects.map((h) => (
+                  <label key={h.name} className='block'>
+                    <input type="checkbox" name="hackatime" value={h.name}
+                      defaultChecked={editing?.hackatime_projects?.includes(h.name)} />{' '}
+                    {h.name} ({(h.total_seconds / 3600).toFixed(1)}h)
+                  </label>
+                ))}
+              </fieldset>
+            </details>
+          ) : <a href={`${API}/auth/hackatime/login`}>Connect Hackatime</a>}
+          
+          {editing && <button type="button" onClick={() => edit(null)} className={`sketchy-border ${field}`}>Cancel editing</button>}
+          { !editing && ( <button type='button' onClick={closeForm} className={`sketchy-border ${field}`}>Cancel</button> )}
+          
+          <button type='submit' className={`sketchy-border ${field}`}>{ !editing ? 'Create' : 'Update' }</button>
+          
+          {error && <p>{error}</p>}
         </div>
-        <div className='sketchy-border bg-white'>
-            <textarea name="description" defaultValue={editing?.description} placeholder="Description" required className={field} />
-        </div>
-        <div className='sketchy-border bg-white'>
-            <input name="demo_url" defaultValue={editing?.demo_url} type="url" placeholder="Demo link" required className={field} />
-        </div>
-        <div className='sketchy-border bg-white'>
-            <input name="code_url" defaultValue={editing?.code_url} type="url" placeholder="Repository link" required className={field} />
-        </div>
-        <ImageDrop value={image} onChange={setImage} />
-        <label><input name="shared" type="checkbox" defaultChecked={editing?.shared} /> Show in Community</label>
-        {hackatime.connected ? (
-          <fieldset className='max-h-40 overflow-y-auto'>
-            <legend>Hackatime projects</legend>
-            {hackatime.projects.map((h) => (
-              <label key={h.name} className='block'>
-                <input type="checkbox" name="hackatime" value={h.name}
-                  defaultChecked={editing?.hackatime_projects?.includes(h.name)} />{' '}
-                {h.name} ({(h.total_seconds / 3600).toFixed(1)}h)
-              </label>
-            ))}
-          </fieldset>
-        ) : <a href={`${API}/auth/hackatime/login`}>Connect Hackatime</a>}
-        {editing && <button type="button" onClick={() => edit(null)}>Cancel editing</button>}
-        <button className={`sketchy-border ${field}`}>Submit</button>
-        {error && <p>{error}</p>}
       </form>
 
+      <h1 className='title-fluid mb-4'>Your projects</h1>
       <div className='flex flex-wrap gap-4'>
+        <EmptyProjectCard onClick={openForm}/>
         {projects.map((p) => (
           <ProjectCard key={p.id} project={p} onClick={() => edit(p)}
               tracked={hackatime.connected
               ? trackedHours(p.hackatime_projects, hackatime.projects) : null}>
-            <label className='block' onClick={(e) => e.stopPropagation()}>
-              <input type="checkbox" checked={p.shared}
-                onChange={(e) => toggle(p.id, e.target.checked)} /> Show in Community
-            </label>
           </ProjectCard>
         ))}
       </div>

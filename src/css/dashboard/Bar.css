@@ -12,10 +12,38 @@
     overflow-y: auto;
 }
 
+form.new-project{
+    position: fixed;
+    z-index: 1000;
+    
+    inset: 0px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+div.new-project{
+    background-color: white;
+
+    width: 600px;
+
+    padding: 50px;
+
+    border-radius: calc(var(--sketch-radius, 64px) + 4px);
+}
+
+.new-project .sketchy-border {
+  --sketch-radius: initial;
+}
+
 .sidebar {
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 9999;
     
     flex-shrink: 0;
     
