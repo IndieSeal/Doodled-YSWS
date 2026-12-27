@@ -5,9 +5,10 @@ function Prizes() {
 
     if (!user) return null;
     return (
-        <h1>
-            Real cool prizes you can earn :D
-        </h1>
+        <div className='star-background title-fluid flex flex-col w-full h-full items-center justify-center'>
+          <h1>The store is still under construction</h1>
+          <p>soon (tm)</p>
+        </div>
   );
 }
 

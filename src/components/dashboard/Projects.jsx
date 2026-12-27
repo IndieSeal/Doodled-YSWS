@@ -132,15 +132,17 @@ export default function Projects() {
           <div className='sketchy-border bg-white'>
               <textarea name="description" defaultValue={editing?.description} placeholder="Description" required className={field} />
           </div>
-          <div className='sketchy-border bg-white'>
-              <input name="demo_url" defaultValue={editing?.demo_url} type="url" placeholder="Demo link" required className={field} />
-          </div>
-          <div className='sketchy-border bg-white'>
-              <input name="code_url" defaultValue={editing?.code_url} type="url" placeholder="Repository link" required className={field} />
+          <div className='flex flex-row w-full'>
+            <div className='sketchy-border bg-white w-[50%]'>
+                <input name="code_url" defaultValue={editing?.code_url} type="url" placeholder="Repository link" required className={field} />
+            </div>
+            <div className='sketchy-border bg-white w-[50%]'>
+                <input name="demo_url" defaultValue={editing?.demo_url} type="url" placeholder="Demo link" required className={field} />
+            </div>
           </div>
           <label><input name="shared" type="checkbox" defaultChecked={editing?.shared} /> Show in Community</label>
           {hackatime.connected ? (
-            <details className='question sketchy-border' style={{ '--sketch-bg': 'var(--hack)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+            <details className='relative question sketchy-border' style={{ '--sketch-bg': 'var(--hack)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
               <summary>Hackatime Projects</summary>
               <fieldset className='max-h-40 pl-6 overflow-y-auto'>
                 {hackatime.projects.map((h) => (
