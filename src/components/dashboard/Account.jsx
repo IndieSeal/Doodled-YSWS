@@ -5,7 +5,7 @@ import Projects from './Projects'
 import Community from './Community'
 import Prizes from './Prizes'
 
-export const API = import.meta.env.VITE_API_URL;
+export const API = import.meta.env.VITE_API_URL ?? '';
 export const LOGIN_HREF = `${API}/auth/login`;
 export const LOGOUT_HREF = `${API}/auth/logout`;
 
