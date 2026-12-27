@@ -6,14 +6,24 @@ import { logo_black } from '../../assets/assets';
 
 const field = 'rounded p-2 text-black w-full';
 
-export function ProjectCard({ project, children, onClick }) {
+function trackedHours(names = [], hackatimeProjects) {
+  const linked = new Set(names);
+  const seconds = hackatimeProjects.filter((h) => linked.has(h.name)).reduce((sum, h) => sum + h.total_seconds, 0);
+  return (seconds / 3600).toFixed(1);
+}
+
+export function ProjectCard({ project, children, onClick, tracked }) {
   const Tag = onClick ? 'div' : 'a';
   const props = onClick ? { onClick } : { href: project.demo_url, target: '_blank' };
   return (
     <Tag className='project sketchy-border' style={{ '--sketch-z': 5 }} {...props}>
       <img src={project.image_url || logo_black} alt="" />
       <div className='p-3 flex-1'>
-        <b>{project.title}</b>
+        <div className='flex flex-row w-full justify-between gap-2'>
+          <b className='line-clamp-1'>{project.title}</b>
+          {tracked && <b className='text-gray-500'>{tracked}h</b>}
+        </div>
+        
         {project.author && <p>by {project.author}</p>}
         <p className='line-clamp-4'>{project.description}</p>
         {children}
@@ -129,7 +139,9 @@ export default function Projects() {
 
       <div className='flex flex-wrap gap-4'>
         {projects.map((p) => (
-          <ProjectCard key={p.id} project={p} onClick={() => edit(p)}>
+          <ProjectCard key={p.id} project={p} onClick={() => edit(p)}
+              tracked={hackatime.connected
+              ? trackedHours(p.hackatime_projects, hackatime.projects) : null}>
             <label className='block' onClick={(e) => e.stopPropagation()}>
               <input type="checkbox" checked={p.shared}
                 onChange={(e) => toggle(p.id, e.target.checked)} /> Show in Community

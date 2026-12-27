@@ -265,7 +265,8 @@ app.get('/auth/hackatime/callback', async (req, res) => {
 app.get('/api/hackatime', async (req, res) => {
   const [row] = await sql`SELECT hackatime_token FROM users WHERE id = ${req.user.id}`
   if (!row.hackatime_token) return res.json({ connected: false, projects: [] })
-  const r = await fetch(`${HT}/api/v1/authenticated/projects`, {
+  const query = new URLSearchParams({ start: process.env.HACKATIME_START })
+  const r = await fetch(`${HT}/api/v1/authenticated/projects?${query}`, {
     headers: { Authorization: `Bearer ${row.hackatime_token}` },
   })
   if (!r.ok) return res.json({ connected: false, projects: [] })
