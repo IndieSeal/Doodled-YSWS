@@ -149,6 +149,26 @@ app.use('/api', async (req, res, next) => {
   next()
 })
 
+const TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp']
+
+app.post('/api/upload', express.raw({ type: TYPES, limit: '5mb' }), async (req, res) => {
+  if (!Buffer.isBuffer(req.body)) return res.status(400).send('Use PNG, JPG, GIF or WebP')
+  if (!await canSubmit(req.user.hc_id)) return res.status(403).send('Not eligible')
+
+  const type = req.get('content-type')
+  const form = new FormData()
+  form.append('file', new Blob([req.body], { type }), `project.${type.split('/')[1]}`)
+
+  const cdn = await fetch('https://cdn.hackclub.com/api/v4/upload', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.HCCDN_KEY}` },
+    body: form,
+  })
+  if (!cdn.ok) return res.status(502).send('Upload failed')
+  const { url } = await cdn.json()
+  res.json({ url })
+})
+
 app.get('/api/projects', async (req, res) => {
   res.json(await sql`SELECT * FROM projects
     WHERE user_id = ${req.user.id} ORDER BY created_at DESC`)

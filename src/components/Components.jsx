@@ -1,5 +1,37 @@
 import { useState } from 'react'
 import '../css/Components.css'
+import { API } from './dashboard/Account';
+
+export function ImageDrop({ value, onChange }) {
+  const [status, setStatus] = useState('');
+
+  async function upload(file) {
+    if (!file) return;
+    setStatus('Uploading…');
+    const res = await fetch(`${API}/api/upload`, {
+      method: 'POST',
+      headers: { 'Content-Type': file.type },
+      body: file,
+    });
+    if (!res.ok) return setStatus(`Upload failed (${res.status})`);
+    onChange((await res.json()).url);
+    setStatus('');
+  }
+
+  return (
+    <label
+      className='block border-2 border-dashed rounded p-4 text-center'
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => { e.preventDefault(); upload(e.dataTransfer.files[0]); }}
+    >
+      {value ? <img src={value} alt="Preview" className='max-h-40 mx-auto' />
+        : 'Drop an image here, or tap to choose'}
+      <p>{status}</p>
+      <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden
+        onChange={(e) => upload(e.target.files[0])} />
+    </label>
+  );
+}
 
 export function FloatSlider({ name, min, max, step = 0.1, value, onChange}) {
   const [currentValue, setCurrentValue] = useState(value)
