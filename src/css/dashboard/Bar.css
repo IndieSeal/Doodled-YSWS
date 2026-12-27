@@ -69,6 +69,34 @@ div.new-project{
     gap: 12px;
 }
 
+@media (max-width: 768px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .content {
+        padding: 24px;
+    }
+
+    .sidebar {
+        height: clamp(96px, 11vh, 160px);
+        flex-direction: row;
+
+        width: 100%;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        width: 100%;
+        margin-right: 0;
+        align-items: center;
+    }
+
+    .sidebar nav a {
+        min-width: 0;
+    }
+}
+
 .sidebar nav a {
     padding: 12px 6px;
     text-align: center;

@@ -122,7 +122,7 @@ export default function Projects() {
   }*/
 
   return (
-    <>
+    <div className='flex flex-col max-md:justify-center'>
       <form ref={projectForm} key={editing?.id ?? 'new'} onSubmit={submit} className='new-project' style={{display: 'none'}}>
         <div className='new-project sketchy-border flex flex-col gap-2 w-100 mb-6' style={{ '--sketch-radius': '64px'}}>
           <ImageDrop value={image} onChange={setImage} />
@@ -170,8 +170,8 @@ export default function Projects() {
         </div>
       </form>
 
-      <h1 className='title-fluid mb-4'>Your projects</h1>
-      <div className='flex flex-wrap gap-4'>
+      <h1 className='title-fluid mb-4 max-md:text-center'>Your projects</h1>
+      <div className='flex flex-wrap gap-4 max-md:justify-center'>
         <EmptyProjectCard onClick={openForm}/>
         {projects.map((p) => (
           <ProjectCard key={p.id} project={p} onClick={() => edit(p)}
@@ -180,6 +180,6 @@ export default function Projects() {
           </ProjectCard>
         ))}
       </div>
-    </>
+    </div>
   );
 }

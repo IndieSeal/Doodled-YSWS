@@ -13,7 +13,7 @@ export default function Community() {
 
   return (
     <>
-      <div className='flex flex-wrap gap-4'>
+      <div className='flex max-md:justify-center max-md:w-full flex-wrap gap-4'>
         {projects.map((p) => <ProjectCard key={p.id} project={p} />)}
       </div>
 
