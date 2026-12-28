@@ -1,5 +1,5 @@
 import '../../css/dashboard/Bar.css'
-import { logo, logo_black, community, homeReal, home, projects, ink_waves, ink_waves_vert } from '../../assets/assets'
+import { logo, logo_black, hc_left_bw, community, homeReal, home, projects, ink_waves, ink_waves_vert } from '../../assets/assets'
 import { GetUser } from './Account';
 import '../../css/Hero.css'
 import '../../css/Animation.css'
@@ -11,7 +11,7 @@ function Bar() {
     <div className='flex flex-col md:flex-row shrink-0 max-md:w-auto md:h-dvh sticky top-0 z-10'>
       <div className='sidebar'>
         <nav>
-          <a href={import.meta.env.BASE_URL}>
+          <a href={import.meta.env.BASE_URL} className='md:my-8'>
             <img src={logo} className='sidebar-logo'/>
           </a>
           <a href="#home">
