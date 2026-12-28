@@ -13,6 +13,7 @@ export default function Community() {
 
   return (
     <>
+      <h1 className='title-fluid mb-4 max-md:text-center'>Community-made projects</h1>
       <div className='flex max-md:justify-center max-md:w-full flex-wrap gap-4'>
         {projects.map((p) => <ProjectCard key={p.id} project={p} />)}
       </div>

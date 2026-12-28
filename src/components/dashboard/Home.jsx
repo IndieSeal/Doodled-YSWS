@@ -16,7 +16,7 @@ function Home() {
 
     if (!user) return null;
     return (
-        <div className='flex flex-col w-full'>
+        <div className='flex flex-col w-full gap-8 text-fluid'>
             <div className='flex flex-row items-center justify-between title-fluid w-full'>
                 <div className='flex flex-row items-center gap-4'>
                     { user.avatar && <img src={user.avatar} className='profile'/> }
@@ -33,7 +33,7 @@ function Home() {
                 <p> </p>
                 <div className='flex flex-row justify-between'>
                     <p>Hackatime: {hackatime.connected ? 'connected' : 'disconnected'}</p>
-                    { !hackatime.connected && <a href={`${API}/auth/hackatime/login`}>Connect Hackatime</a> }
+                    { !hackatime.connected && <a className='sketchy-underline s' href={`${API}/auth/hackatime/login`}>Connect Hackatime</a> }
                 </div>
             </div>
         </div>

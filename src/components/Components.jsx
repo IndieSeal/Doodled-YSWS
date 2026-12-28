@@ -72,3 +72,15 @@ export function DoodleLayer({ items }) {
     />
   ))
 }
+
+export function DoodleLayerRandomly({ items }) {
+  function getRandom(){
+    return Math.random() * 100;
+  }
+
+  return items.map((d, i) => (
+    <img key={i} className={`doodle`} src={d}
+      style={{ top: `${getRandom()}%`, left: `${getRandom()}%`, rotate: `${Math.random()*360}deg` }}
+    />
+  ))
+}

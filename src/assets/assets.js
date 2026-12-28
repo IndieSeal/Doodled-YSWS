@@ -40,6 +40,8 @@ export { default as bullet_star_b } from './doodles/bulletStarB.png';
 export { default as enjoying_gravity } from './doodles/enjoyingGrav.png';
 export { default as astronaut_gravity } from './doodles/astronautGrav.png';
 
+export { default as meteor } from './unused/meteor1.png';
+
 // Drawn by a friend
 export { default as duck } from './doodles/duck.png';
 export { default as axolotl } from './doodles/axolotl.png';

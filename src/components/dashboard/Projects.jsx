@@ -153,7 +153,7 @@ export default function Projects() {
                 </fieldset>
               </details>
             </div>
-          ) : <a href={`${API}/auth/hackatime/login`}>Connect Hackatime</a>}
+          ) : <a href={`${API}/auth/hackatime/login`} className='sketchy-underline s'>Connect Hackatime</a>}
           
           {editing && <button type="button" onClick={() => edit(null)} className={`sketchy-border ${field}`}>Cancel editing</button>}
           { !editing && ( <button type='button' onClick={closeForm} className={`sketchy-border ${field}`}>Cancel</button> )}

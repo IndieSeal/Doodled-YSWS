@@ -5,6 +5,9 @@ import Projects from './Projects'
 import Community from './Community'
 import Prizes from './Prizes'
 
+import { DoodleLayerRandomly } from '../Components';
+import { astronaut_gravity, axolotl, bullet_star, dead_fish, dino_nuggie, duck, enjoying_gravity, fat_seal, meteor, orph_bake1, orph_scared, silly_cat, snake_revolver, vampire, vampire_f } from '../../assets/assets';
+
 export const API = import.meta.env.VITE_API_URL ?? '';
 export const LOGIN_HREF = `${API}/auth/login`;
 export const LOGOUT_HREF = `${API}/auth/logout`;
@@ -60,6 +63,9 @@ export default function Account() {
     <div className="dashboard">
       <Bar user={user} />
       <main className="content">
+        {/*<DoodleLayerRandomly items={[
+          astronaut_gravity, enjoying_gravity, orph_scared, orph_bake1, dino_nuggie, silly_cat, bullet_star, dead_fish, fat_seal, snake_revolver, meteor, duck, axolotl, vampire, vampire_f
+        ]}/>*/}
         { page === '#home' && <Home/> }
         { page === '#projects' && <Projects></Projects> }
         { page === '#community' && <Community></Community> }
