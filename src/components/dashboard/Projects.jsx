@@ -24,7 +24,7 @@ export function ProjectCard({ project, children, onClick, tracked }) {
           {tracked && <b className='text-gray-500'>{tracked}h</b>}
         </div>
         
-        {project.author && <p className='text-xs-fluid'>by {project.author}</p>}
+        {project.username && <p className='text-xs-fluid'>by {project.username ?? project.author}</p>}
         <p className='line-clamp-5'>{project.description}</p>
         {children}
       </div>

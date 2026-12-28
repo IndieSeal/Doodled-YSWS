@@ -16,9 +16,18 @@ function Home() {
     if (!user) return null;
     return (
         <>
-            { user.avatar && <a href='#account'><img src={user.avatar} className='profile'/></a> }
-            <h1>Hi, {user.name}!</h1>
-            <button onClick={logout}>Log out</button>
+            <div className='flex flex-row items-center gap-4 title-fluid w-full'>
+                { user.avatar && <img src={user.avatar} className='profile'/> }
+                <h1>Hi, {user.username}!</h1>
+                <button onClick={logout} className='sketchy-border padded mx-auto'>Log out</button>
+            </div>
+
+            <div className='sketchy-border padded'>
+                <b>Information</b>
+                <p>Name: {user.name}</p>
+                <p>Email: {user.email}</p>
+                <p>Status: {user.verification_status}</p>
+            </div>
         </>
   );
 }
