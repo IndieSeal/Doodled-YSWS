@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { API } from './Account';
+import { API, GetHackatime } from './Account';
 import { ImageDrop } from '../Components'
 import '../../css/dashboard/Projects.css';
 import { logo_black } from '../../assets/assets';
@@ -45,13 +45,7 @@ export default function Projects() {
   const [error, setError] = useState('');
   const [image, setImage] = useState('');
   const [editing, setEditing] = useState(null);
-  const [hackatime, setHackatime] = useState({ connected: false, projects: [] });
-
-  useEffect(() => {
-    fetch(`${API}/api/hackatime`)
-      .then((res) => res.ok ? res.json() : { connected: false, projects: [] })
-      .then(setHackatime);
-  }, []);
+  const [hackatime, setHackatime] = GetHackatime();
 
   function edit(project) {
     openForm();

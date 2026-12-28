@@ -22,6 +22,18 @@ export function GetUser() {
   return [user, setUser];
 }
 
+export function GetHackatime() {
+  const [hackatime, setHackatime] = useState({ connected: false, projects: [] });
+
+  useEffect(() => {
+    fetch(`${API}/api/hackatime`)
+      .then((res) => res.ok ? res.json() : { connected: false, projects: [] })
+      .then(setHackatime);
+  }, []);
+
+  return [hackatime, setHackatime];
+}
+
 export default function Account() {
   const [user, setUser] = GetUser();
 
