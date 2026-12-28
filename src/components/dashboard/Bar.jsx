@@ -1,5 +1,5 @@
 import '../../css/dashboard/Bar.css'
-import { logo, logo_black, astronaut_gravity, ink_waves, ink_waves_vert } from '../../assets/assets'
+import { logo, logo_black, community, homeReal, home, projects, ink_waves, ink_waves_vert } from '../../assets/assets'
 import { GetUser } from './Account';
 import '../../css/Hero.css'
 import '../../css/Animation.css'
@@ -11,18 +11,20 @@ function Bar() {
     <div className='flex flex-col md:flex-row shrink-0 max-md:w-auto md:h-dvh sticky top-0 z-10'>
       <div className='sidebar'>
         <nav>
-          <a href={import.meta.env.BASE_URL}><img src={logo}/></a>
+          <a href={import.meta.env.BASE_URL}>
+            <img src={logo} className='sidebar-image'/>
+          </a>
           <a href="#home">
-            <img src={astronaut_gravity} className='sidebar-image'/>
+            <img src={home} className='sidebar-image'/>
           </a>
           <a href="#projects">
-            <img src={astronaut_gravity} className='sidebar-image'/>
+            <img src={projects} className='sidebar-image'/>
           </a>
           <a href="#community">
-            <img src={astronaut_gravity} className='sidebar-image'/>
+            <img src={community} className='sidebar-image'/>
           </a>
           <a href="#prizes">
-            <img src={astronaut_gravity} className='sidebar-image'/>
+            <img src={homeReal} className='sidebar-image'/>
           </a>
         </nav>
       </div>

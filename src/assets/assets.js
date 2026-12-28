@@ -50,3 +50,8 @@ export { default as hc_top_bw } from './hackclub/flag-orpheus-top-bw.png';
 export { default as hc_top_red } from './hackclub/flag-orpheus-top.svg';
 export { default as hc_left_bw } from './hackclub/flag-orpheus-left-bw.png';
 export { default as hc_left_red } from './hackclub/flag-orpheus-left.png';
+
+export { default as homeReal } from './home_r.png';
+export { default as home } from './home.png';
+export { default as community } from './community.png';
+export { default as projects } from './projects.png';

@@ -66,9 +66,12 @@ div.new-project{
 .sidebar nav {
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    transform: translateX(1.25em);
     
-    width: calc(100% + 1em);
-    margin-right: -3em;
     gap: 12px;
 }
 
@@ -115,4 +118,9 @@ div.new-project{
 .profile {
     width: 128px;
     border-radius: 20%;
+}
+
+.sidebar-image{
+    image-rendering: pixelated;
+    scale: 1.25;
 }
