@@ -15,16 +15,20 @@ const HC = 'https://auth.hackclub.com'
 const REDIRECT = process.env.REDIRECT_URI
 const { CLIENT_ID, CLIENT_SECRET } = process.env
 
-async function getAvatar(slackId) {
-  if (!slackId) return null
+async function getProfile(slackId) {
+  const none = { avatar: null, username: null }
+  if (!slackId) return none
   try {
     const res = await fetch(`https://cachet.dunkirk.sh/users/${slackId}`,
       { signal: AbortSignal.timeout(5000) })
-    if (res.status !== 200) return null
-    const data = await res.json()
-    return data.imageUrl ?? null
+    if (res.status !== 200) return none
+    const d = await res.json()
+    return {
+      avatar: d.imageUrl ?? null,
+      username: d.displayName && d.displayName !== 'Unknown' ? d.displayName : null,
+    }
   } catch {
-    return null
+    return none
   }
 }
 
@@ -77,12 +81,14 @@ app.get('/auth/callback', async (req, res) => {
   }
 
   const name = `${identity.first_name} ${identity.last_name}`
+  const { username } = await getProfile(identity.slack_id)
   const [user] = await sql`
-    INSERT INTO users (hc_id, name, email, slack_id, verification_status)
+    INSERT INTO users (hc_id, name, email, slack_id, verification_status, username)
     VALUES (${identity.id}, ${name}, ${identity.primary_email},
-            ${identity.slack_id}, ${identity.verification_status})
+            ${identity.slack_id}, ${identity.verification_status}, ${username})
     ON CONFLICT (hc_id) DO UPDATE SET
       name = EXCLUDED.name,
+      username = COALESCE(EXCLUDED.username, users.username),
       email = EXCLUDED.email,
       slack_id = EXCLUDED.slack_id,
       verification_status = EXCLUDED.verification_status
@@ -106,12 +112,12 @@ app.get('/auth/me', async (req, res) => {
   if (!token) return res.json({ user: null })
 
   const [user] = await sql`
-    SELECT users.name, users.slack_id FROM sessions
+    SELECT COALESCE(users.username, 'Doodler') AS name, users.slack_id FROM sessions
     JOIN users ON users.id = sessions.user_id
     WHERE token_hash = ${hash(token)} AND expires_at > now()
   `
   if (!user) return res.json({ user: null })
-  const avatar = await getAvatar(user.slack_id)
+  const { avatar } = await getProfile(user.slack_id)
   res.json({ user: { ...user, avatar } })
 })
 
@@ -222,7 +228,7 @@ app.patch('/api/projects/:id', async (req, res) => {
 app.get('/api/community', async (req, res) => {
   res.json(await sql`
     SELECT projects.id, title, description, demo_url, code_url, image_url,
-           split_part(users.name, ' ', 1) AS author
+           COALESCE(users.username, 'Anonymous') AS author
     FROM projects JOIN users ON users.id = projects.user_id
     WHERE shared ORDER BY projects.created_at DESC`)
 })
