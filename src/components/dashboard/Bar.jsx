@@ -12,16 +12,16 @@ function Bar() {
       <div className='sidebar'>
         <nav>
           <a href={import.meta.env.BASE_URL}>
-            <img src={logo} className='sidebar-image'/>
+            <img src={logo} className='sidebar-logo'/>
           </a>
           <a href="#home">
-            <img src={home} className='sidebar-image'/>
+            <img src={home} className='sidebar-image' style={{ '--icon-scale': 1.3 }}/>
           </a>
           <a href="#projects">
             <img src={projects} className='sidebar-image'/>
           </a>
           <a href="#community">
-            <img src={community} className='sidebar-image'/>
+            <img src={community} className='sidebar-image' style={{ '--icon-scale': 1.6 }}/>
           </a>
           <a href="#prizes">
             <img src={homeReal} className='sidebar-image'/>
