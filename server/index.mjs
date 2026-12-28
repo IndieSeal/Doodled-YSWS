@@ -112,7 +112,7 @@ app.get('/auth/me', async (req, res) => {
   if (!token) return res.json({ user: null })
 
   const [user] = await sql`
-    SELECT COALESCE(users.username, 'Doodler') AS name, users.slack_id FROM sessions
+    SELECT users.name, users.username, users.slack_id FROM sessions
     JOIN users ON users.id = sessions.user_id
     WHERE token_hash = ${hash(token)} AND expires_at > now()
   `
@@ -228,7 +228,8 @@ app.patch('/api/projects/:id', async (req, res) => {
 app.get('/api/community', async (req, res) => {
   res.json(await sql`
     SELECT projects.id, title, description, demo_url, code_url, image_url,
-           COALESCE(users.username, 'Anonymous') AS author
+           split_part(users.name, ' ', 1) AS author,
+           users.username
     FROM projects JOIN users ON users.id = projects.user_id
     WHERE shared ORDER BY projects.created_at DESC`)
 })
