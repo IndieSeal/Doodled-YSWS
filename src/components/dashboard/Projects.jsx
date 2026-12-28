@@ -132,11 +132,11 @@ export default function Projects() {
           <div className='sketchy-border bg-white'>
               <textarea name="description" defaultValue={editing?.description} placeholder="Description" required className={field} />
           </div>
-          <div className='flex flex-row w-full'>
-            <div className='sketchy-border bg-white w-[50%]'>
+          <div className='flex flex-col gap-2 md:flex-row w-full'>
+            <div className='sketchy-border bg-white flex-1'>
                 <input name="code_url" defaultValue={editing?.code_url} type="url" placeholder="Repository link" required className={field} />
             </div>
-            <div className='sketchy-border bg-white w-[50%]'>
+            <div className='sketchy-border bg-white flex-1'>
                 <input name="demo_url" defaultValue={editing?.demo_url} type="url" placeholder="Demo link" required className={field} />
             </div>
           </div>
