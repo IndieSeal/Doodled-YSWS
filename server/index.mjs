@@ -2,9 +2,9 @@ import express from 'express'
 import cookieParser from 'cookie-parser'
 import crypto from 'node:crypto'
 
-import { neon } from '@neondatabase/serverless'
+import postgres from 'postgres'
+const sql = postgres(process.env.DATABASE_URL)
 
-const sql = neon(process.env.DATABASE_URL)
 const hash = (t) => crypto.createHash('sha256').update(t).digest('hex')
 
 const app = express()
@@ -48,7 +48,7 @@ app.get('/auth/login', (req, res) => {
     client_id: CLIENT_ID,
     redirect_uri: REDIRECT,
     response_type: 'code',
-    scope: 'openid email name slack_id verification_status',
+    scope: 'openid email name profile slack_id verification_status address birthdate',
     state,
   })
   res.redirect(`${HC}/oauth/authorize?${params}`)
@@ -102,6 +102,12 @@ app.get('/auth/callback', async (req, res) => {
       verification_status = EXCLUDED.verification_status
     RETURNING id
   `
+
+  const address = identity.addresses?.find((a) => a.primary) ?? identity.addresses?.[0]
+  await sql`UPDATE users SET
+    birthday = ${identity.birthday ?? null},
+    address = ${address ? JSON.stringify(address) : null}
+    WHERE id = ${user.id}`
 
   const token = crypto.randomBytes(32).toString('hex')
   await sql`
