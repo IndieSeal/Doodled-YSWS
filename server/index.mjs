@@ -3,7 +3,16 @@ import cookieParser from 'cookie-parser'
 import crypto from 'node:crypto'
 
 import postgres from 'postgres'
+import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3'
 const sql = postgres(process.env.DATABASE_URL)
+
+// R2 speaks the S3 API. Keys are read from AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY
+const s3 = new S3Client({
+  region: process.env.AWS_DEFAULT_REGION || 'auto',
+  endpoint: process.env.AWS_ENDPOINT_URL_S3,
+  forcePathStyle: true,
+  requestChecksumCalculation: 'WHEN_REQUIRED',
+})
 
 const hash = (t) => crypto.createHash('sha256').update(t).digest('hex')
 
@@ -106,7 +115,7 @@ app.get('/auth/callback', async (req, res) => {
   const address = identity.addresses?.find((a) => a.primary) ?? identity.addresses?.[0]
   await sql`UPDATE users SET
     birthday = ${identity.birthday ?? null},
-    address = ${address ? JSON.stringify(address) : null}
+    address = ${address ? sql.json(address) : null}
     WHERE id = ${user.id}`
 
   const token = crypto.randomBytes(32).toString('hex')
@@ -176,17 +185,16 @@ app.post('/api/upload', express.raw({ type: TYPES, limit: '5mb' }), async (req, 
   if (!await canSubmit(req.user.hc_id)) return res.status(403).send('Not eligible')
 
   const type = req.get('content-type')
-  const form = new FormData()
-  form.append('file', new Blob([req.body], { type }), `project.${type.split('/')[1]}`)
-
-  const cdn = await fetch('https://cdn.hackclub.com/api/v4/upload', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${process.env.HCCDN_KEY}` },
-    body: form,
-  })
-  if (!cdn.ok) return res.status(502).send('Upload failed')
-  const { url } = await cdn.json()
-  res.json({ url })
+  const key = `projects/${crypto.randomUUID()}.${type.split('/')[1]}`
+  try {
+    await s3.send(new PutObjectCommand({
+      Bucket: process.env.R2_BUCKET, Key: key, Body: req.body, ContentType: type,
+    }))
+  } catch (err) {
+    console.error('R2 upload failed:', err.name, err.message)
+    return res.status(502).send('Upload failed')
+  }
+  res.json({ url: `${process.env.R2_PUBLIC_URL.replace(/\/$/, '')}/${key}` })
 })
 
 app.get('/api/projects', async (req, res) => {
@@ -294,5 +302,10 @@ app.get('/api/hackatime', async (req, res) => {
   const { projects } = await r.json()
   res.json({ connected: true, projects })
 })
+
+// On Orchard this server also serves the built site
+if (process.env.SERVE_DIST) {
+  app.use(express.static('dist', { extensions: ['html'] }))
+}
 
 app.listen(3000, () => console.log('http://localhost:3000/auth/login'))
