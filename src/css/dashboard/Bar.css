@@ -91,6 +91,7 @@ div.new-project{
     
     scale: var(--icon-scale, 1);
 
+    transition: opacity 0.5s;
     opacity: 1;
 }
 
