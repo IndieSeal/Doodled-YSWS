@@ -90,6 +90,16 @@ div.new-project{
     image-rendering: pixelated;
     
     scale: var(--icon-scale, 1);
+
+    opacity: 1;
+}
+
+.sidebar-image.inactive{
+    opacity: 0.5;
+}
+
+.sidebar-image.inactive:hover{
+    opacity: 0.8;
 }
 
 .sidebar-logo {

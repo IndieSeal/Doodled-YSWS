@@ -4,8 +4,9 @@ import { GetUser } from './Account';
 import '../../css/Hero.css'
 import '../../css/Animation.css'
 
-function Bar() {
+function Bar({page}) {
   const [user, setUser] = GetUser();
+  const cls = (hash) => `sidebar-image ${page===hash ? '' : 'inactive'}`;
   
   return (
     <div className='flex flex-col md:flex-row shrink-0 max-md:w-auto md:h-dvh sticky top-0 z-10'>
@@ -15,16 +16,16 @@ function Bar() {
             <img src={logo} className='sidebar-logo'/>
           </a>
           <a href="#home">
-            <img src={home} className='sidebar-image' style={{ '--icon-scale': 1.3 }}/>
+            <img src={home} className={cls('#home')} style={{ '--icon-scale': 1.3 }}/>
           </a>
           <a href="#projects">
-            <img src={projects} className='sidebar-image'/>
+            <img src={projects} className={cls('#projects')}/>
           </a>
           <a href="#community">
-            <img src={community} className='sidebar-image' style={{ '--icon-scale': 1.6 }}/>
+            <img src={community} className={cls('#community')} style={{ '--icon-scale': 1.6 }}/>
           </a>
           <a href="#prizes">
-            <img src={doobloon} className='sidebar-image'/>
+            <img src={doobloon} className={cls('#prizes')}/>
           </a>
         </nav>
       </div>

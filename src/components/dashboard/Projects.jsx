@@ -16,7 +16,7 @@ export function ProjectCard({ project, children, onClick, tracked }) {
   const Tag = onClick ? 'div' : 'a';
   const props = onClick ? { onClick } : { href: project.demo_url, target: '_blank' };
   return (
-    <Tag className='project sketchy-border' style={{ '--sketch-z': 5 }} {...props}>
+    <Tag className='text-s-fluid project sketchy-border' style={{ '--sketch-z': 5 }} {...props}>
       <img src={project.image_url || logo_black} alt="" />
       <div className='p-3 flex-1'>
         <div className='flex flex-row w-full justify-between gap-2'>

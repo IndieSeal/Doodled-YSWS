@@ -61,7 +61,7 @@ export default function Account() {
 
   return (
     <div className="dashboard">
-      <Bar user={user} />
+      <Bar page={page} user={user} />
       <main className="content">
         {/*<DoodleLayerRandomly items={[
           astronaut_gravity, enjoying_gravity, orph_scared, orph_bake1, dino_nuggie, silly_cat, bullet_star, dead_fish, fat_seal, snake_revolver, meteor, duck, axolotl, vampire, vampire_f
