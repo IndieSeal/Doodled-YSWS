@@ -32,6 +32,14 @@ async function getProfile(slackId) {
   }
 }
 
+const profiles = new Map()
+async function cachedProfile(slackId) {
+  if (profiles.has(slackId)) return profiles.get(slackId)
+  const profile = await getProfile(slackId)
+  if (profile.avatar) profiles.set(slackId, profile)
+  return profile
+}
+
 // 1. Send the user to Hack Club
 app.get('/auth/login', (req, res) => {
   const state = crypto.randomUUID()
@@ -117,7 +125,7 @@ app.get('/auth/me', async (req, res) => {
     WHERE token_hash = ${hash(token)} AND expires_at > now()
   `
   if (!user) return res.json({ user: null })
-  const { avatar } = await getProfile(user.slack_id)
+  const { avatar } = await cachedProfile(user.slack_id)
   res.json({ user: { ...user, avatar } })
 })
 

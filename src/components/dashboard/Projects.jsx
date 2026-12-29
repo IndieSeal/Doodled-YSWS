@@ -40,8 +40,12 @@ function EmptyProjectCard({onClick}) {
   );
 }
 
+// Last list shown, so revisits render it while the fresh one loads
+let lastProjects = [];
+
 export default function Projects() {
-  const [projects, setProjects] = useState([]);
+  const [projects, setProjects] = useState(lastProjects);
+  useEffect(() => { lastProjects = projects; }, [projects]);
   const [error, setError] = useState('');
   const [image, setImage] = useState('');
   const [editing, setEditing] = useState(null);

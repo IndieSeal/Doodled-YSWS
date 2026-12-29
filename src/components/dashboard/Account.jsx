@@ -12,14 +12,22 @@ export const API = import.meta.env.VITE_API_URL ?? '';
 export const LOGIN_HREF = `${API}/auth/login`;
 export const LOGOUT_HREF = `${API}/auth/logout`;
 
+// Fetch once per page load and share the result between components
+const cache = new Map();
+function getOnce(path, fallback) {
+  if (!cache.has(path)) {
+    cache.set(path, fetch(`${API}${path}`)
+      .then((res) => res.ok ? res.json() : Promise.reject())
+      .catch(() => { cache.delete(path); return fallback; }));
+  }
+  return cache.get(path);
+}
+
 export function GetUser() {
   const [user, setUser] = useState(undefined);
 
   useEffect(() => {
-    fetch(`${API}/auth/me`)
-      .then((res) => res.json())
-      .then((data) => setUser(data.user))
-      .catch(() => setUser(null))
+    getOnce('/auth/me', { user: null }).then((data) => setUser(data.user));
   }, []);
 
   return [user, setUser];
@@ -29,9 +37,7 @@ export function GetHackatime() {
   const [hackatime, setHackatime] = useState({ connected: false, projects: [] });
 
   useEffect(() => {
-    fetch(`${API}/api/hackatime`)
-      .then((res) => res.ok ? res.json() : { connected: false, projects: [] })
-      .then(setHackatime);
+    getOnce('/api/hackatime', { connected: false, projects: [] }).then(setHackatime);
   }, []);
 
   return [hackatime, setHackatime];
