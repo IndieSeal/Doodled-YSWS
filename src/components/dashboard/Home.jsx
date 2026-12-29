@@ -17,12 +17,12 @@ function Home() {
     if (!user) return null;
     return (
         <div className='flex flex-col w-full gap-8 text-fluid'>
-            <div className='flex flex-row items-center justify-between title-fluid w-full'>
+            <div className='flex flex-row items-center md:justify-between title-fluid w-full'>
                 <div className='flex flex-row items-center gap-4'>
                     { user.avatar && <img src={user.avatar} className='profile'/> }
                     <h1>Hi, {user.username}!</h1>
                 </div>
-                <button onClick={logout} className='sketchy-border padded'>Log out</button>
+                <button onClick={logout} className='max-md:hidden sketchy-border padded'>Log out</button>
             </div>
 
             <div className='flex flex-col sketchy-border padded md:max-w-[50%]'>
@@ -36,6 +36,8 @@ function Home() {
                     { !hackatime.connected && <a className='sketchy-underline s' href={`${API}/auth/hackatime/login`}>Connect Hackatime</a> }
                 </div>
             </div>
+
+            <button onClick={logout} className='md:hidden sketchy-border padded'>Log out</button>
         </div>
   );
 }
