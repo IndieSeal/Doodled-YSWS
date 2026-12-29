@@ -1,5 +1,5 @@
 import '../../css/dashboard/Bar.css'
-import { logo, logo_black, hc_left_bw, community, homeReal, home, projects, ink_waves, ink_waves_vert } from '../../assets/assets'
+import { logo, logo_black, hc_left_bw, community, doobloon, homeReal, home, projects, ink_waves, ink_waves_vert } from '../../assets/assets'
 import { GetUser } from './Account';
 import '../../css/Hero.css'
 import '../../css/Animation.css'
@@ -24,7 +24,7 @@ function Bar() {
             <img src={community} className='sidebar-image' style={{ '--icon-scale': 1.6 }}/>
           </a>
           <a href="#prizes">
-            <img src={homeReal} className='sidebar-image'/>
+            <img src={doobloon} className='sidebar-image'/>
           </a>
         </nav>
       </div>
