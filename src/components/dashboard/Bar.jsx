@@ -33,7 +33,7 @@ function Bar({page}) {
       <div className="relative -ml-px h-full w-[6em] -mr-[3.5em] overflow-hidden pointer-events-none hidden md:block">
         <div className="ink-drip vert" style={{'--ink-path': `url(${ink_waves_vert})`}}/>
       </div>
-      <div className="hidden -mt-[1.5em] max-md:flex w-full h-[5em] md:h-[12.75em] overflow-hidden">
+      <div className="hidden -mt-[1.5em] max-md:flex w-full h-[5em] md:h-[12.75em] overflow-hidden pointer-events-none">
         <div className="ink-drip" style={{'--ink-path': `url(${ink_waves})`}}/>
       </div>
     </div>
