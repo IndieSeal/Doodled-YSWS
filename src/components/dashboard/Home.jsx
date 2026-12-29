@@ -20,7 +20,7 @@ function Home() {
             <div className='flex flex-row items-center md:justify-between title-fluid w-full'>
                 <div className='flex flex-row items-center gap-4'>
                     { user.avatar && <img src={user.avatar} className='profile'/> }
-                    <h1>Hi, {user.username}!</h1>
+                    <h1 className='min-w-0 wrap-anywhere'>Hi, {user.username}!</h1>
                 </div>
                 <button onClick={logout} className='max-md:hidden sketchy-border padded'>Log out</button>
             </div>
