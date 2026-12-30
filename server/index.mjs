@@ -197,6 +197,24 @@ app.post('/api/upload', express.raw({ type: TYPES, limit: '5mb' }), async (req, 
   res.json({ url: `${process.env.R2_PUBLIC_URL.replace(/\/$/, '')}/${key}` })
 })
 
+import { GetObjectCommand } from '@aws-sdk/client-s3'
+
+app.get('/projects/:file', async (req, res) => {
+  try {
+    const data = await s3.send(new GetObjectCommand({
+      Bucket: process.env.R2_BUCKET,
+      Key: `projects/${req.params.file}`,
+    }))
+    if (data.ContentType) res.set('Content-Type', data.ContentType)
+    res.set('Cache-Control', 'public, max-age=31536000, immutable')
+    data.Body.pipe(res)
+  } catch (err) {
+    if (err.name === 'NoSuchKey') return res.status(404).send('Image not found')
+    console.error('R2 fetch failed:', err)
+    res.status(502).send('Failed to load image')
+  }
+})
+
 app.get('/api/projects', async (req, res) => {
   res.json(await sql`SELECT * FROM projects
     WHERE user_id = ${req.user.id} ORDER BY created_at DESC`)
