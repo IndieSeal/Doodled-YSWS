@@ -159,10 +159,12 @@ export default function Projects() {
             </div>
           ) : <a href={`${API}/auth/hackatime/login`} className='sketchy-underline s'>Connect Hackatime</a>}
           
-          {editing && <button type="button" onClick={() => edit(null)} className={`sketchy-border ${field}`}>Cancel editing</button>}
-          { !editing && ( <button type='button' onClick={closeForm} className={`sketchy-border ${field}`}>Cancel</button> )}
+          <div className='flex flex-col mt-4 gap-2 md:flex-row w-full'>
+            {editing && <button type="button" onClick={() => edit(null)} className={`sketchy-border flex-1 ${field}`}>Cancel editing</button>}
+            { !editing && ( <button type='button' onClick={closeForm} className={`sketchy-border flex-1 ${field}`}>Cancel</button> )}
           
-          <button type='submit' className={`sketchy-border ${field}`}>{ !editing ? 'Create' : 'Update' }</button>
+            <button type='submit' className={`sketchy-border flex-1 ${field}`}>{ !editing ? 'Create' : 'Update' }</button>
+          </div>
           
           {error && <p>{error}</p>}
         </div>
