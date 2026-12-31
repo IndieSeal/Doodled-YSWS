@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { API, GetHackatime } from './Account';
+import { useEffect, useState } from 'react';
+import { API, GetHackatime, getOnce } from './Account';
 import { ImageDrop } from '../Components'
 import '../../css/dashboard/Projects.css';
 import { logo_black } from '../../assets/assets';
@@ -91,12 +91,14 @@ function ShipPanel({ project, form, hackatime, onShipped }) {
   );
 }
 
-// Last list shown, so revisits render it while the fresh one loads
-let lastProjects = [];
+// Kept until the page is refreshed, including your edits
+let lastProjects = null;
 
 export default function Projects() {
-  const [projects, setProjects] = useState(lastProjects);
-  useEffect(() => { lastProjects = projects; }, [projects]);
+  const [loaded, setProjects] = useState(lastProjects);
+  const projects = loaded ?? [];
+  useEffect(() => { lastProjects = loaded; }, [loaded]);
+  const [formOpen, setFormOpen] = useState(false);
   const [error, setError] = useState('');
   const [image, setImage] = useState('');
   const [editing, setEditing] = useState(null);
@@ -105,7 +107,6 @@ export default function Projects() {
 
   function edit(project) {
     openForm();
-
     setEditing(project);
     setTyped(null);
     setImage(project?.image_url || '');
@@ -114,9 +115,7 @@ export default function Projects() {
   }
 
   useEffect(() => {
-    fetch(`${API}/api/projects`)
-      .then((res) => res.ok ? res.json() : [])
-      .then(setProjects);
+    if (!lastProjects) getOnce('/api/projects', []).then(setProjects);
   }, []);
 
   async function send(path, method, body) {
@@ -156,12 +155,12 @@ export default function Projects() {
     if (updated) setProjects((list) => list.map((p) => p.id === id ? { ...p, ...updated } : p));
   }
 
-  const projectForm = useRef(null);
+  // State, not the element's style: the form is rebuilt when you switch project
   function openForm(){
-    projectForm.current.style.display = '';
+    setFormOpen(true);
   }
   function closeForm(){
-    projectForm.current.style.display = 'none';
+    setFormOpen(false);
   }
 
   // Maybe show how the card would look once its published?
@@ -174,11 +173,11 @@ export default function Projects() {
 
   return (
     <div className='flex flex-col max-md:justify-center'>
-      <form ref={projectForm} key={editing?.id ?? 'new'} onSubmit={submit} onChange={(e) => {
+      <form key={editing?.id ?? 'new'} onSubmit={submit} onChange={(e) => {
         const data = new FormData(e.currentTarget);
         setTyped({ ...Object.fromEntries(data),
           ...(hackatime.connected && { hackatime_projects: data.getAll('hackatime') }) });
-      }} className='new-project' style={{display: 'none'}}>
+      }} className='new-project' style={{display: formOpen ? '' : 'none'}}>
         <div className='new-project sketchy-border flex flex-col gap-2 w-100 mb-6' style={{ '--sketch-radius': '64px'}}>
           <ImageDrop value={image} onChange={setImage} />
           <div className='sketchy-border bg-white'>

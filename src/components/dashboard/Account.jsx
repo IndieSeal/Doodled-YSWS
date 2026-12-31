@@ -15,7 +15,7 @@ export const LOGOUT_HREF = `${API}/auth/logout`;
 
 // Fetch once per page load and share the result between components
 const cache = new Map();
-function getOnce(path, fallback) {
+export function getOnce(path, fallback) {
   if (!cache.has(path)) {
     cache.set(path, fetch(`${API}${path}`)
       .then((res) => res.ok ? res.json() : Promise.reject())
@@ -54,6 +54,13 @@ export default function Account() {
 
   useEffect(() => {
     if (user === null) window.location.replace(import.meta.env.BASE_URL);
+  }, [user]);
+
+  // Load these as soon as you sign in, so Projects is ready when you open it
+  useEffect(() => {
+    if (!user) return;
+    getOnce('/api/projects', []);
+    getOnce('/api/hackatime', { connected: false, projects: [] });
   }, [user]);
 
   const [page, setPage] = useState(window.location.hash || '#home');
