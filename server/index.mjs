@@ -136,7 +136,9 @@ app.get('/auth/me', async (req, res) => {
   if (!token) return res.json({ user: null })
 
   const [user] = await sql`
-    SELECT users.name, users.username, users.email, users.verification_status, users.slack_id FROM sessions
+    SELECT users.name, users.username, users.email, users.verification_status, users.slack_id,
+       users.birthday::text AS birthday, users.address
+    FROM sessions
     JOIN users ON users.id = sessions.user_id
     WHERE token_hash = ${hash(token)} AND expires_at > now()
   `
