@@ -3,6 +3,7 @@ import { API } from './Account';
 import { ImageDrop } from '../Components';
 import '../../css/dashboard/Projects.css';
 import '../../css/dashboard/Prizes.css';
+import '../../css/Hero.css';
 import { logo_black, doobloon, ink_waves } from '../../assets/assets';
 
 const field = 'rounded p-2 text-black w-full';
@@ -18,6 +19,13 @@ function StoreCard({ item, doobloons, onBuy, onEdit }) {
         </div>
         <p className='line-clamp-5 flex-1'>{item.description}</p>
         
+      </div>
+
+      <div className='h-[2.5em] overflow-hidden'>
+        <div className='ink-drip rev' style={{ '--ink-path': `url(${ink_waves})` }} />
+      </div>
+
+      <div className='hero-color text-white -mt-px p-3 flex flex-col gap-2 rounded-b-[32px]'>
         <div className='flex flex-row justify-between'>
           <a href={item.item_url} target='_blank' rel='noreferrer' className='sketchy-underline s'>See item </a>
           <div className='flex flex-row'>
@@ -26,7 +34,7 @@ function StoreCard({ item, doobloons, onBuy, onEdit }) {
           </div>
         </div>
         <button type='button' disabled={missing > 0} onClick={() => onBuy(item)}
-          className={`sketchy-border ${field} disabled:opacity-50`}>
+          className={`text-white sketchy-border ${field} disabled:opacity-50`} style={{ '--sketch-color': 'white'}}>
           {missing > 0 ? `Need ${missing} more` : 'Buy'}
         </button>
         {onEdit && <button type='button' onClick={() => onEdit(item)}>Edit</button>}
