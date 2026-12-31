@@ -149,6 +149,7 @@ function Prizes() {
   return (
     <div className='flex flex-col gap-4 max-md:items-center'>
       <h1 className='title-fluid'>Shop</h1>
+      {store.isAdmin && <a href='#orders' className='sketchy-underline s w-fit'>Manage orders</a>}
       <p>You have {store.doobloons} Doobloons</p>
       {message && <p role='status'>{message}</p>}
 
