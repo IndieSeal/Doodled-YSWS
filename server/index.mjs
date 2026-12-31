@@ -223,7 +223,9 @@ app.get('/projects/:file', async (req, res) => {
 
 app.get('/api/projects', async (req, res) => {
   res.json(await sql`
-    SELECT projects.*, ship.status AS ship_status, ship.note AS ship_note
+    SELECT projects.*, ship.status AS ship_status, ship.note AS ship_note,
+      (SELECT tracked FROM ships WHERE project_id = projects.id AND status = 'approved'
+        ORDER BY id DESC LIMIT 1) AS approved_tracked
     FROM projects
     LEFT JOIN LATERAL (SELECT status, note FROM ships
       WHERE project_id = projects.id ORDER BY id DESC LIMIT 1) ship ON true
@@ -232,12 +234,14 @@ app.get('/api/projects', async (req, res) => {
 
 function readProject(body = {}) {
   const { title, description, demo_url, code_url, image_url, shared, hackatime_projects } = body
-  if (!title?.trim() || !description?.trim() || !isLink(demo_url) ||
-      !isLink(code_url) || (image_url && !isLink(image_url))) return null
+  // Only the title and description are needed to save. Shipping checks the rest
+  const badLink = (url) => url && !isLink(url)
+  if (!title?.trim() || !description?.trim() ||
+      badLink(demo_url) || badLink(code_url) || badLink(image_url)) return null
   const names = Array.isArray(hackatime_projects)
     ? hackatime_projects.filter((n) => typeof n === 'string') : []
-  return { title, description, demo_url, code_url,
-    image_url: image_url || null, shared: shared === true, names }
+  return { title, description, demo_url: demo_url || '', code_url: code_url || '',
+    image_url: image_url || null, shared: shared === true && Boolean(demo_url), names }
 }
 
 app.post('/api/projects', async (req, res) => {
@@ -268,7 +272,7 @@ app.put('/api/projects/:id', async (req, res) => {
 
 app.patch('/api/projects/:id', async (req, res) => {
   const [project] = await sql`
-    UPDATE projects SET shared = ${req.body?.shared === true}
+    UPDATE projects SET shared = ${req.body?.shared === true} AND demo_url <> ''
     WHERE id = ${Number(req.params.id)} AND user_id = ${req.user.id}
     RETURNING *`
   if (!project) return res.status(404).json({ error: 'Not found' })
@@ -281,7 +285,7 @@ app.get('/api/community', async (req, res) => {
            split_part(users.name, ' ', 1) AS author,
            users.username
     FROM projects JOIN users ON users.id = projects.user_id
-    WHERE shared ORDER BY projects.created_at DESC`)
+    WHERE shared AND demo_url <> '' ORDER BY projects.created_at DESC`)
 })
 
 const HT = 'https://hackatime.hackclub.com'

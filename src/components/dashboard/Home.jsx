@@ -1,6 +1,37 @@
 import { useEffect, useState } from 'react'
 import { API, GetHackatime, GetUser, LOGOUT_HREF } from './Account';
 
+const RESULTS = { approved: 'was approved', changes: 'needs changes', rejected: 'was rejected' };
+
+function Notifications() {
+    const [items, setItems] = useState(null);
+
+    useEffect(() => {
+        fetch(`${API}/api/notifications`)
+            .then((res) => res.ok ? res.json() : [])
+            .then(setItems)
+            .catch(() => setItems([]));
+    }, []);
+
+    if (!items) return null;
+    return (
+        <div className='flex flex-col gap-3 sketchy-border padded wrap-anywhere'>
+            <b>Notifications</b>
+            {items.length === 0 && <p>Nothing yet. Review results show up here.</p>}
+            {items.map((n) => (
+                <div key={n.id}>
+                    <p><b>{n.title}</b> {RESULTS[n.status]}</p>
+                    {n.status === 'approved' && (
+                        <p>{(n.seconds / 3600).toFixed(1)} approved hours · +{n.paid} Doobloons</p>
+                    )}
+                    {n.note && <p>Reviewer: {n.note}</p>}
+                    {n.decided_at && <p className='text-gray-500'>{new Date(n.decided_at).toLocaleDateString()}</p>}
+                </div>
+            ))}
+        </div>
+    );
+}
+
 function Home() {
     const [user, setUser] = GetUser();
     const [hackatime, setHackatime] = GetHackatime();
@@ -25,6 +56,8 @@ function Home() {
                 </div>
                 <button onClick={logout} className='max-md:hidden sketchy-border padded'>Log out</button>
             </div>
+
+            <Notifications/>
 
             <div className='flex flex-col w-fill gap-2'>
                 <div className='flex flex-col sketchy-border padded md:max-w-[50%]'>

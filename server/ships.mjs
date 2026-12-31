@@ -3,6 +3,7 @@ import crypto from 'node:crypto'
 
 const HT = 'https://hackatime.hackclub.com'
 const MIN_SECONDS = 2 * 60 * 60
+const MIN_NEW_SECONDS = 60 * 60 // to ship again after an approval
 const PER_HOUR = Number(process.env.DOOBLOONS_PER_HOUR) || 50
 const ART_MULTIPLIER = Number(process.env.ART_MULTIPLIER) || 1.1
 const OPEN = ['pending', 'requeued']
@@ -61,7 +62,7 @@ export function ariWebhook(app, sql) {
       await tx`UPDATE users SET doobloons = ${balance} WHERE id = ${ship.user_id}`
       await tx`UPDATE ships SET status = ${status}, ari_id = ${String(data.id)}, seconds = ${seconds},
         paid = ${ship.paid + balance - user.doobloons},
-        note = ${data.review?.note_to_maker || null} WHERE id = ${ship.id}`
+        note = ${data.review?.note_to_maker || null}, decided_at = now() WHERE id = ${ship.id}`
       return true
     }).catch((err) => {
       console.error('Ari webhook failed:', err.message)
@@ -74,6 +75,17 @@ export function ariWebhook(app, sql) {
 }
 
 export function shipRoutes(app, sql, canSubmit) {
+  // Review results for the Home page
+  app.get('/api/notifications', async (req, res) => {
+    res.json(await sql`
+      SELECT ships.id, projects.title, ships.status, ships.note, ships.seconds, ships.paid,
+             ships.decided_at
+      FROM ships JOIN projects ON projects.id = ships.project_id
+      WHERE ships.user_id = ${req.user.id}
+        AND ships.status IN ('approved', 'changes', 'rejected')
+      ORDER BY ships.decided_at DESC NULLS LAST, ships.id DESC LIMIT 10`)
+  })
+
   app.post('/api/projects/:id/ship', async (req, res) => {
     const fail = (status, error) => res.status(status).json({ error })
     if (!process.env.ARI_INGEST_URL || !process.env.ARI_INGEST_SECRET) {
@@ -104,7 +116,12 @@ export function shipRoutes(app, sql, canSubmit) {
     const seconds = (await tracked.json()).projects
       .filter((p) => project.hackatime_projects.includes(p.name))
       .reduce((sum, p) => sum + p.total_seconds, 0)
+    const [last] = await sql`SELECT tracked FROM ships
+      WHERE project_id = ${project.id} AND status = 'approved' ORDER BY id DESC LIMIT 1`
     if (seconds < MIN_SECONDS) return fail(400, 'You need at least 2 hours on Hackatime')
+    if (last && seconds - last.tracked < MIN_NEW_SECONDS) {
+      return fail(400, 'You need at least 1 new hour since your last approval')
+    }
 
     // Locking the user stops a double click, or two projects claiming the same time
     const result = await sql.begin(async (tx) => {
@@ -119,8 +136,9 @@ export function shipRoutes(app, sql, canSubmit) {
       if (taken) return { error: 'That Hackatime project was already shipped with another project' }
       const [shipped] = await tx`SELECT id FROM ships
         WHERE project_id = ${project.id} AND status = 'approved' LIMIT 1`
-      const [ship] = await tx`INSERT INTO ships (project_id, user_id, hackatime_projects)
-        VALUES (${project.id}, ${req.user.id}, ${project.hackatime_projects}) RETURNING id`
+      const [ship] = await tx`INSERT INTO ships (project_id, user_id, hackatime_projects, tracked)
+        VALUES (${project.id}, ${req.user.id}, ${project.hackatime_projects},
+                ${Math.round(seconds)}) RETURNING id`
       return { ship, isUpdate: Boolean(shipped) }
     })
     if (result.error) return fail(409, result.error)

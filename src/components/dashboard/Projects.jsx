@@ -6,10 +6,13 @@ import { logo_black } from '../../assets/assets';
 
 const field = 'rounded p-2 text-black w-full';
 
-function trackedHours(names = [], hackatimeProjects) {
+function trackedSeconds(names = [], hackatimeProjects) {
   const linked = new Set(names);
-  const seconds = hackatimeProjects.filter((h) => linked.has(h.name)).reduce((sum, h) => sum + h.total_seconds, 0);
-  return (seconds / 3600).toFixed(1);
+  return hackatimeProjects.filter((h) => linked.has(h.name)).reduce((sum, h) => sum + h.total_seconds, 0);
+}
+
+function trackedHours(names, hackatimeProjects) {
+  return (trackedSeconds(names, hackatimeProjects) / 3600).toFixed(1);
 }
 
 export function ProjectCard({ project, children, onClick, tracked }) {
@@ -50,7 +53,8 @@ function ShipPanel({ project, form, hackatime, onShipped }) {
   const [busy, setBusy] = useState(false);
   const inReview = ['pending', 'requeued'].includes(project.ship_status);
   // Check what is in the form right now, not only what was saved
-  const hours = hackatime.connected ? trackedHours(form.hackatime_projects, hackatime.projects) : 0;
+  const seconds = hackatime.connected ? trackedSeconds(form.hackatime_projects, hackatime.projects) : 0;
+  const approvedBefore = project.approved_tracked != null;
   const missing = [
     !form.title?.trim() && 'a title',
     !form.description?.trim() && 'a description',
@@ -58,7 +62,8 @@ function ShipPanel({ project, form, hackatime, onShipped }) {
     !form.demo_url?.trim() && 'a demo link',
     !form.image_url && 'an image',
     !form.hackatime_projects?.length && 'a Hackatime project',
-    hours < 2 && '2 hours on Hackatime',
+    seconds < 2 * 3600 && '2 hours on Hackatime',
+    approvedBefore && seconds - project.approved_tracked < 3600 && '1 new hour since your last approval',
   ].filter(Boolean);
   // Shipping sends the saved version, so unsaved changes block it
   const list = (names) => [...(names ?? [])].sort().join('\n');
@@ -104,6 +109,8 @@ export default function Projects() {
   const [editing, setEditing] = useState(null);
   const [typed, setTyped] = useState(null);
   const [hackatime, setHackatime] = GetHackatime();
+  // Community needs a demo to link to, and only saved projects can be shared
+  const hasDemo = Boolean((typed?.demo_url ?? editing?.demo_url)?.trim());
 
   function edit(project) {
     if(project != null) openForm();
@@ -192,13 +199,15 @@ export default function Projects() {
           </div>
           <div className='flex flex-col gap-2 md:flex-row w-full'>
             <div className='sketchy-border bg-white flex-1'>
-                <input name="code_url" defaultValue={editing?.code_url} type="url" placeholder="Repository link" required className={field} />
+                <input name="code_url" defaultValue={editing?.code_url} type="url" placeholder="Repository link" className={field} />
             </div>
             <div className='sketchy-border bg-white flex-1'>
-                <input name="demo_url" defaultValue={editing?.demo_url} type="url" placeholder="Demo link" required className={field} />
+                <input name="demo_url" defaultValue={editing?.demo_url} type="url" placeholder="Demo link" className={field} />
             </div>
           </div>
-          <label><input name="shared" type="checkbox" defaultChecked={editing?.shared} /> Show in Community</label>
+          {editing && hasDemo && (
+            <label><input name="shared" type="checkbox" defaultChecked={editing.shared} /> Show in Community</label>
+          )}
           {hackatime.connected ? (
             <div className='relative open:z-10'>
               <div className='invisible'>Hackatime Projects</div>
