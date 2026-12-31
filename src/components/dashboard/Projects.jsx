@@ -45,16 +45,26 @@ const STATUS = {
   changes: 'Changes requested', rejected: 'Rejected', reverted: 'Review undone',
 };
 
-function ShipPanel({ project, hackatime, onShipped }) {
+function ShipPanel({ project, form, hackatime, onShipped }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const inReview = ['pending', 'requeued'].includes(project.ship_status);
-  const hours = hackatime.connected ? trackedHours(project.hackatime_projects, hackatime.projects) : 0;
+  // Check what is in the form right now, not only what was saved
+  const hours = hackatime.connected ? trackedHours(form.hackatime_projects, hackatime.projects) : 0;
   const missing = [
-    !project.image_url && 'an image',
-    !project.hackatime_projects?.length && 'a Hackatime project',
+    !form.title?.trim() && 'a title',
+    !form.description?.trim() && 'a description',
+    !form.code_url?.trim() && 'a repository link',
+    !form.demo_url?.trim() && 'a demo link',
+    !form.image_url && 'an image',
+    !form.hackatime_projects?.length && 'a Hackatime project',
     hours < 2 && '2 hours on Hackatime',
   ].filter(Boolean);
+  // Shipping sends the saved version, so unsaved changes block it
+  const list = (names) => [...(names ?? [])].sort().join('\n');
+  const unsaved = ['title', 'description', 'code_url', 'demo_url', 'image_url']
+    .some((key) => (form[key] || '') !== (project[key] || ''))
+    || list(form.hackatime_projects) !== list(project.hackatime_projects);
 
   async function ship() {
     if (!window.confirm('Ship the saved version of this project for review?')) return;
@@ -70,9 +80,10 @@ function ShipPanel({ project, hackatime, onShipped }) {
     <div className='flex flex-col gap-2 wrap-anywhere'>
       {project.ship_status && <b>{STATUS[project.ship_status]}</b>}
       {project.ship_note && <p>{project.ship_note}</p>}
-      {!inReview && missing.length > 0 && <p>To ship you need {missing.join(', ')}, then update.</p>}
+      {!inReview && missing.length > 0 && <p>To ship you need {missing.join(', ')}.</p>}
+      {!inReview && unsaved && <p>You have unsaved changes. Press Update before shipping.</p>}
       {!inReview && (
-        <button type='button' onClick={ship} disabled={busy || missing.length > 0}
+        <button type='button' onClick={ship} disabled={busy || unsaved || missing.length > 0}
           className={`sketchy-border ${field} disabled:opacity-50`}>{busy ? 'Shipping…' : 'Ship'}</button>
       )}
       {error && <p>{error}</p>}
@@ -89,12 +100,14 @@ export default function Projects() {
   const [error, setError] = useState('');
   const [image, setImage] = useState('');
   const [editing, setEditing] = useState(null);
+  const [typed, setTyped] = useState(null); // form values once something changes
   const [hackatime, setHackatime] = GetHackatime();
 
   function edit(project) {
     openForm();
 
     setEditing(project);
+    setTyped(null);
     setImage(project?.image_url || '');
     setError('');
     window.scrollTo(0, 0);
@@ -161,7 +174,11 @@ export default function Projects() {
 
   return (
     <div className='flex flex-col max-md:justify-center'>
-      <form ref={projectForm} key={editing?.id ?? 'new'} onSubmit={submit} className='new-project' style={{display: 'none'}}>
+      <form ref={projectForm} key={editing?.id ?? 'new'} onSubmit={submit} onChange={(e) => {
+        const data = new FormData(e.currentTarget);
+        setTyped({ ...Object.fromEntries(data),
+          ...(hackatime.connected && { hackatime_projects: data.getAll('hackatime') }) });
+      }} className='new-project' style={{display: 'none'}}>
         <div className='new-project sketchy-border flex flex-col gap-2 w-100 mb-6' style={{ '--sketch-radius': '64px'}}>
           <ImageDrop value={image} onChange={setImage} />
           <div className='sketchy-border bg-white'>
@@ -208,7 +225,8 @@ export default function Projects() {
           
           {error && <p>{error}</p>}
 
-          {editing && <ShipPanel project={editing} hackatime={hackatime} onShipped={(ship) => {
+          {editing && <ShipPanel project={editing} hackatime={hackatime}
+            form={{ ...editing, ...typed, image_url: image }} onShipped={(ship) => {
             setEditing({ ...editing, ...ship });
             setProjects((list) => list.map((p) => p.id === editing.id ? { ...p, ...ship } : p));
           }} />}
