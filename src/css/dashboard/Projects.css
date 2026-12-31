@@ -37,10 +37,18 @@
 
 .star-background{
     background-image: url('../../assets/star_background.png');
-    background-size: 60% 60%;
+    background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
     image-rendering: pixelated;
+    
+    text-align: center;
+
+    width: fit-content;
+    max-width: 100%;
+    
+    padding: 4em clamp(40px, 6vw, 96px);
+    margin: auto;
 }
 
 fieldset {

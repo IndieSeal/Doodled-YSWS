@@ -127,7 +127,7 @@ function Prizes() {
     if (name && await send('/api/categories', 'POST', { name })) load();
   }
 
-  if (!store) return <p>{message || 'Loading…'}</p>;
+  if (!store) return <div className='star-background title-fluid'><p>{message || 'Loading…'}</p></div>;
 
   const shown = store.items.filter((i) => !category || i.categories.includes(category));
 

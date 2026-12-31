@@ -19,7 +19,7 @@ export default function Community() {
       </div>
 
       {projects.length === 0 && (
-        <div className='star-background title-fluid flex flex-col w-full h-full items-center justify-center'>
+        <div className='star-background title-fluid'>
           <h1>No projects shared yet.</h1>
           <p>how about you submit one? :D</p>
           <p className='text-fluid'>it will show up here, hehe</p>
