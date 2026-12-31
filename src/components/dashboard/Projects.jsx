@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { API, GetHackatime, getOnce } from './Account';
+import { API, GetHackatime } from './Account';
 import { ImageDrop } from '../Components'
 import '../../css/dashboard/Projects.css';
 import { logo_black } from '../../assets/assets';
@@ -92,21 +92,22 @@ function ShipPanel({ project, form, hackatime, onShipped }) {
 }
 
 // Kept until the page is refreshed, including your edits
-let lastProjects = null;
+let lastProjects = [];
 
 export default function Projects() {
-  const [loaded, setProjects] = useState(lastProjects);
-  const projects = loaded ?? [];
-  useEffect(() => { lastProjects = loaded; }, [loaded]);
+  const [projects, setProjects] = useState(lastProjects);
+  useEffect(() => { lastProjects = projects; }, [projects]);
+
   const [formOpen, setFormOpen] = useState(false);
   const [error, setError] = useState('');
   const [image, setImage] = useState('');
   const [editing, setEditing] = useState(null);
-  const [typed, setTyped] = useState(null); // form values once something changes
+  const [typed, setTyped] = useState(null);
   const [hackatime, setHackatime] = GetHackatime();
 
   function edit(project) {
-    openForm();
+    if(project != null) openForm();
+    else closeForm();
     setEditing(project);
     setTyped(null);
     setImage(project?.image_url || '');
@@ -115,7 +116,9 @@ export default function Projects() {
   }
 
   useEffect(() => {
-    if (!lastProjects) getOnce('/api/projects', []).then(setProjects);
+    fetch(`${API}/api/projects`)
+      .then((res) => res.ok ? res.json() : [])
+      .then(setProjects);
   }, []);
 
   async function send(path, method, body) {
@@ -128,6 +131,7 @@ export default function Projects() {
     setError(res.ok ? '' : data.error);
     return res.ok ? data : null;
   }
+
 
   async function submit(e) {
     e.preventDefault();
