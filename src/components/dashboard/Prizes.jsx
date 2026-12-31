@@ -75,7 +75,7 @@ function ItemForm({ item, categories, onSave, onClose }) {
         </div>
         
         <div className='sketchy-border bg-white'>
-          <input name="item_url" type="url" defaultValue={item.item_url} placeholder="Item link" required className={field} />
+          <input name="item_url" type="url" defaultValue={item.item_url} placeholder="Item link" className={field} />
         </div>
         <div className='flex flex-wrap gap-4'>
           {categories.map((c) => (
