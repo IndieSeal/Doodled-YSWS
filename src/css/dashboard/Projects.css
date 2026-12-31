@@ -6,6 +6,25 @@
     border-radius: 32px;
 }
 
+.prize{
+    padding-top: 32px;
+    width: min(400px, 100%);
+    min-height: 200px;
+
+    background-color: white;
+    border-radius: 32px;
+}
+
+.prize img{
+    object-fit: contain;
+
+    width: 100%;
+    height: 200px;
+
+    border-top-left-radius: 32px;
+    border-top-right-radius: 32px;
+}
+
 .project img{
     object-fit: cover;
 

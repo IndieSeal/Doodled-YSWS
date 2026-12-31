@@ -30,6 +30,7 @@ function Home() {
                 <p>Name: {user.name}</p>
                 <p>Email: {user.email}</p>
                 <p>Status: {user.verification_status}</p>
+                
                 <p> </p>
                 <div className='flex flex-row justify-between'>
                     <p>Hackatime: {hackatime.connected ? 'connected' : 'disconnected'}</p>

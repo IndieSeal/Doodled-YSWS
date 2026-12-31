@@ -9,7 +9,7 @@ const field = 'rounded p-2 text-black w-full';
 function StoreCard({ item, doobloons, onBuy, onEdit }) {
   const missing = item.price - doobloons;
   return (
-    <div className='project sketchy-border flex flex-col' style={{ '--sketch-z': 5 }}>
+    <div className='prize sketchy-border flex flex-col' style={{ '--sketch-z': 5 }}>
       <img src={item.image_url || logo_black} alt="" />
       <div className='p-3 flex flex-col flex-1 gap-2'>
         <div className='flex justify-between gap-2'>
