@@ -29,6 +29,8 @@ function StoreCard({ item, doobloons, onBuy, onEdit }) {
         <div className='flex flex-row justify-between'>
           { item.item_url ? <a href={item.item_url} target='_blank' rel='noreferrer' className='sketchy-underline s'>See item </a> : <span/> }
           <div className='flex flex-row'>
+              {/* Make the 50 and 55 be get from the .env file */}
+              <b className='text-xs-fluid self-end pr-1'>{parseFloat((item.price/55).toFixed(2))}-{parseFloat((item.price/50).toFixed(2))} h</b>
               <b>{item.price}</b>
               <img className='doobloon' src={doobloon}/>
           </div>
