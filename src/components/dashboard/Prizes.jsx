@@ -2,7 +2,8 @@ import { useEffect, useState, useRef } from 'react';
 import { API } from './Account';
 import { ImageDrop } from '../Components';
 import '../../css/dashboard/Projects.css';
-import { logo_black } from '../../assets/assets';
+import '../../css/dashboard/Prizes.css';
+import { logo_black, doobloon, ink_waves } from '../../assets/assets';
 
 const field = 'rounded p-2 text-black w-full';
 
@@ -12,12 +13,18 @@ function StoreCard({ item, doobloons, onBuy, onEdit }) {
     <div className='prize sketchy-border flex flex-col' style={{ '--sketch-z': 5 }}>
       <img src={item.image_url || logo_black} alt="" />
       <div className='p-3 flex flex-col flex-1 gap-2'>
-        <div className='flex justify-between gap-2'>
-          <b className='line-clamp-1'>{item.name}</b>
-          <b>{item.price} doobloons</b>
+        <div className='flex justify-between gap-4 items-center'>
+          <b>{item.name}</b>
         </div>
         <p className='line-clamp-5 flex-1'>{item.description}</p>
-        <a href={item.item_url} target='_blank' rel='noreferrer' className='sketchy-underline s'>See item</a>
+        
+        <div className='flex flex-row justify-between'>
+          <a href={item.item_url} target='_blank' rel='noreferrer' className='sketchy-underline s'>See item </a>
+          <div className='flex flex-row'>
+              <b>{item.price}</b>
+              <img className='doobloon' src={doobloon}/>
+          </div>
+        </div>
         <button type='button' disabled={missing > 0} onClick={() => onBuy(item)}
           className={`sketchy-border ${field} disabled:opacity-50`}>
           {missing > 0 ? `Need ${missing} more` : 'Buy'}

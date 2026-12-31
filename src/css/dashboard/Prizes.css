@@ -1,0 +1,6 @@
+.doobloon{
+    max-width: 32px;
+    max-height: 32px;
+
+    image-rendering: pixelated;
+}
