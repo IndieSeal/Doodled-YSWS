@@ -145,16 +145,25 @@ function Prizes() {
   if (!store) return <div className='star-background title-fluid'><p>{message || 'Loading…'}</p></div>;
 
   const shown = store.items.filter((i) => !category || i.categories.includes(category));
+  function shownCount(cat){
+    let shown = store.items.filter((i) => !cat || i.categories.includes(cat));
+    return shown.length;
+  }
 
   return (
     <div className='flex flex-col gap-4 max-md:items-center'>
       <h1 className='title-fluid'>Shop</h1>
       {store.isAdmin && <a href='#orders' className='sketchy-underline s w-fit'>Manage orders</a>}
-      <p>You have {store.doobloons} Doobloons</p>
+      
+      <div className='flex flex-row gap-1'>
+        <p>You have {store.doobloons}</p>
+        <img className='doobloon' src={doobloon}/>
+      </div>
+
       {message && <p role='status'>{message}</p>}
 
       <div className='flex flex-wrap gap-4'>
-        {[{ id: null, name: 'All' }, ...store.categories].map((c) => (
+        {[{ id: null, name: 'All' }, ...store.categories].map((c) => (shownCount(c.id) != 0 &&
           <button key={c.id ?? 'all'} type='button' onClick={() => setCategory(c.id)}
             className={category === c.id ? 'sketchy-underline s' : ''}>{c.name}</button>
         ))}
