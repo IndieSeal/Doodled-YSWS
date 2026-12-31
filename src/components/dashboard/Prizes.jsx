@@ -27,7 +27,7 @@ function StoreCard({ item, doobloons, onBuy, onEdit }) {
 
       <div className='hero-color text-white -mt-px p-3 flex flex-col gap-2 rounded-b-[32px]'>
         <div className='flex flex-row justify-between'>
-          <a href={item.item_url} target='_blank' rel='noreferrer' className='sketchy-underline s'>See item </a>
+          { item.item_url ? <a href={item.item_url} target='_blank' rel='noreferrer' className='sketchy-underline s'>See item </a> : <span/> }
           <div className='flex flex-row'>
               <b>{item.price}</b>
               <img className='doobloon' src={doobloon}/>
@@ -75,7 +75,7 @@ function ItemForm({ item, categories, onSave, onClose }) {
         </div>
         
         <div className='sketchy-border bg-white'>
-          <input name="item_url" type="url" defaultValue={item.item_url} placeholder="Item link" className={field} />
+          <input name="item_url" type="url" defaultValue={item.item_url} placeholder="Item link (optional)" className={field} />
         </div>
         <div className='flex flex-wrap gap-4'>
           {categories.map((c) => (

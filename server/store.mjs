@@ -4,10 +4,10 @@ const isLink = (s) => typeof s === 'string' && /^https?:\/\//.test(s)
 function readItem(body = {}) {
   const { name, description, image_url, item_url, price, categories } = body
   const cost = Number(price)
-  if (!name?.trim() || !description?.trim() || !isLink(item_url) ||
+  if (!name?.trim() || !description?.trim() || (item_url && !isLink(item_url)) ||
       (image_url && !isLink(image_url)) ||
       !Number.isInteger(cost) || cost <= 0 || cost > 1_000_000) return null
-  return { name, description, item_url, image_url: image_url || null, price: cost,
+  return { name, description, item_url: item_url || null, image_url: image_url || null, price: cost,
     categories: Array.isArray(categories) ? categories.map(Number).filter(Number.isInteger) : [] }
 }
 
