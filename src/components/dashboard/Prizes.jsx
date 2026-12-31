@@ -1,14 +1,150 @@
-import { GetUser } from './Account';
+import { useEffect, useState } from 'react';
+import { API } from './Account';
+import { ImageDrop } from '../Components';
+import '../../css/dashboard/Projects.css';
+import { logo_black } from '../../assets/assets';
+
+const field = 'rounded p-2 text-black w-full';
+
+function StoreCard({ item, doobloons, onBuy, onEdit }) {
+  const missing = item.price - doobloons;
+  return (
+    <div className='project sketchy-border flex flex-col' style={{ '--sketch-z': 5 }}>
+      <img src={item.image_url || logo_black} alt="" />
+      <div className='p-3 flex flex-col flex-1 gap-2'>
+        <div className='flex justify-between gap-2'>
+          <b className='line-clamp-1'>{item.name}</b>
+          <b>{item.price} ⓓ</b>
+        </div>
+        <p className='line-clamp-5 flex-1'>{item.description}</p>
+        <a href={item.item_url} target='_blank' rel='noreferrer' className='sketchy-underline s'>See item</a>
+        <button type='button' disabled={missing > 0} onClick={() => onBuy(item)}
+          className={`sketchy-border ${field} disabled:opacity-50`}>
+          {missing > 0 ? `Need ${missing} more` : 'Buy'}
+        </button>
+        {onEdit && <button type='button' onClick={() => onEdit(item)}>Edit</button>}
+      </div>
+    </div>
+  );
+}
+
+function ItemForm({ item, categories, onSave, onClose }) {
+  const [image, setImage] = useState(item.image_url || '');
+
+  function submit(e) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    onSave({ ...Object.fromEntries(data), image_url: image, categories: data.getAll('category') });
+  }
+
+  return (
+    <form onSubmit={submit} className='new-project'>
+      <div className='new-project sketchy-border flex flex-col gap-2' style={{ '--sketch-radius': '64px' }}>
+        <ImageDrop value={image} onChange={setImage} />
+        <div className='sketchy-border bg-white'>
+          <input name="name" defaultValue={item.name} placeholder="Name" required className={field} />
+        </div>
+        <div className='sketchy-border bg-white'>
+          <textarea name="description" defaultValue={item.description} placeholder="Description" required className={field} />
+        </div>
+        <div className='sketchy-border bg-white'>
+          <input name="price" type="number" min="1" step="1" defaultValue={item.price} placeholder="Doobloons price" required className={field} />
+        </div>
+        <div className='sketchy-border bg-white'>
+          <input name="item_url" type="url" defaultValue={item.item_url} placeholder="Item link" required className={field} />
+        </div>
+        <div className='flex flex-wrap gap-4'>
+          {categories.map((c) => (
+            <label key={c.id}>
+              <input type="checkbox" name="category" value={c.id}
+                defaultChecked={item.categories?.includes(c.id)} /> {c.name}
+            </label>
+          ))}
+        </div>
+        <div className='flex flex-col mt-4 gap-2 md:flex-row w-full'>
+          <button type='button' onClick={onClose} className={`sketchy-border flex-1 ${field}`}>Cancel</button>
+          <button type='submit' className={`sketchy-border flex-1 ${field}`}>{item.id ? 'Update' : 'Create'}</button>
+        </div>
+      </div>
+    </form>
+  );
+}
 
 function Prizes() {
-    const [user, setUser] = GetUser();
+  const [store, setStore] = useState(null);
+  const [editing, setEditing] = useState(null);
+  const [category, setCategory] = useState(null);
+  const [message, setMessage] = useState('');
+  const [buying, setBuying] = useState(false);
 
-    if (!user) return null;
-    return (
-        <div className='star-background title-fluid flex flex-col w-full h-full items-center justify-center'>
-          <h1>The store is still under construction</h1>
-          <p>soon (tm)</p>
-        </div>
+  function load() {
+    return fetch(`${API}/api/store`)
+      .then((res) => res.ok ? res.json() : Promise.reject())
+      .then(setStore)
+      .catch(() => setMessage('Could not load the store'));
+  }
+  useEffect(() => { load(); }, []);
+
+  async function send(path, method, body) {
+    const res = await fetch(`${API}${path}`, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    setMessage(res.ok ? '' : data.error || 'Something went wrong');
+    return res.ok;
+  }
+
+  async function buy(item) {
+    if (buying || !window.confirm(`Buy ${item.name} for ${item.price} Doobloons?`)) return;
+    setBuying(true);
+    const ok = await send(`/api/store/${item.id}/buy`, 'POST');
+    await load();
+    if (ok) setMessage(`Ordered ${item.name}!`);
+    setBuying(false);
+  }
+
+  async function save(values) {
+    const ok = await send(editing.id ? `/api/store/${editing.id}` : '/api/store',
+      editing.id ? 'PUT' : 'POST', values);
+    if (!ok) return;
+    setEditing(null);
+    load();
+  }
+
+  if (!store) return <p>{message || 'Loading…'}</p>;
+
+  const shown = store.items.filter((i) => !category || i.categories.includes(category));
+
+  return (
+    <div className='flex flex-col gap-4 max-md:items-center'>
+      <h1 className='title-fluid'>Shop</h1>
+      <p>You have {store.doobloons} Doobloons</p>
+      {message && <p role='status'>{message}</p>}
+
+      <div className='flex flex-wrap gap-4'>
+        {[{ id: null, name: 'All' }, ...store.categories].map((c) => (
+          <button key={c.id ?? 'all'} type='button' onClick={() => setCategory(c.id)}
+            className={category === c.id ? 'sketchy-underline s' : ''}>{c.name}</button>
+        ))}
+      </div>
+
+      {editing && <ItemForm key={editing.id ?? 'new'} item={editing} categories={store.categories}
+        onSave={save} onClose={() => setEditing(null)} />}
+
+      <div className='flex flex-wrap gap-4 max-md:justify-center'>
+        {store.isAdmin && (
+          <div onClick={() => setEditing({})} className='project flex sketchy-border justify-center items-center' style={{ '--sketch-z': 5 }}>
+            <h1 className='title-fluid'>Create new</h1>
+          </div>
+        )}
+        {shown.map((i) => (
+          <StoreCard key={i.id} item={i} doobloons={store.doobloons} onBuy={buy}
+            onEdit={store.isAdmin ? setEditing : null} />
+        ))}
+      </div>
+    </div>
   );
 }
 

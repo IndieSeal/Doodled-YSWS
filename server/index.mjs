@@ -4,6 +4,7 @@ import crypto from 'node:crypto'
 
 import postgres from 'postgres'
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3'
+import { storeRoutes } from './store.mjs'
 const sql = postgres(process.env.DATABASE_URL)
 
 // R2 speaks the S3 API. Keys are read from AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY
@@ -321,6 +322,7 @@ app.get('/api/hackatime', async (req, res) => {
   res.json({ connected: true, projects })
 })
 
+storeRoutes(app, sql)
 // On Orchard this server also serves the built site
 if (process.env.SERVE_DIST) {
   app.use(express.static('dist', { extensions: ['html'] }))
