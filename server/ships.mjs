@@ -34,8 +34,12 @@ export function ariWebhook(app, sql) {
     try { data = JSON.parse(req.body) } catch { return res.status(400).send('Bad JSON') }
     const status = OUTCOMES[data.event]
     if (!status) return res.json({ ok: true })
+      
+    // Ari's test event is for no real project, so just accept it
+    if (!String(data.external_id).startsWith('doodled-')) return res.json({ ok: true })
 
     const projectId = Number(String(data.external_id).replace('doodled-', '')) || 0
+
     const found = await sql.begin(async (tx) => {
       const [fresh] = await tx`INSERT INTO ari_deliveries (id)
         VALUES (${req.get('x-ari-delivery-id')}) ON CONFLICT DO NOTHING RETURNING id`
