@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { API } from './Account';
 import { ImageDrop } from '../Components';
 import '../../css/dashboard/Projects.css';
@@ -14,7 +14,7 @@ function StoreCard({ item, doobloons, onBuy, onEdit }) {
       <div className='p-3 flex flex-col flex-1 gap-2'>
         <div className='flex justify-between gap-2'>
           <b className='line-clamp-1'>{item.name}</b>
-          <b>{item.price} ⓓ</b>
+          <b>{item.price} doobloons</b>
         </div>
         <p className='line-clamp-5 flex-1'>{item.description}</p>
         <a href={item.item_url} target='_blank' rel='noreferrer' className='sketchy-underline s'>See item</a>
@@ -30,6 +30,11 @@ function StoreCard({ item, doobloons, onBuy, onEdit }) {
 
 function ItemForm({ item, categories, onSave, onClose }) {
   const [image, setImage] = useState(item.image_url || '');
+  const [price, setPrice] = useState(0);
+
+  function setPriceValue(e){
+    setPrice(e.target.value)
+  }
 
   function submit(e) {
     e.preventDefault();
@@ -47,9 +52,13 @@ function ItemForm({ item, categories, onSave, onClose }) {
         <div className='sketchy-border bg-white'>
           <textarea name="description" defaultValue={item.description} placeholder="Description" required className={field} />
         </div>
-        <div className='sketchy-border bg-white'>
-          <input name="price" type="number" min="1" step="1" defaultValue={item.price} placeholder="Doobloons price" required className={field} />
+        <div className='flex flex-col gap-2 md:flex-row w-full items-center'>
+          <div className='sketchy-border bg-white flex-1'>
+            <input onChange={setPriceValue} name="price" type="number" min="1" step="1" defaultValue={item.price} placeholder="Doobloons price" required className={field} />
+          </div>
+          <p>Approx. ${Number(price)/10}</p>
         </div>
+        
         <div className='sketchy-border bg-white'>
           <input name="item_url" type="url" defaultValue={item.item_url} placeholder="Item link" required className={field} />
         </div>
