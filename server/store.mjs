@@ -54,6 +54,16 @@ export function storeRoutes(app, sql) {
   app.post('/api/store', save)
   app.put('/api/store/:id', save)
 
+  app.post('/api/categories', async (req, res) => {
+    if (!await isAdmin(req.user.id)) return res.status(403).json({ error: 'Admins only' })
+    const name = String(req.body?.name ?? '').trim()
+    if (!name || name.length > 40) return res.status(400).json({ error: 'Use 1 to 40 characters' })
+    const [row] = await sql`INSERT INTO categories (name) VALUES (${name})
+      ON CONFLICT (name) DO NOTHING RETURNING id`
+    if (!row) return res.status(409).json({ error: 'That category already exists' })
+    res.status(201).json(row)
+  })
+
   app.post('/api/store/:id/buy', async (req, res) => {
     // The price comes from the database, never from the browser
     const [item] = await sql`SELECT id, name, price FROM items WHERE id = ${Number(req.params.id) || 0}`

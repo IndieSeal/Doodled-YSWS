@@ -122,6 +122,11 @@ function Prizes() {
     load();
   }
 
+  async function addCategory() {
+    const name = window.prompt('New category name')?.trim();
+    if (name && await send('/api/categories', 'POST', { name })) load();
+  }
+
   if (!store) return <p>{message || 'Loading…'}</p>;
 
   const shown = store.items.filter((i) => !category || i.categories.includes(category));
@@ -137,6 +142,7 @@ function Prizes() {
           <button key={c.id ?? 'all'} type='button' onClick={() => setCategory(c.id)}
             className={category === c.id ? 'sketchy-underline s' : ''}>{c.name}</button>
         ))}
+        {store.isAdmin && <button type='button' onClick={addCategory}>+ Category</button>}
       </div>
 
       {editing && <ItemForm key={editing.id ?? 'new'} item={editing} categories={store.categories}
