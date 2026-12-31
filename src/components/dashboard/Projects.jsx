@@ -40,6 +40,46 @@ function EmptyProjectCard({onClick}) {
   );
 }
 
+const STATUS = {
+  pending: 'In review', requeued: 'In review', approved: 'Approved',
+  changes: 'Changes requested', rejected: 'Rejected', reverted: 'Review undone',
+};
+
+function ShipPanel({ project, hackatime, onShipped }) {
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const inReview = ['pending', 'requeued'].includes(project.ship_status);
+  const hours = hackatime.connected ? trackedHours(project.hackatime_projects, hackatime.projects) : 0;
+  const missing = [
+    !project.image_url && 'an image',
+    !project.hackatime_projects?.length && 'a Hackatime project',
+    hours < 2 && '2 hours on Hackatime',
+  ].filter(Boolean);
+
+  async function ship() {
+    if (!window.confirm('Ship the saved version of this project for review?')) return;
+    setBusy(true);
+    const res = await fetch(`${API}/api/projects/${project.id}/ship`, { method: 'POST' });
+    const data = await res.json().catch(() => ({}));
+    setError(res.ok ? '' : data.error || 'Something went wrong');
+    if (res.ok) onShipped(data);
+    setBusy(false);
+  }
+
+  return (
+    <div className='flex flex-col gap-2 wrap-anywhere'>
+      {project.ship_status && <b>{STATUS[project.ship_status]}</b>}
+      {project.ship_note && <p>{project.ship_note}</p>}
+      {!inReview && missing.length > 0 && <p>To ship you need {missing.join(', ')}, then update.</p>}
+      {!inReview && (
+        <button type='button' onClick={ship} disabled={busy || missing.length > 0}
+          className={`sketchy-border ${field} disabled:opacity-50`}>{busy ? 'Shipping…' : 'Ship'}</button>
+      )}
+      {error && <p>{error}</p>}
+    </div>
+  );
+}
+
 // Last list shown, so revisits render it while the fresh one loads
 let lastProjects = [];
 
@@ -92,7 +132,7 @@ export default function Projects() {
       editing ? 'PUT' : 'POST', body);
     if (!saved) return;
     setProjects((list) => editing
-      ? list.map((p) => p.id === saved.id ? saved : p)
+      ? list.map((p) => p.id === saved.id ? { ...p, ...saved } : p)
       : [saved, ...list]);
     form.reset();
     edit(null);
@@ -100,7 +140,7 @@ export default function Projects() {
 
   async function toggle(id, shared) {
     const updated = await send(`/api/projects/${id}`, 'PATCH', { shared });
-    if (updated) setProjects((list) => list.map((p) => p.id === id ? updated : p));
+    if (updated) setProjects((list) => list.map((p) => p.id === id ? { ...p, ...updated } : p));
   }
 
   const projectForm = useRef(null);
@@ -167,6 +207,11 @@ export default function Projects() {
           </div>
           
           {error && <p>{error}</p>}
+
+          {editing && <ShipPanel project={editing} hackatime={hackatime} onShipped={(ship) => {
+            setEditing({ ...editing, ...ship });
+            setProjects((list) => list.map((p) => p.id === editing.id ? { ...p, ...ship } : p));
+          }} />}
         </div>
       </form>
 

@@ -6,6 +6,7 @@ import postgres from 'postgres'
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3'
 import { storeRoutes } from './store.mjs'
 import { orderRoutes } from './orders.mjs'
+import { ariWebhook, shipRoutes } from './ships.mjs'
 const sql = postgres(process.env.DATABASE_URL)
 
 // R2 speaks the S3 API. Keys are read from AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY
@@ -20,6 +21,7 @@ const hash = (t) => crypto.createHash('sha256').update(t).digest('hex')
 
 const app = express()
 app.use(cookieParser())
+ariWebhook(app, sql) // before express.json(), it needs the raw body
 app.use(express.json())
 
 const HC = 'https://auth.hackclub.com'
@@ -220,7 +222,11 @@ app.get('/projects/:file', async (req, res) => {
 })
 
 app.get('/api/projects', async (req, res) => {
-  res.json(await sql`SELECT * FROM projects
+  res.json(await sql`
+    SELECT projects.*, ship.status AS ship_status, ship.note AS ship_note
+    FROM projects
+    LEFT JOIN LATERAL (SELECT status, note FROM ships
+      WHERE project_id = projects.id ORDER BY id DESC LIMIT 1) ship ON true
     WHERE user_id = ${req.user.id} ORDER BY created_at DESC`)
 })
 
@@ -327,6 +333,7 @@ app.get('/api/hackatime', async (req, res) => {
 
 storeRoutes(app, sql)
 orderRoutes(app, sql)
+shipRoutes(app, sql, canSubmit)
 // On Orchard this server also serves the built site
 if (process.env.SERVE_DIST) {
   app.use(express.static('dist', { extensions: ['html'] }))
