@@ -34,6 +34,12 @@ export function GetUser() {
   return [user, setUser];
 }
 
+export function GetAddress(){
+  const [user, setUser] = GetUser();
+  const address = user?.address;
+  return address ? [address.line_1, address.line_2, address.city, address.state, address.postal_code, address.country].filter(Boolean).join(', ') : 'not provided';
+}
+
 export function GetHackatime() {
   const [hackatime, setHackatime] = useState({ connected: false, projects: [] });
 

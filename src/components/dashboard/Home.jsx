@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { API, GetHackatime, GetUser, LOGOUT_HREF } from './Account';
+import { API, GetAddress, GetHackatime, GetUser, LOGOUT_HREF } from './Account';
 import '../../css/FAQ.css'
 import '../../css/Animation.css'
 
@@ -42,6 +42,7 @@ function Home() {
     const [user, setUser] = GetUser();
     const [hackatime, setHackatime] = GetHackatime();
     const [hidden, setHidden] = useState(true);
+    const address = GetAddress();
 
     async function logout() {
         const res = await fetch(LOGOUT_HREF, { method: 'POST' })
@@ -91,11 +92,7 @@ function Home() {
                     
                     <p>Birthday: {hidden ? 'YYYY-MM-DD' : (user.birthday ?? 'not provided')}</p>
                     <p className='wrap-anywhere'>
-                        Address: {hidden ? 'Hidden' : (user.address
-                        ? [user.address.line_1, user.address.line_2, user.address.city,
-                        user.address.state, user.address.postal_code, user.address.country]
-                            .filter(Boolean).join(', ')
-                        : 'not provided')}
+                        Address: {hidden ? 'Hidden' : address}
                     </p>
 
                     <p className='pt-4'>Manage email and address on: <a className='sketchy-underline s'>https://auth.hackclub.com/</a></p>
