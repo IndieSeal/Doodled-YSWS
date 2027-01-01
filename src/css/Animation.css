@@ -23,6 +23,12 @@
     padding: 16px;
 }
 
+.sketchy-border.padded.x{
+    padding: 16px;
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
 .sketchy-border::before{
     content: "";
     position: absolute;

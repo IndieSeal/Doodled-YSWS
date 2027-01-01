@@ -144,7 +144,13 @@ function Prizes() {
     if (name && await send('/api/categories', 'POST', { name })) load();
   }
 
-  if (!store) return <div className='star-background title-fluid'><p>{message || 'Loading…'}</p></div>;
+  if (!store) return (
+    <div className='flex w-full h-full justify-center items-center'>
+    <div className='star-background title-fluid'>
+      <p>{message || 'Loading…'}</p>
+    </div>
+    </div>
+);
 
   const shown = store.items.filter((i) => !category || i.categories.includes(category));
   function shownCount(cat){
@@ -153,17 +159,24 @@ function Prizes() {
   }
 
   return (
-    <div className='flex flex-col gap-4 max-md:items-center'>
-      <h1 className='title-fluid'>Shop</h1>
-      {store.isAdmin && <a href='#orders' className='sketchy-underline s w-fit'>Manage orders</a>}
-      
-      <div className='flex flex-row gap-1'>
-        <p>You have {store.doobloons}</p>
-        <img className='doobloon' src={doobloon}/>
+    <div className='flex flex-col gap-4 max-md:items-center text-fluid'>
+      <div className='flex flex-row w-full justify-between -mb-[64px]'>
+        <h1 className='title-fluid'>Shop</h1>
+        <div className='flex flex-row gap-1 sketchy-border padded x items-center'>
+          <p className='title-fluid'>{store.doobloons}</p>
+          <img className='doobloon xl' src={doobloon}/>
+        </div>
       </div>
+
+      {store.isAdmin && (
+        <div className='flex w-full justify-start'>
+          <a href='#orders' className='sketchy-underline s w-fit'>Manage orders</a>
+        </div>
+        )}
 
       {message && <p role='status'>{message}</p>}
 
+      {/* Draw Categories */}
       <div className='flex flex-wrap gap-4'>
         {[{ id: null, name: 'All' }, ...store.categories].map((c) => (shownCount(c.id) != 0 &&
           <button key={c.id ?? 'all'} type='button' onClick={() => setCategory(c.id)}
@@ -175,6 +188,7 @@ function Prizes() {
       {editing && <ItemForm key={editing.id ?? 'new'} item={editing} categories={store.categories}
         onSave={save} onClose={() => setEditing(null)} />}
 
+      {/* Draw store items */}
       <div className='flex flex-wrap gap-4 max-md:justify-center'>
         {store.isAdmin && (
           <div onClick={() => setEditing({})} className='project flex sketchy-border justify-center items-center' style={{ '--sketch-z': 5 }}>

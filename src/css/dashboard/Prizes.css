@@ -4,3 +4,8 @@
 
     image-rendering: pixelated;
 }
+
+.doobloon.xl{
+    max-width: 96px;
+    max-height: 96px;
+}
