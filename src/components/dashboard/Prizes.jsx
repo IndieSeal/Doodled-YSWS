@@ -4,6 +4,7 @@ import { ImageDrop } from '../Components';
 import '../../css/dashboard/Projects.css';
 import '../../css/dashboard/Prizes.css';
 import '../../css/Hero.css';
+import '../../css/Animation.css';
 import { logo_black, doobloon, ink_waves } from '../../assets/assets';
 
 const field = 'rounded p-2 text-black w-full';
@@ -88,8 +89,8 @@ function ItemForm({ item, categories, onSave, onClose }) {
           ))}
         </div>
         <div className='flex flex-col mt-4 gap-2 md:flex-row w-full'>
-          <button type='button' onClick={onClose} className={`sketchy-border flex-1 ${field}`}>Cancel</button>
-          <button type='submit' className={`sketchy-border flex-1 ${field}`}>{item.id ? 'Update' : 'Create'}</button>
+          <button type='button' onClick={onClose} className={`sketchy-border opposite flex-1 ${field}`}>Cancel</button>
+          <button type='submit' className={`sketchy-border opposite flex-1 ${field}`}>{item.id ? 'Update' : 'Create'}</button>
         </div>
       </div>
     </form>

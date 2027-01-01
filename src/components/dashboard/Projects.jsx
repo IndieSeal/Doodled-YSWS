@@ -89,7 +89,7 @@ function ShipPanel({ project, form, hackatime, onShipped }) {
       {!inReview && unsaved && <p>You have unsaved changes. Press Update before shipping.</p>}
       {!inReview && (
         <button type='button' onClick={ship} disabled={busy || unsaved || missing.length > 0}
-          className={`sketchy-border ${field} disabled:opacity-50`}>{busy ? 'Shipping…' : 'Ship'}</button>
+          className={`sketchy-border opposite ${field} disabled:opacity-50`}>{busy ? 'Shipping…' : 'Ship'}</button>
       )}
       {error && <p>{error}</p>}
     </div>
@@ -229,10 +229,10 @@ export default function Projects() {
           ) : <a href={`${API}/auth/hackatime/login`} className='sketchy-underline s'>Connect Hackatime</a>}
           
           <div className='flex flex-col mt-4 gap-2 md:flex-row w-full'>
-            {editing && <button type="button" onClick={() => edit(null)} className={`sketchy-border flex-1 ${field}`}>Cancel editing</button>}
-            { !editing && ( <button type='button' onClick={closeForm} className={`sketchy-border flex-1 ${field}`}>Cancel</button> )}
+            {editing && <button type="button" onClick={() => edit(null)} className={`sketchy-border opposite flex-1 ${field}`}>Cancel editing</button>}
+            { !editing && ( <button type='button' onClick={closeForm} className={`sketchy-border opposite flex-1 ${field}`}>Cancel</button> )}
           
-            <button type='submit' className={`sketchy-border flex-1 ${field}`}>{ !editing ? 'Create' : 'Update' }</button>
+            <button type='submit' className={`sketchy-border opposite flex-1 ${field}`}>{ !editing ? 'Create' : 'Update' }</button>
           </div>
           
           {error && <p>{error}</p>}
