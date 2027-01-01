@@ -7,18 +7,6 @@ import { DoodleLayer } from './Components'
 function Footer() {
   return (
     <footer className='overflow-clip relative isolate mt-16 md:mt-8 text-white'>
-      <DoodleLayer items={[
-          { src: orph_scared, top: '6%', left: '0%' }
-        ]}/>
-      <div className='flex flex-col items-center w-[90%] md:w-[75%] mx-auto text-black'>
-        <p className='md:absolute self-start md:m-[1.2em]'>psst.. you should totally rsvp</p>
-        
-        <DoodleOverOnView scale={1}>
-          <a target='_blank'>
-            <img className='w-[30em] scale-[1.2] object-contain md:-mb-[1em]' src={rsvp_mountain}/>  
-          </a>
-        </DoodleOverOnView>
-      </div>
       <div className="flex w-full h-[5em] md:h-[12.75em] overflow-hidden">
         <div className="ink-drip rev" style={{'--ink-path': `url(${ink_waves})`}}/>
       </div>
