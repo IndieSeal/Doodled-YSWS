@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { API, GetHackatime, GetUser, LOGOUT_HREF } from './Account';
+import '../../css/FAQ.css'
+import '../../css/Animation.css'
 
 const RESULTS = { approved: 'was approved', changes: 'needs changes', rejected: 'was rejected' };
 
@@ -15,18 +17,20 @@ function Notifications() {
 
     if (!items) return null;
     return (
-        <div className='flex flex-col gap-3 sketchy-border padded wrap-anywhere'>
+        <div className='flex flex-col gap-3 w-full sketchy-border padded wrap-anywhere overflow-y'>
             <b>Notifications</b>
             {items.length === 0 && <p>Nothing yet. Review results show up here.</p>}
             {items.map((n) => (
-                <div key={n.id}>
-                    <p><b>{n.title}</b> {RESULTS[n.status]}</p>
-                    {n.status === 'approved' && (
-                        <p>{(n.seconds / 3600).toFixed(1)} approved hours · +{n.paid} Doobloons</p>
-                    )}
-                    {n.note && <p>Reviewer: {n.note}</p>}
-                    {n.decided_at && <p className='text-gray-500'>{new Date(n.decided_at).toLocaleDateString()}</p>}
-                </div>
+                <details className='question sketchy-border' style={{ '--sketch-bg': 'var(--project)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+                    <summary><b>{n.title}</b> {RESULTS[n.status]}</summary>
+                    <div key={n.id} className='pl-8'>
+                        {n.status === 'approved' && (
+                            <p>{(n.seconds / 3600).toFixed(1)} approved hours · +{n.paid} Doobloons</p>
+                        )}
+                        {n.note && <p>Reviewer: {n.note}</p>}
+                        {n.decided_at && <p className='text-gray-500'>{new Date(n.decided_at).toLocaleDateString()}</p>}
+                    </div>
+                </details>
             ))}
         </div>
     );
@@ -57,24 +61,26 @@ function Home() {
                 <button onClick={logout} className='max-md:hidden sketchy-border padded'>Log out</button>
             </div>
 
-            <Notifications/>
-
-            <div className='flex flex-col w-fill gap-2'>
-                <div className='flex flex-col sketchy-border padded md:max-w-[50%]'>
-                    <b>Information</b>
-                    <p>Name: {user.name}</p>
-                    <p>Email: {user.email}</p>
-                    <p>Status: {user.verification_status}</p>
-                    
-                    <p> </p>
-                    <div className='flex flex-row justify-between'>
-                        <p>Hackatime: {hackatime.connected ? 'connected' : 'disconnected'}</p>
-                        { !hackatime.connected && <a className='sketchy-underline s' href={`${API}/auth/hackatime/login`}>Connect Hackatime</a> }
+            <div className='flex flex-col w-full gap-2'>
+                <div className='flex flex-col md:flex-row w-full gap-2'>
+                    <div className='flex flex-col sketchy-border padded flex-1'>
+                        <b>Information</b>
+                        <p>Name: {user.name}</p>
+                        <p>Email: {user.email}</p>
+                        <p>Status: {user.verification_status}</p>
+                        
+                        <div className='flex flex-row justify-between'>
+                            <p>Hackatime: {hackatime.connected ? 'connected' : 'disconnected'}</p>
+                            { !hackatime.connected && <a className='sketchy-underline s' href={`${API}/auth/hackatime/login`}>Connect Hackatime</a> }
+                        </div>
+                    </div>
+                    <div className='flex flex-1'>
+                        <Notifications/>
                     </div>
                 </div>
 
-                <div className='flex flex-col sketchy-border padded md:max-w-fill'>
-                    <div className='flex flex-row justify-between w-fill'>
+                <div className='flex flex-col sketchy-border padded md:max-w-full'>
+                    <div className='flex flex-row justify-between w-full'>
                         <b>Personal Information</b>
                         <button type='button' onClick={() => setHidden(!hidden)} className='sketchy-underline s'>
                             {hidden ? 'Show' : 'Hide'}

@@ -15,7 +15,7 @@
     transition: 0.15s ease;
 }
 
-@media (any-hover: hover) and (any-pointer: fine) {
+@media (hover: hover) and (pointer: fine) {
     .question:not([open]):hover {
         transform: translateX(16px);
     }
