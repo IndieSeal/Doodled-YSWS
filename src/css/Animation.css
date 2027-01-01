@@ -15,19 +15,19 @@
 }
 
 .sketchy-white.sketchy-border{
-    --sketch-bg: white;
+    --sketch-bg: var(--white);
     --sketch-z: -999;
 }
 
 a.sketchy-border,
 button.sketchy-border{
+    --sketch-z: -999;
     transition: 0.5s ease-in-out;
 }
 
 a.sketchy-border:hover,
 button.sketchy-border:hover{
     --sketch-bg: white;
-    --sketch-z: -999;
     color: black;
 }
 

@@ -2,7 +2,7 @@
     width: min(400px, 100%);
     min-height: 300px;
 
-    background-color: white;
+    background-color: var(--white);
     border-radius: 32px;
 
     transition: 0.7s ease-in-out;
@@ -28,7 +28,7 @@
     width: min(400px, 100%);
     min-height: 200px;
 
-    background-color: white;
+    background-color: var(--white);
     border-radius: 32px;
 }
 
@@ -69,7 +69,7 @@
 }
 
 fieldset {
-  background-color: white;
+  background-color: var(--white);
 
   max-height: 200px;
   overflow-y: auto;
