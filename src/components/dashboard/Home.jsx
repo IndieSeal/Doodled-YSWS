@@ -60,7 +60,7 @@ function Home() {
                     { user.avatar && <img src={user.avatar} className='profile'/> }
                     <h1 className='min-w-0 wrap-anywhere'>Hi, {user.username}!</h1>
                 </div>
-                <button onClick={logout} className='max-md:hidden sketchy-border padded'>Log out</button>
+                <button onClick={logout} className='max-md:hidden sketchy-border opposite padded'>Log out</button>
             </div>
 
             <div className='flex flex-col w-full gap-2'>

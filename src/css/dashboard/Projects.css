@@ -4,6 +4,23 @@
 
     background-color: white;
     border-radius: 32px;
+
+    transition: 0.7s ease-in-out;
+}
+
+.project:hover:not(:focus){
+    background-color: rgb(245, 245, 245);
+    transform: scale(1.025) rotate(2deg);
+}
+
+.project:focus {
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.1); }
+  100% { transform: scale(1); }
 }
 
 .prize{

@@ -162,12 +162,13 @@ function Prizes() {
     <div className='flex flex-col gap-4 max-md:items-center text-fluid'>
       <div className='flex flex-row w-full justify-between -mb-[64px]'>
         <h1 className='title-fluid'>Shop</h1>
-        <div className='flex flex-row gap-1 sketchy-border padded x items-center'>
+        <div className='flex flex-row gap-1 sketchy-border padded x items-center' style={{ '--sketch-bg': 'white' }}>
           <p className='title-fluid'>{store.doobloons}</p>
           <img className='doobloon xl' src={doobloon}/>
         </div>
       </div>
 
+      { /* Make it a different button to see YOUR orders and their state */}
       {store.isAdmin && (
         <div className='flex w-full justify-start'>
           <a href='#orders' className='sketchy-underline s w-fit'>Manage orders</a>
