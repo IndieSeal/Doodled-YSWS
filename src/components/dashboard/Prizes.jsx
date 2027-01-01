@@ -48,7 +48,7 @@ function StoreCard({ item, doobloons, onBuy, onEdit }) {
 
 function ItemForm({ item, categories, onSave, onClose }) {
   const [image, setImage] = useState(item.image_url || '');
-  const [price, setPrice] = useState(0);
+  const [price, setPrice] = useState(item.price ?? 0);
 
   function setPriceValue(e){
     setPrice(e.target.value)
