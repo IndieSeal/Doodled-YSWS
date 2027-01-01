@@ -17,21 +17,23 @@ function Notifications() {
 
     if (!items) return null;
     return (
-        <div className='flex flex-col gap-3 w-full sketchy-border padded wrap-anywhere overflow-y'>
+        <div className='flex flex-col gap-3 w-full wrap-anywhere max-h-50'>
             <b>Notifications</b>
-            {items.length === 0 && <p>Nothing yet. Review results show up here.</p>}
-            {items.map((n) => (
-                <details className='question sketchy-border' style={{ '--sketch-bg': 'var(--project)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
-                    <summary><b>{n.title}</b> {RESULTS[n.status]}</summary>
-                    <div key={n.id} className='pl-8'>
-                        {n.status === 'approved' && (
-                            <p>{(n.seconds / 3600).toFixed(1)} approved hours · +{n.paid} Doobloons</p>
-                        )}
-                        {n.note && <p>Reviewer: {n.note}</p>}
-                        {n.decided_at && <p className='text-gray-500'>{new Date(n.decided_at).toLocaleDateString()}</p>}
-                    </div>
-                </details>
-            ))}
+            <div className='flex flex-col gap-3 overflow-y-auto p-2'>
+                {items.length === 0 && <p>Nothing yet. Review results show up here.</p>}
+                {items.map((n) => (
+                    <details className='question sketchy-border' style={{ '--sketch-bg': 'var(--project)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+                        <summary><b>{n.title}</b> {RESULTS[n.status]}</summary>
+                        <div key={n.id} className='pl-8'>
+                            {n.status === 'approved' && (
+                                <p>{(n.seconds / 3600).toFixed(1)} approved hours · +{n.paid} Doobloons</p>
+                            )}
+                            {n.note && <p>Reviewer: {n.note}</p>}
+                            {n.decided_at && <p className='text-gray-500'>{new Date(n.decided_at).toLocaleDateString()}</p>}
+                        </div>
+                    </details>
+                ))}
+            </div>
         </div>
     );
 }
@@ -74,7 +76,7 @@ function Home() {
                             { !hackatime.connected && <a className='sketchy-underline s' href={`${API}/auth/hackatime/login`}>Connect Hackatime</a> }
                         </div>
                     </div>
-                    <div className='flex flex-1'>
+                    <div className='sketchy-border padded flex flex-1'>
                         <Notifications/>
                     </div>
                 </div>
