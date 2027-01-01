@@ -60,12 +60,12 @@ function Home() {
                     { user.avatar && <img src={user.avatar} className='profile'/> }
                     <h1 className='min-w-0 wrap-anywhere'>Hi, {user.username}!</h1>
                 </div>
-                <button onClick={logout} className='max-md:hidden sketchy-border opposite padded'>Log out</button>
+                <button onClick={logout} className='max-md:hidden sketchy-white sketchy-border opposite padded'>Log out</button>
             </div>
 
             <div className='flex flex-col w-full gap-2'>
                 <div className='flex flex-col md:flex-row w-full gap-2'>
-                    <div className='flex flex-col sketchy-border padded flex-1'>
+                    <div className='flex flex-col sketchy-white sketchy-border padded flex-1'>
                         <b>Information</b>
                         <p>Name: {user.name}</p>
                         <p>Email: {user.email}</p>
@@ -76,12 +76,12 @@ function Home() {
                             { !hackatime.connected && <a className='sketchy-underline s' href={`${API}/auth/hackatime/login`}>Connect Hackatime</a> }
                         </div>
                     </div>
-                    <div className='sketchy-border padded flex flex-1'>
+                    <div className='sketchy-white sketchy-border padded flex flex-1'>
                         <Notifications/>
                     </div>
                 </div>
 
-                <div className='flex flex-col sketchy-border padded md:max-w-full'>
+                <div className='flex flex-col sketchy-white sketchy-border padded md:max-w-full'>
                     <div className='flex flex-row justify-between w-full'>
                         <b>Personal Information</b>
                         <button type='button' onClick={() => setHidden(!hidden)} className='sketchy-underline s'>
@@ -103,7 +103,7 @@ function Home() {
             </div>
             
 
-            <button onClick={logout} className='md:hidden sketchy-border padded'>Log out</button>
+            <button onClick={logout} className='md:hidden sketchy-white sketchy-border padded'>Log out</button>
         </div>
   );
 }
