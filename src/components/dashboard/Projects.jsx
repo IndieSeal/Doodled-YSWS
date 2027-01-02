@@ -17,9 +17,10 @@ function trackedHours(names, hackatimeProjects) {
 
 export function ProjectCard({ project, children, onClick, tracked }) {
   const Tag = onClick ? 'div' : 'a';
+  const Class = onClick ? '' : 'common';
   const props = onClick ? { onClick } : { href: project.demo_url, target: '_blank' };
   return (
-    <Tag className='text-s-fluid project sketchy-border' style={{ '--sketch-z': 5 }} {...props}>
+    <Tag className={`text-s-fluid project sketchy-border ${Class}`} {...props}>
       <img src={project.image_url || logo_black} />
       <div className='p-3 flex-1'>
         <div className='flex flex-row w-full justify-between gap-2'>
@@ -141,7 +142,6 @@ export default function Projects() {
     return res.ok ? data : null;
   }
 
-
   async function submit(e) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -175,21 +175,12 @@ export default function Projects() {
     if (updated) setProjects((list) => list.map((p) => p.id === id ? { ...p, ...updated } : p));
   }
 
-  // State, not the element's style: the form is rebuilt when you switch project
   function openForm(){
     setFormOpen(true);
   }
   function closeForm(){
     setFormOpen(false);
   }
-
-  // Maybe show how the card would look once its published?
-  /*function getFormInformation(){
-    e.preventDefault();
-    const form = e.currentTarget;
-    const values = Object.fromEntries(new FormData(form));
-    values.image_url = image;
-  }*/
 
   return (
     <div className='flex flex-col max-md:justify-center'>
