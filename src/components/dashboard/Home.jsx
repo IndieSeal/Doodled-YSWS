@@ -55,7 +55,7 @@ function Home() {
 
     if (!user) return null;
     return (
-        <div className='flex flex-col w-full gap-8 text-fluid'>
+        <div className='flex flex-col w-full gap-8 text-fluid min-h-full'>
             <div className='flex flex-row items-center md:justify-between title-fluid w-full'>
                 <div className='flex flex-row items-center gap-4'>
                     { user.avatar && (
@@ -105,6 +105,10 @@ function Home() {
             
 
             <button onClick={logout} className='md:hidden sketchy-white sketchy-border padded'>Log out</button>
+
+            <footer className='stick-bottom text-fluid'>
+                <p>Join us on <a href='https://hackclub.enterprise.slack.com/archives/C0CEBC5EWD9' className='sketchy-underline s'>Slack</a>!</p>
+            </footer>
         </div>
   );
 }
