@@ -122,6 +122,7 @@ export default function Projects() {
   const [hackatime, setHackatime] = GetHackatime();
   // Community needs a demo to link to, and only saved projects can be shared
   const hasDemo = Boolean((typed?.demo_url ?? editing?.demo_url)?.trim());
+  const optionalOnCreate = !editing ? '(optional)' : '';
 
   function edit(project) {
     if(project != null) openForm();
@@ -207,19 +208,19 @@ export default function Projects() {
           </div>
           <div className='flex flex-col gap-2 md:flex-row w-full'>
             <div className='sketchy-border bg-white flex-1'>
-                <input name="code_url" defaultValue={editing?.code_url} type="url" placeholder={`Repository link ${!editing ? '(optional)' : ''}`} className={field} />
+                <input name="code_url" defaultValue={editing?.code_url} type="url" placeholder={`Repository link ${optionalOnCreate}`} className={field} />
             </div>
             <div className='sketchy-border bg-white flex-1'>
-                <input name="demo_url" defaultValue={editing?.demo_url} type="url" placeholder={`Demo link ${!editing ? '(optional)' : ''}`} className={field} />
+                <input name="demo_url" defaultValue={editing?.demo_url} type="url" placeholder={`Demo link ${optionalOnCreate}`} className={field} />
             </div>
           </div>
           {hackatime.connected ? (
             <div className='relative open:z-10'>
-              <div className='invisible'>Hackatime Projects</div>
+              <div className='invisible'>Hackatime Projects {optionalOnCreate}</div>
 
               <details className='question sketchy-border absolute! inset-x-0 top-0 open:z-10'
                 style={{ '--sketch-bg': 'white', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
-                <summary>Hackatime Projects</summary>
+                <summary>Hackatime Projects {optionalOnCreate}</summary>
                 <fieldset className='pl-6'>
                   {hackatime.projects.map((h) => (
                   <label key={h.name} className='block'>
