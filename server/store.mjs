@@ -64,12 +64,30 @@ export function storeRoutes(app, sql) {
     res.status(201).json(row)
   })
 
+  app.delete('/api/store/:id', async (req, res) => {
+    if (!await isAdmin(req.user.id)) return res.status(403).json({ error: 'Admins only' })
+    const id = Number(req.params.id) || 0
+    // Waiting orders still need the item's link to be fulfilled
+    const [waiting] = await sql`SELECT id FROM orders WHERE item_id = ${id} AND status = 'pending' LIMIT 1`
+    if (waiting) return res.status(409).json({ error: 'Fulfill or refund its pending orders first' })
+    await sql`DELETE FROM items WHERE id = ${id}`
+    res.json({ ok: true })
+  })
+
+  // Items in the category stay, they just lose the label
+  app.delete('/api/categories/:id', async (req, res) => {
+    if (!await isAdmin(req.user.id)) return res.status(403).json({ error: 'Admins only' })
+    await sql`DELETE FROM categories WHERE id = ${Number(req.params.id) || 0}`
+    res.json({ ok: true })
+  })
+
   app.post('/api/store/:id/buy', async (req, res) => {
     // The price comes from the database, never from the browser
     const [item] = await sql`SELECT id, name, price FROM items WHERE id = ${Number(req.params.id) || 0}`
     if (!item) return res.status(404).json({ error: 'Item not found' })
 
     const left = await sql.begin(async (tx) => {
+      await tx`SELECT set_config('doodled.reason', ${`Bought ${item.name}`}, true)`
       // Check and subtract in one step, so double clicks can't overspend
       const [user] = await tx`UPDATE users SET doobloons = doobloons - ${item.price}
         WHERE id = ${req.user.id} AND doobloons >= ${item.price} RETURNING doobloons`

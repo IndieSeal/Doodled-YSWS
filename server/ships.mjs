@@ -59,6 +59,8 @@ export function ariWebhook(app, sql) {
       const [user] = await tx`SELECT doobloons FROM users WHERE id = ${ship.user_id} FOR UPDATE`
       // A reverted approval takes the Doobloons back, but never below zero
       const balance = Math.max(user.doobloons + target - ship.paid, 0)
+      const [project] = await tx`SELECT title FROM projects WHERE id = ${ship.project_id}`
+      await tx`SELECT set_config('doodled.reason', ${`Review ${status}: ${project.title}`}, true)`
       await tx`UPDATE users SET doobloons = ${balance} WHERE id = ${ship.user_id}`
       await tx`UPDATE ships SET status = ${status}, ari_id = ${String(data.id)}, seconds = ${seconds},
         paid = ${ship.paid + balance - user.doobloons},
@@ -74,6 +76,27 @@ export function ariWebhook(app, sql) {
   })
 }
 
+// Every request to Ari is signed with the ingest secret
+function sendToAri(path, body) {
+  const ts = Math.floor(Date.now() / 1000)
+  const signature = crypto.createHmac('sha256', process.env.ARI_INGEST_SECRET)
+    .update(`${ts}.${body}`).digest('hex')
+  return fetch(`${process.env.ARI_INGEST_URL}${path}`, {
+    method: 'POST', body, signal: AbortSignal.timeout(15000),
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Ari-Timestamp': String(ts), 'X-Ari-Signature': signature,
+    },
+  }).then(async (r) => ({ ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) }))
+    .catch((err) => ({ ok: false, status: 0, data: { error: err.message } }))
+}
+
+export function sendToAriWithdraw(projectId) {
+  return sendToAri('/withdraw', JSON.stringify({ external_id: `doodled-${projectId}` }))
+}
+
+export { OPEN }
+
 export function shipRoutes(app, sql, canSubmit) {
   // Review results for the Home page
   app.get('/api/notifications', async (req, res) => {
@@ -84,6 +107,23 @@ export function shipRoutes(app, sql, canSubmit) {
       WHERE ships.user_id = ${req.user.id}
         AND ships.status IN ('approved', 'changes', 'rejected')
       ORDER BY ships.decided_at DESC NULLS LAST, ships.id DESC LIMIT 10`)
+  })
+
+  // Only projects that were never shipped can be deleted
+  app.delete('/api/projects/:id', async (req, res) => {
+    const result = await sql.begin(async (tx) => {
+      // Locking the project stops it being shipped while it is deleted
+      const [project] = await tx`SELECT id FROM projects
+        WHERE id = ${Number(req.params.id) || 0} AND user_id = ${req.user.id} FOR UPDATE`
+      if (!project) return 404
+      const [ship] = await tx`SELECT id FROM ships WHERE project_id = ${project.id} LIMIT 1`
+      if (ship) return 409
+      await tx`DELETE FROM projects WHERE id = ${project.id}`
+      return 200
+    })
+    if (result === 404) return res.status(404).json({ error: 'Not found' })
+    if (result === 409) return res.status(409).json({ error: 'Shipped projects cannot be deleted' })
+    res.json({ ok: true })
   })
 
   app.post('/api/projects/:id/ship', async (req, res) => {
@@ -160,18 +200,7 @@ export function shipRoutes(app, sql, canSubmit) {
         ...(me?.id && { hackatime_id: String(me.id) }),
       },
     })
-    const ts = Math.floor(Date.now() / 1000)
-    const signature = crypto.createHmac('sha256', process.env.ARI_INGEST_SECRET)
-      .update(`${ts}.${body}`).digest('hex')
-
-    const sent = await fetch(process.env.ARI_INGEST_URL, {
-      method: 'POST', body, signal: AbortSignal.timeout(15000),
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Ari-Timestamp': String(ts), 'X-Ari-Signature': signature,
-      },
-    }).then(async (r) => ({ ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) }))
-      .catch((err) => ({ ok: false, status: 0, data: { error: err.message } }))
+    const sent = await sendToAri('', body)
 
     // 409 with an id means Ari already holds this ship, so keep our record of it
     if (!sent.ok && !(sent.status === 409 && sent.data.id)) {

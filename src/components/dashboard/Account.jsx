@@ -5,6 +5,8 @@ import Projects from './Projects'
 import Community from './Community'
 import Prizes from './Prizes'
 import Orders from './Orders'
+import MyOrders from './MyOrders'
+import Users from './Users'
 
 import { DoodleLayerRandomly } from '../Components';
 import { astronaut_gravity, axolotl, bullet_star, dead_fish, dino_nuggie, duck, enjoying_gravity, fat_seal, meteor, orph_bake1, orph_scared, silly_cat, snake_revolver, vampire, vampire_f } from '../../assets/assets';
@@ -84,6 +86,8 @@ export default function Account() {
         { page === '#community' && <Community></Community> }
         { page === '#prizes' && <Prizes></Prizes> }
         { page === '#orders' && <Orders/> }
+        { page === '#my-orders' && <MyOrders/> }
+        { page === '#users' && <Users/> }
       </main>
     </div>
   );

@@ -46,6 +46,7 @@ function EmptyProjectCard({onClick}) {
 const STATUS = {
   pending: 'In review', requeued: 'In review', approved: 'Approved',
   changes: 'Changes requested', rejected: 'Rejected', reverted: 'Review undone',
+  withdrawn: 'Withdrawn',
 };
 
 function ShipPanel({ project, form, hackatime, onShipped }) {
@@ -161,6 +162,13 @@ export default function Projects() {
     edit(null);
   }
 
+  async function remove(project) {
+    if (!window.confirm(`Delete ${project.title}? You can't undo this.`)) return;
+    if (!await send(`/api/projects/${project.id}`, 'DELETE')) return;
+    setProjects((list) => list.filter((p) => p.id !== project.id));
+    edit(null);
+  }
+
   async function toggle(id, shared) {
     const updated = await send(`/api/projects/${id}`, 'PATCH', { shared });
     if (updated) setProjects((list) => list.map((p) => p.id === id ? { ...p, ...updated } : p));
@@ -242,6 +250,8 @@ export default function Projects() {
             setEditing({ ...editing, ...ship });
             setProjects((list) => list.map((p) => p.id === editing.id ? { ...p, ...ship } : p));
           }} />}
+          {editing && !editing.ship_status && <button type='button' onClick={() => remove(editing)}
+            className='sketchy-underline s self-center'>Delete project</button>}
         </div>
       </form>
 

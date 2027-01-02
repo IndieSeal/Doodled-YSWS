@@ -7,6 +7,12 @@ export function orderRoutes(app, sql) {
     next()
   }
 
+  app.get('/api/my-orders', async (req, res) => {
+    res.set('Cache-Control', 'no-store')
+    res.json(await sql`SELECT id, item_name, price, status, created_at FROM orders
+      WHERE user_id = ${req.user.id} ORDER BY created_at DESC`)
+  })
+
   app.get('/api/orders', adminOnly, async (req, res) => {
     res.set('Cache-Control', 'no-store')
     res.json(await sql`
@@ -31,8 +37,10 @@ export function orderRoutes(app, sql) {
       // Changing the status first means an order can only be refunded once
       const [order] = await tx`UPDATE orders SET status = 'refunded'
         WHERE id = ${Number(req.params.id) || 0} AND status <> 'refunded'
-        RETURNING user_id, price`
+        RETURNING user_id, price, item_name`
       if (!order) return false
+      await tx`SELECT set_config('doodled.reason', ${`Refund: ${order.item_name}`}, true),
+        set_config('doodled.admin', ${String(req.user.id)}, true)`
       await tx`UPDATE users SET doobloons = doobloons + ${order.price} WHERE id = ${order.user_id}`
       return true
     })

@@ -9,7 +9,7 @@ import { logo_black, doobloon, ink_waves } from '../../assets/assets';
 
 const field = 'rounded p-2 text-black w-full';
 
-function StoreCard({ item, doobloons, onBuy, onEdit }) {
+function StoreCard({ item, doobloons, onBuy, onEdit, onDelete }) {
   const missing = item.price - doobloons;
   return (
     <div className='prize sketchy-border flex flex-col' style={{ '--sketch-z': 5 }}>
@@ -40,7 +40,12 @@ function StoreCard({ item, doobloons, onBuy, onEdit }) {
           className={`text-white sketchy-border ${field} disabled:opacity-50`} style={{ '--sketch-color': 'white'}}>
           {missing > 0 ? `Need ${missing} more` : 'Buy'}
         </button>
-        {onEdit && <button type='button' onClick={() => onEdit(item)}>Edit</button>}
+        {onEdit && (
+          <div className='flex justify-center gap-6'>
+            <button type='button' onClick={() => onEdit(item)}>Edit</button>
+            <button type='button' onClick={() => onDelete(item)}>Delete</button>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -140,6 +145,20 @@ function Prizes() {
     load();
   }
 
+  async function remove(item) {
+    if (!window.confirm(`Delete ${item.name} from the shop?`)) return;
+    if (await send(`/api/store/${item.id}`, 'DELETE')) load();
+  }
+
+  async function removeCategory() {
+    const current = store.categories.find((c) => c.id === category);
+    if (!window.confirm(`Delete the category ${current.name}? Its items stay in the shop.`)) return;
+    if (await send(`/api/categories/${category}`, 'DELETE')) {
+      setCategory(null);
+      load();
+    }
+  }
+
   async function addCategory() {
     const name = window.prompt('New category name')?.trim();
     if (name && await send('/api/categories', 'POST', { name })) load();
@@ -169,22 +188,22 @@ function Prizes() {
         </div>
       </div>
 
-      { /* Make it a different button to see YOUR orders and their state */}
-      {store.isAdmin && (
-        <div className='flex w-full justify-start'>
-          <a href='#orders' className='sketchy-underline s w-fit'>Manage orders</a>
-        </div>
-        )}
+      <div className='flex w-full justify-start flex-wrap gap-8'>
+        <a href='#my-orders' className='sketchy-underline s w-fit'>My orders</a>
+        {store.isAdmin && <a href='#orders' className='sketchy-underline s w-fit'>Manage orders</a>}
+        {store.isAdmin && <a href='#users' className='sketchy-underline s w-fit'>Manage users</a>}
+      </div>
 
       {message && <p role='status'>{message}</p>}
 
       {/* Draw Categories */}
       <div className='flex flex-wrap gap-4'>
-        {[{ id: null, name: 'All' }, ...store.categories].map((c) => (shownCount(c.id) != 0 &&
+        {[{ id: null, name: 'All' }, ...store.categories].map((c) => ((store.isAdmin || shownCount(c.id) != 0) &&
           <button key={c.id ?? 'all'} type='button' onClick={() => setCategory(c.id)}
             className={category === c.id ? 'sketchy-underline s' : ''}>{c.name}</button>
         ))}
         {store.isAdmin && <button type='button' onClick={addCategory}>+ Category</button>}
+        {store.isAdmin && category && <button type='button' onClick={removeCategory}>Delete category</button>}
       </div>
 
       {editing && <ItemForm key={editing.id ?? 'new'} item={editing} categories={store.categories}
@@ -199,7 +218,7 @@ function Prizes() {
         )}
         {shown.map((i) => (
           <StoreCard key={i.id} item={i} doobloons={store.doobloons} onBuy={buy}
-            onEdit={store.isAdmin ? setEditing : null} />
+            onEdit={store.isAdmin ? setEditing : null} onDelete={remove} />
         ))}
       </div>
     </div>

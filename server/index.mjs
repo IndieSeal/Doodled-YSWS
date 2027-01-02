@@ -6,6 +6,7 @@ import postgres from 'postgres'
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3'
 import { storeRoutes } from './store.mjs'
 import { orderRoutes } from './orders.mjs'
+import { adminRoutes } from './admin.mjs'
 import { ariWebhook, shipRoutes } from './ships.mjs'
 const sql = postgres(process.env.DATABASE_URL)
 
@@ -367,6 +368,7 @@ app.get('/api/hackatime', async (req, res) => {
 
 storeRoutes(app, sql)
 orderRoutes(app, sql)
+adminRoutes(app, sql)
 shipRoutes(app, sql, canSubmit)
 // On Orchard this server also serves the built site
 if (process.env.SERVE_DIST) {
