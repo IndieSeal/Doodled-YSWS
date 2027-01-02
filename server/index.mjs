@@ -53,6 +53,28 @@ async function cachedProfile(slackId) {
   return profile
 }
 
+export async function inviteToChannels(slackId) {
+  if (!slackId) return
+  const channels = ['C0CEBC5EWD9', 'C0D1EB7SMBP', 'C0CUH63MZ3M'] // channels where users are added
+  for (const channel of channels) {
+    try {
+      const res = await fetch('https://slack.com/api/conversations.invite', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${process.env.SLACK_BOT_TOKEN}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ channel, users: slackId }),
+        signal: AbortSignal.timeout(5000),
+      })
+      const data = await res.json()
+      if (!data.ok && data.error !== 'already_in_channel') console.error(channel, data.error)
+    } catch (err) {
+      console.error(channel, err.message)
+    }
+  }
+}
+
 // 1. Send the user to Hack Club
 app.get('/auth/login', (req, res) => {
   const state = crypto.randomUUID()
@@ -113,7 +135,7 @@ app.get('/auth/callback', async (req, res) => {
       email = EXCLUDED.email,
       slack_id = EXCLUDED.slack_id,
       verification_status = EXCLUDED.verification_status
-    RETURNING id
+    RETURNING id, (xmax = 0) AS is_new
   `
 
   const address = identity.addresses?.find((a) => a.primary) ?? identity.addresses?.[0]
@@ -131,6 +153,8 @@ app.get('/auth/callback', async (req, res) => {
     httpOnly: true, secure: true, sameSite: 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000,
   })
+
+  if (user.is_new) inviteToChannels(identity.slack_id)
   res.redirect(process.env.FRONTEND_URL)
 })
 
@@ -182,6 +206,12 @@ app.use('/api', async (req, res, next) => {
   req.user = await sessionUser(req)
   if (!req.user) return res.status(401).json({ error: 'Please sign in' })
   next()
+})
+
+app.post('/api/slack/invite', async (req, res) => {
+  const [user] = await sql`SELECT slack_id FROM users WHERE id = ${req.user.id}`
+  await inviteToChannels(user.slack_id)
+  res.json({ ok: true })
 })
 
 const TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp']

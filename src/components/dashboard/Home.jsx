@@ -44,6 +44,11 @@ function Home() {
     const [hidden, setHidden] = useState(true);
     const address = GetAddress();
 
+    const joinChannels = async () => {
+        const res = await fetch('/api/slack/invite', { method: 'POST' })
+        if (!res.ok) console.error('Invite failed', res.status)
+    }
+
     async function logout() {
         const res = await fetch(LOGOUT_HREF, { method: 'POST' })
         if (res.ok) setUser(null)
@@ -107,7 +112,7 @@ function Home() {
             <button onClick={logout} className='md:hidden sketchy-white sketchy-border padded'>Log out</button>
 
             <footer className='stick-bottom text-fluid'>
-                <p>Join us on <a href='https://hackclub.enterprise.slack.com/archives/C0CEBC5EWD9' className='sketchy-underline s'>Slack</a>!</p>
+                <p>Join us on <a onClick={joinChannels} href='https://hackclub.enterprise.slack.com/archives/C0CEBC5EWD9' className='sketchy-underline s'>Slack</a>!</p>
             </footer>
         </div>
   );
