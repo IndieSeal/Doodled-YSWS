@@ -321,7 +321,9 @@ app.get('/api/community', async (req, res) => {
            split_part(users.name, ' ', 1) AS author,
            users.username
     FROM projects JOIN users ON users.id = projects.user_id
-    WHERE shared AND demo_url <> '' ORDER BY projects.created_at DESC`)
+    WHERE shared AND demo_url <> ''
+      AND EXISTS (SELECT 1 FROM ships WHERE project_id = projects.id)
+    ORDER BY projects.created_at DESC`)
 })
 
 const HT = 'https://hackatime.hackclub.com'

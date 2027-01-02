@@ -13,6 +13,12 @@ function Notifications() {
             .catch(() => setItems([]));
     }, []);
 
+    function markRead(n) {
+        if (n.read) return;
+        setItems((list) => list.map((x) => x.key === n.key ? { ...x, read: true } : x));
+        fetch(`${API}/api/notifications/${n.key}/read`, { method: 'PUT' });
+    }
+
     if (!items) return null;
     return (
         <div className='flex flex-col gap-3 w-full wrap-anywhere max-h-70'>
@@ -21,7 +27,10 @@ function Notifications() {
                 {items.length === 0 && <p>Nothing yet. Reviews, orders and Doobloon changes show up here.</p>}
                 {items.map((n) => (
                     <details key={n.key} className='question sketchy-border' style={{ '--sketch-bg': 'var(--project)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
-                        <summary><b>{n.title}</b> {n.summary}</summary>
+                        <summary onClick={() => markRead(n)}>
+                            {!n.read && <span className='text-red-500'>● </span>}
+                            <b>{n.title}</b> {n.summary}
+                        </summary>
                         <div className='pl-8'>
                             {n.lines.map((line) => <p key={line}>{line}</p>)}
                             {n.date && <p className='text-gray-500'>{new Date(n.date).toLocaleDateString()}</p>}

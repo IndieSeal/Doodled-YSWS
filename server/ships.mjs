@@ -120,7 +120,7 @@ export function shipRoutes(app, sql, canSubmit) {
     const amounts = { pending: '-', fulfilled: '', refunded: '+' }
     const items = [
       ...ships.map((s) => ({
-        key: `ship-${s.id}`, title: s.title, summary: results[s.status], date: s.date,
+        key: `ship-${s.id}-${s.status}-${s.date?.getTime()}`, title: s.title, summary: results[s.status], date: s.date,
         lines: [
           s.status === 'approved' &&
             `${(s.seconds / 3600).toFixed(1)} approved hours · +${s.paid} Doobloons`,
@@ -128,7 +128,7 @@ export function shipRoutes(app, sql, canSubmit) {
         ].filter(Boolean),
       })),
       ...orders.map((o) => ({
-        key: `order-${o.id}`, title: o.item_name, summary: states[o.status] ?? o.status,
+        key: `order-${o.id}-${o.status}`, title: o.item_name, summary: states[o.status] ?? o.status,
         date: o.date, lines: [`${amounts[o.status] ?? ''}${o.price} Doobloons`],
       })),
       ...edits.map((e) => ({
@@ -137,7 +137,15 @@ export function shipRoutes(app, sql, canSubmit) {
       })),
     ]
     items.sort((a, b) => (b.date ?? 0) - (a.date ?? 0))
-    res.json(items.slice(0, 20))
+    const reads = await sql`SELECT key FROM notification_reads WHERE user_id = ${req.user.id}`
+    const read = new Set(reads.map((r) => r.key))
+    res.json(items.slice(0, 20).map((n) => ({ ...n, read: read.has(n.key) })))
+  })
+
+  app.put('/api/notifications/:key/read', async (req, res) => {
+    await sql`INSERT INTO notification_reads (user_id, key)
+      VALUES (${req.user.id}, ${req.params.key}) ON CONFLICT DO NOTHING`
+    res.json({ ok: true })
   })
 
   // Only projects that were never shipped can be deleted
