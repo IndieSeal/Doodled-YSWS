@@ -40,7 +40,7 @@ form.new-project{
 div.new-project{
     background-color: white;
 
-    width: 800px;
+    width: min(800px, 100%);
 
     padding: 50px;
     margin: auto;
@@ -109,6 +109,13 @@ div.new-project{
 }
 
 @media (max-width: 768px) {
+    form.new-project {
+        justify-content: flex-start;
+    }
+    div.new-project {
+        margin-block: 0;
+    }
+
     .dashboard {
         flex-direction: column;
     }

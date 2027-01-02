@@ -216,7 +216,7 @@ export default function Projects() {
           </div>
           {hackatime.connected ? (
             <div className='relative open:z-10'>
-              <div className='invisible'>Hackatime Projects {optionalOnCreate}</div>
+              <div className='invisible px-6'>Hackatime Projects {optionalOnCreate}</div>
 
               <details className='question sketchy-border absolute! inset-x-0 top-0 open:z-10'
                 style={{ '--sketch-bg': 'white', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
