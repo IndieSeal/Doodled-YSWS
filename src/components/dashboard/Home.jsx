@@ -17,7 +17,7 @@ function Notifications() {
     return (
         <div className='flex flex-col gap-3 w-full wrap-anywhere max-h-70'>
             <b>Notifications</b>
-            <div className='flex flex-col gap-3 overflow-y-auto p-2'>
+            <div className='flex flex-col gap-3 overflow-y-auto overflow-x-hidden p-2'>
                 {items.length === 0 && <p>Nothing yet. Reviews, orders and Doobloon changes show up here.</p>}
                 {items.map((n) => (
                     <details key={n.key} className='question sketchy-border' style={{ '--sketch-bg': 'var(--project)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
