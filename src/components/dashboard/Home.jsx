@@ -17,7 +17,7 @@ function Notifications() {
 
     if (!items) return null;
     return (
-        <div className='flex flex-col gap-3 w-full wrap-anywhere max-h-50'>
+        <div className='flex flex-col gap-3 w-full wrap-anywhere max-h-70'>
             <b>Notifications</b>
             <div className='flex flex-col gap-3 overflow-y-auto p-2'>
                 {items.length === 0 && <p>Nothing yet. Review results show up here.</p>}
@@ -28,7 +28,7 @@ function Notifications() {
                             {n.status === 'approved' && (
                                 <p>{(n.seconds / 3600).toFixed(1)} approved hours · +{n.paid} Doobloons</p>
                             )}
-                            {n.note && <p>Reviewer: {n.note}</p>}
+                            {n.note && <p><b>Reviewer:</b> {n.note}</p>}
                             {n.decided_at && <p className='text-gray-500'>{new Date(n.decided_at).toLocaleDateString()}</p>}
                         </div>
                     </details>
@@ -58,7 +58,11 @@ function Home() {
         <div className='flex flex-col w-full gap-8 text-fluid'>
             <div className='flex flex-row items-center md:justify-between title-fluid w-full'>
                 <div className='flex flex-row items-center gap-4'>
-                    { user.avatar && <img src={user.avatar} className='profile'/> }
+                    { user.avatar && (
+                        <div className='sketchy-border flex shrink-0' style={{ '--sketch-inset' : '-4px', '--sketch-radius': '50%', '--sketch-z': 1 }}>
+                            <img src={user.avatar} className='profile'/>
+                        </div>
+                    )}
                     <h1 className='min-w-0 wrap-anywhere'>Hi, {user.username}!</h1>
                 </div>
                 <button onClick={logout} className='max-md:hidden sketchy-white sketchy-border opposite padded'>Log out</button>
