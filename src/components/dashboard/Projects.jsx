@@ -88,7 +88,16 @@ function ShipPanel({ project, form, hackatime, onShipped }) {
     <div className='flex flex-col gap-2 wrap-anywhere'>
       {project.ship_status && <b>{STATUS[project.ship_status]}</b>}
       {project.ship_note && <p>{project.ship_note}</p>}
-      {!inReview && missing.length > 0 && <p>To ship you need {missing.join(', ')}.</p>}
+      
+      
+      {!inReview && missing.length > 0 && <p>To ship you need:</p>}
+      <div className='pl-8'>
+        {missing.map((m) => (
+          <li>{m}</li>
+        ))}
+      </div>
+
+
       {!inReview && unsaved && <p>You have unsaved changes. Press Update before shipping.</p>}
       {!inReview && (
         <button type='button' onClick={ship} disabled={busy || unsaved || missing.length > 0}
@@ -99,7 +108,6 @@ function ShipPanel({ project, form, hackatime, onShipped }) {
   );
 }
 
-// Kept until the page is refreshed, including your edits
 let lastProjects = [];
 
 export default function Projects() {
@@ -188,34 +196,23 @@ export default function Projects() {
         const data = new FormData(e.currentTarget);
         setTyped({ ...Object.fromEntries(data),
           ...(hackatime.connected && { hackatime_projects: data.getAll('hackatime') }) });
-      }} className='new-project' style={{display: formOpen ? '' : 'none'}}>
+      }} className='new-project flex-col md:flex-row gap-4' style={{display: formOpen ? '' : 'none'}}>
         <div className='new-project sketchy-border flex flex-col gap-2 w-100 mb-6' style={{ '--sketch-radius': '64px'}}>
           <ImageDrop value={image} onChange={setImage} />
           <div className='sketchy-border bg-white'>
-              <input name="title" defaultValue={editing?.title} placeholder="Title" required className={field}/>
+              <input name="title" defaultValue={editing?.title} placeholder="Title (required)" required className={field}/>
           </div>
           <div className='sketchy-border bg-white'>
-              <textarea name="description" defaultValue={editing?.description} placeholder="Description" required className={field} />
+              <textarea name="description" defaultValue={editing?.description} placeholder="Description (required)" required className={field} />
           </div>
           <div className='flex flex-col gap-2 md:flex-row w-full'>
             <div className='sketchy-border bg-white flex-1'>
-                <input name="code_url" defaultValue={editing?.code_url} type="url" placeholder="Repository link" className={field} />
+                <input name="code_url" defaultValue={editing?.code_url} type="url" placeholder={`Repository link ${!editing ? '(optional)' : ''}`} className={field} />
             </div>
             <div className='sketchy-border bg-white flex-1'>
-                <input name="demo_url" defaultValue={editing?.demo_url} type="url" placeholder="Demo link" className={field} />
+                <input name="demo_url" defaultValue={editing?.demo_url} type="url" placeholder={`Demo link ${!editing ? '(optional)' : ''}`} className={field} />
             </div>
           </div>
-          <div className='sketchy-border bg-white'>
-              <textarea name="ai_disclosure" defaultValue={editing?.ai_disclosure} maxLength={2000}
-                placeholder="AI disclosure: how did you use AI? Write None if you didn't" className={field} />
-          </div>
-          <div className='sketchy-border bg-white'>
-              <textarea name="reviewer_notes" defaultValue={editing?.reviewer_notes} maxLength={2000}
-                placeholder="Notes for the reviewer (optional)" className={field} />
-          </div>
-          {editing && hasDemo && (
-            <label><input name="shared" type="checkbox" defaultChecked={editing.shared} /> Show in Community</label>
-          )}
           {hackatime.connected ? (
             <div className='relative open:z-10'>
               <div className='invisible'>Hackatime Projects</div>
@@ -244,6 +241,19 @@ export default function Projects() {
           </div>
           
           {error && <p>{error}</p>}
+        </div>
+        { editing && ( <div className='new-project sketchy-border flex flex-col gap-2 mb-6' style={{ '--sketch-radius': '64px'}}>
+          <div className='sketchy-border bg-white'>
+            <textarea name="ai_disclosure" defaultValue={editing?.ai_disclosure} maxLength={2000}
+              placeholder="AI disclosure: how did you use AI? Write None if you didn't" className={field} />
+          </div>
+          <div className='sketchy-border bg-white'>
+            <textarea name="reviewer_notes" defaultValue={editing?.reviewer_notes} maxLength={2000}
+              placeholder="Notes for the reviewer (optional)" className={field} />
+          </div>
+          {editing && hasDemo && (
+            <label><input name="shared" type="checkbox" defaultChecked={editing.shared} /> Show in Community (once it's shipped)</label>
+          )}
 
           {editing && <ShipPanel project={editing} hackatime={hackatime}
             form={{ ...editing, ...typed, image_url: image }} onShipped={(ship) => {
@@ -252,7 +262,7 @@ export default function Projects() {
           }} />}
           {editing && !editing.ship_status && <button type='button' onClick={() => remove(editing)}
             className='sketchy-underline s self-center'>Delete project</button>}
-        </div>
+        </div> )}
       </form>
 
       <h1 className='title-fluid mb-4 max-md:text-center'>Your projects</h1>
