@@ -99,7 +99,7 @@ function Home() {
                         Address: {hidden ? 'Hidden' : address}
                     </p>
 
-                    <p className='pt-4'>Manage email and address on: <a className='sketchy-underline s'>https://auth.hackclub.com/</a></p>
+                    <p className='pt-4'>Manage email and address on: <a href='https://auth.hackclub.com/' className='sketchy-underline s'>https://auth.hackclub.com/</a></p>
                 </div>
             </div>
             
