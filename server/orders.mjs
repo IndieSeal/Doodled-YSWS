@@ -26,7 +26,7 @@ export function orderRoutes(app, sql) {
   })
 
   app.post('/api/orders/:id/fulfill', adminOnly, async (req, res) => {
-    const [order] = await sql`UPDATE orders SET status = 'fulfilled'
+    const [order] = await sql`UPDATE orders SET status = 'fulfilled', updated_at = now()
       WHERE id = ${Number(req.params.id) || 0} AND status = 'pending' RETURNING id`
     if (!order) return res.status(409).json({ error: 'That order is not pending' })
     res.json({ ok: true })
@@ -35,7 +35,7 @@ export function orderRoutes(app, sql) {
   app.post('/api/orders/:id/refund', adminOnly, async (req, res) => {
     const done = await sql.begin(async (tx) => {
       // Changing the status first means an order can only be refunded once
-      const [order] = await tx`UPDATE orders SET status = 'refunded'
+      const [order] = await tx`UPDATE orders SET status = 'refunded', updated_at = now()
         WHERE id = ${Number(req.params.id) || 0} AND status <> 'refunded'
         RETURNING user_id, price, item_name`
       if (!order) return false

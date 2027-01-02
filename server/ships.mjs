@@ -98,15 +98,46 @@ export function sendToAriWithdraw(projectId) {
 export { OPEN }
 
 export function shipRoutes(app, sql, canSubmit) {
-  // Review results for the Home page
+  // Everything the Home page should tell you about, newest first
   app.get('/api/notifications', async (req, res) => {
-    res.json(await sql`
+    const ships = await sql`
       SELECT ships.id, projects.title, ships.status, ships.note, ships.seconds, ships.paid,
-             ships.decided_at
+             ships.decided_at AS date
       FROM ships JOIN projects ON projects.id = ships.project_id
       WHERE ships.user_id = ${req.user.id}
         AND ships.status IN ('approved', 'changes', 'rejected')
-      ORDER BY ships.decided_at DESC NULLS LAST, ships.id DESC LIMIT 10`)
+      ORDER BY ships.decided_at DESC NULLS LAST LIMIT 20`
+    const orders = await sql`
+      SELECT id, item_name, price, status, COALESCE(updated_at, created_at) AS date
+      FROM orders WHERE user_id = ${req.user.id} ORDER BY date DESC LIMIT 20`
+    // Only changes made by hand from Manage users. Reviews and orders are listed above
+    const edits = await sql`
+      SELECT id, amount, reason, created_at AS date FROM doobloon_log
+      WHERE user_id = ${req.user.id} AND reason LIKE 'Admin:%' ORDER BY id DESC LIMIT 20`
+
+    const results = { approved: 'was approved', changes: 'needs changes', rejected: 'was rejected' }
+    const states = { pending: 'was ordered', fulfilled: 'was fulfilled', refunded: 'was refunded' }
+    const amounts = { pending: '-', fulfilled: '', refunded: '+' }
+    const items = [
+      ...ships.map((s) => ({
+        key: `ship-${s.id}`, title: s.title, summary: results[s.status], date: s.date,
+        lines: [
+          s.status === 'approved' &&
+            `${(s.seconds / 3600).toFixed(1)} approved hours · +${s.paid} Doobloons`,
+          s.note && `Reviewer: ${s.note}`,
+        ].filter(Boolean),
+      })),
+      ...orders.map((o) => ({
+        key: `order-${o.id}`, title: o.item_name, summary: states[o.status] ?? o.status,
+        date: o.date, lines: [`${amounts[o.status] ?? ''}${o.price} Doobloons`],
+      })),
+      ...edits.map((e) => ({
+        key: `edit-${e.id}`, title: `${e.amount > 0 ? '+' : ''}${e.amount} Doobloons`,
+        summary: 'from an admin', date: e.date, lines: [e.reason.replace('Admin: ', 'Reason: ')],
+      })),
+    ]
+    items.sort((a, b) => (b.date ?? 0) - (a.date ?? 0))
+    res.json(items.slice(0, 20))
   })
 
   // Only projects that were never shipped can be deleted
@@ -141,6 +172,7 @@ export function shipRoutes(app, sql, canSubmit) {
       title: project.title, description: project.description, 'repository link': project.code_url,
       'demo link': project.demo_url, image: project.image_url,
       'Hackatime project': project.hackatime_projects.length,
+      'AI disclosure': project.ai_disclosure,
     }).filter(([, value]) => !value || !String(value).trim()).map(([name]) => name)
     if (missing.length) return fail(400, `Still missing: ${missing.join(', ')}`)
 
@@ -193,6 +225,11 @@ export function shipRoutes(app, sql, canSubmit) {
       demo_url: project.demo_url,
       thumbnail_url: project.image_url,
       track: 'software',
+      // Ari shows these to reviewers as extra context
+      meta: {
+        'AI disclosure': project.ai_disclosure,
+        ...(project.reviewer_notes && { 'Notes for reviewer': project.reviewer_notes }),
+      },
       hackatime_projects: project.hackatime_projects,
       is_update: result.isUpdate,
       maker: {

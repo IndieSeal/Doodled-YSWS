@@ -265,14 +265,17 @@ app.get('/api/projects', async (req, res) => {
 
 function readProject(body = {}) {
   const { title, description, demo_url, code_url, image_url, shared, hackatime_projects } = body
+  const ai = String(body.ai_disclosure ?? '').trim(), notes = String(body.reviewer_notes ?? '').trim()
   // Only the title and description are needed to save. Shipping checks the rest
   const badLink = (url) => url && !isLink(url)
   if (!title?.trim() || !description?.trim() ||
-      badLink(demo_url) || badLink(code_url) || badLink(image_url)) return null
+      badLink(demo_url) || badLink(code_url) || badLink(image_url) ||
+      ai.length > 2000 || notes.length > 2000) return null
   const names = Array.isArray(hackatime_projects)
     ? hackatime_projects.filter((n) => typeof n === 'string') : []
   return { title, description, demo_url: demo_url || '', code_url: code_url || '',
-    image_url: image_url || null, shared: shared === true && Boolean(demo_url), names }
+    image_url: image_url || null, shared: shared === true && Boolean(demo_url), names,
+    ai_disclosure: ai, reviewer_notes: notes }
 }
 
 app.post('/api/projects', async (req, res) => {
@@ -280,9 +283,10 @@ app.post('/api/projects', async (req, res) => {
   if (!p) return res.status(400).json({ error: 'Check your fields' })
   if (!await canSubmit(req.user.hc_id)) return res.status(403).json({ error: 'Not eligible' })
   const [project] = await sql`
-    INSERT INTO projects (user_id, title, description, demo_url, code_url, image_url, shared, hackatime_projects)
+    INSERT INTO projects (user_id, title, description, demo_url, code_url, image_url, shared,
+                          hackatime_projects, ai_disclosure, reviewer_notes)
     VALUES (${req.user.id}, ${p.title}, ${p.description}, ${p.demo_url}, ${p.code_url},
-            ${p.image_url}, ${p.shared}, ${p.names})
+            ${p.image_url}, ${p.shared}, ${p.names}, ${p.ai_disclosure}, ${p.reviewer_notes})
     RETURNING *`
   res.status(201).json(project)
 })
@@ -294,7 +298,8 @@ app.put('/api/projects/:id', async (req, res) => {
   const [project] = await sql`
     UPDATE projects SET title = ${p.title}, description = ${p.description},
       demo_url = ${p.demo_url}, code_url = ${p.code_url}, image_url = ${p.image_url},
-      shared = ${p.shared}, hackatime_projects = ${p.names}
+      shared = ${p.shared}, hackatime_projects = ${p.names},
+      ai_disclosure = ${p.ai_disclosure}, reviewer_notes = ${p.reviewer_notes}
     WHERE id = ${Number(req.params.id)} AND user_id = ${req.user.id}
     RETURNING *`
   if (!project) return res.status(404).json({ error: 'Not found' })

@@ -63,13 +63,14 @@ function ShipPanel({ project, form, hackatime, onShipped }) {
     !form.demo_url?.trim() && 'a demo link',
     !form.image_url && 'an image',
     !form.hackatime_projects?.length && 'a Hackatime project',
+    !form.ai_disclosure?.trim() && 'an AI disclosure',
     seconds < 2 * 3600 && '2 hours on Hackatime',
     approvedBefore && seconds - project.approved_tracked < 3600 && '1 new hour since your last approval',
   ].filter(Boolean);
   // Shipping sends the saved version, so unsaved changes block it
   const list = (names) => [...(names ?? [])].sort().join('\n');
-  const unsaved = ['title', 'description', 'code_url', 'demo_url', 'image_url']
-    .some((key) => (form[key] || '') !== (project[key] || ''))
+  const unsaved = ['title', 'description', 'code_url', 'demo_url', 'image_url', 'ai_disclosure', 'reviewer_notes']
+    .some((key) => (form[key] || '').trim() !== (project[key] || '').trim())
     || list(form.hackatime_projects) !== list(project.hackatime_projects);
 
   async function ship() {
@@ -212,6 +213,14 @@ export default function Projects() {
             <div className='sketchy-border bg-white flex-1'>
                 <input name="demo_url" defaultValue={editing?.demo_url} type="url" placeholder="Demo link" className={field} />
             </div>
+          </div>
+          <div className='sketchy-border bg-white'>
+              <textarea name="ai_disclosure" defaultValue={editing?.ai_disclosure} maxLength={2000}
+                placeholder="AI disclosure: how did you use AI? Write None if you didn't" className={field} />
+          </div>
+          <div className='sketchy-border bg-white'>
+              <textarea name="reviewer_notes" defaultValue={editing?.reviewer_notes} maxLength={2000}
+                placeholder="Notes for the reviewer (optional)" className={field} />
           </div>
           {editing && hasDemo && (
             <label><input name="shared" type="checkbox" defaultChecked={editing.shared} /> Show in Community</label>

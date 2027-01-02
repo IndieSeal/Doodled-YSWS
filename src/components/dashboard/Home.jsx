@@ -3,8 +3,6 @@ import { API, GetAddress, GetHackatime, GetUser, LOGOUT_HREF } from './Account';
 import '../../css/FAQ.css'
 import '../../css/Animation.css'
 
-const RESULTS = { approved: 'was approved', changes: 'needs changes', rejected: 'was rejected' };
-
 function Notifications() {
     const [items, setItems] = useState(null);
 
@@ -20,16 +18,13 @@ function Notifications() {
         <div className='flex flex-col gap-3 w-full wrap-anywhere max-h-70'>
             <b>Notifications</b>
             <div className='flex flex-col gap-3 overflow-y-auto p-2'>
-                {items.length === 0 && <p>Nothing yet. Review results show up here.</p>}
+                {items.length === 0 && <p>Nothing yet. Reviews, orders and Doobloon changes show up here.</p>}
                 {items.map((n) => (
-                    <details className='question sketchy-border' style={{ '--sketch-bg': 'var(--project)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
-                        <summary><b>{n.title}</b> {RESULTS[n.status]}</summary>
-                        <div key={n.id} className='pl-8'>
-                            {n.status === 'approved' && (
-                                <p>{(n.seconds / 3600).toFixed(1)} approved hours · +{n.paid} Doobloons</p>
-                            )}
-                            {n.note && <p><b>Reviewer:</b> {n.note}</p>}
-                            {n.decided_at && <p className='text-gray-500'>{new Date(n.decided_at).toLocaleDateString()}</p>}
+                    <details key={n.key} className='question sketchy-border' style={{ '--sketch-bg': 'var(--project)', '--sketch-inset': '-7px', '--sketch-width': '3px' }}>
+                        <summary><b>{n.title}</b> {n.summary}</summary>
+                        <div className='pl-8'>
+                            {n.lines.map((line) => <p key={line}>{line}</p>)}
+                            {n.date && <p className='text-gray-500'>{new Date(n.date).toLocaleDateString()}</p>}
                         </div>
                     </details>
                 ))}
